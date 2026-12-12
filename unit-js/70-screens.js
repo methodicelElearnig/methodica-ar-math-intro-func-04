@@ -292,7 +292,7 @@ const FITO_IMAGES = {
   's4-img':    { src: '../unit-assets/img/s4-amphitheater-opt.jpg',
                  alt: 'مسرح مدرّج مفتوح وقت الغروب: منصّة مضاءة بأضواء بنفسجية وزرقاء، وأمامها صفوف من المقاعد الفارغة.' },
   's4-ticket': { src: '../unit-assets/img/s4-ticket-opt.png',
-                 alt: 'تذكرة لحفل حيّ: تذكرة رقم 9834، وعليها باركود.' },
+                 alt: 'تذكرة لحفل مباشر: تذكرة رقم 9834، وعليها باركود.' },
   's6-img':    { src: '../unit-assets/img/s4-amphitheater-opt.jpg', alt: '' },
   /* Component 5, the climax question's story (slides 66, 70, 73). */
   's66-img':   { src: '../unit-assets/img/s66-control-room.jpg',

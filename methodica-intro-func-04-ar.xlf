@@ -2733,7 +2733,7 @@
       <group id="images" resname="Text inside images (needs new images)">
         <trans-unit id="img-001">
           <source xml:lang="he">הופעה חיה</source>
-          <target>حفل حيّ</target>
+          <target>حفل مباشر</target>
           <note from="developer">Text INSIDE AN IMAGE — translating it here does not change the picture; the image has to be re-made with the translation.</note>
           <note from="location">At unit-assets/img/s4-ticket.png (screen 4, the concert ticket — twice: the main part and the stub)</note>
         </trans-unit>
@@ -2785,7 +2785,7 @@
         </trans-unit>
         <trans-unit id="js70screens-005">
           <source xml:lang="he">כרטיס להופעה חיה: כרטיס מספר 9834, ועליו ברקוד.</source>
-          <target>تذكرة لحفل حيّ: تذكرة رقم 9834، وعليها باركود.</target>
+          <target>تذكرة لحفل مباشر: تذكرة رقم 9834، وعليها باركود.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:295 — code: alt: 'כרטיס להופעה חיה: כרטיס מספר 9834, ועליו ברקוד.' },</note>
         </trans-unit>
