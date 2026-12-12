@@ -1,0 +1,119 @@
+# comp https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/methodica-math-intro-func-04-01/
+# student VADIM-QA-IF04-HE01-C-1129
+# expect true 1
+@wait 1500
+window.__answer = function (n, mode) { var sid = 's' + n; function wrongOf(opts, right, k) { var w = opts.filter(function (o) { return [].concat(right).indexOf(o) === -1; }); return w[Math.min(k, w.length - 1)]; } for (var attempt = 0; attempt < 4; attempt++) { if (SCQ[sid]) { var q = SCQ[sid], st = scqSt(sid); if (st.done) return; var ids = [...document.querySelectorAll('#' + sid + ' [data-id]')].map(function (e) { return e.dataset.id; }); st.selected = mode === 'right' ? (q.correctId || q.correctIds[0]) : wrongOf(ids, q.correctId || q.correctIds, attempt); scqCheck(sid); } else if (MCQ[sid]) { var q = MCQ[sid], st = mcqSt(sid); if (st.done) return; var ids = [...mcqOpts(sid)].map(function (e) { return e.dataset.id; }); st.selected = mode === 'right' ? q.correct.slice() : [wrongOf(ids, q.correct, attempt)]; mcqCheck(sid); } else if (SAQ[sid]) { var q = SAQ[sid], st = saqSt(sid); if (st.done) return; Object.keys(q.correct).forEach(function (r) { var isInput = (q.inputs || []).indexOf(r) !== -1; if (mode === 'right') { st.picks[r] = q.correct[r]; return; } if (isInput) { st.picks[r] = String(Number(q.correct[r]) + 1 + attempt); return; } var opts = [...document.querySelectorAll('#' + sid + ' [data-row="' + r + '"] [data-opt]')].map(function (e) { return e.dataset.opt; }); st.picks[r] = wrongOf(opts, q.correct[r], attempt); }); saqCheck(sid); } else if (DDC[sid]) { var q = DDC[sid]; if (q.done) return; q.items.forEach(function (i) { q.placement[i] = 'source'; }); var used = {}; q.zones.forEach(function (z, k) { var cand = q.items.filter(function (i) { return !used[i] && (mode === 'right' ? q.correctMap[z].indexOf(i) !== -1 : q.correctMap[z].indexOf(i) === -1); }); var pick = cand[mode === 'right' ? 0 : Math.min(attempt, cand.length - 1)] || q.items.filter(function (i) { return !used[i]; })[0]; used[pick] = 1; q.placement[pick] = z; }); ddcCheck(sid); } else return; var done = (SCQ[sid] && scqSt(sid).done) || (MCQ[sid] && mcqSt(sid).done) || (SAQ[sid] && saqSt(sid).done) || (DDC[sid] && DDC[sid].done); if (done) return; if (mode === 'wrong' && typeof hintAvailable === 'function' && hintAvailable(sid)) { openHint(sid); window.__hints = (window.__hints || 0) + 1; } } }; true
+@expect window.XAPI_USING_G === true && window.XAPI_DISABLED !== true && DEV_NAV === false && !!new URLSearchParams(location.search).get('registration')
+@expect window.METADATA && window.METADATA.id === XAPI_COMP_ID
+@print typeof stateLastResult720 === 'function' ? stateLastResult720() : null
+goTo(3)
+@wait 500
+goTo(4)
+@wait 500
+goTo(5)
+@wait 500
+goTo(6)
+@wait 500
+goTo(7)
+@wait 500
+goTo(8)
+@wait 500
+goTo(9)
+@wait 500
+__answer(9, 'right')
+@wait 900
+goTo(10)
+@wait 500
+__answer(10, 'right')
+@wait 900
+goTo(11)
+@wait 500
+__answer(11, 'right')
+@wait 900
+goTo(12)
+@wait 500
+goTo(8)
+@wait 500
+goTo(14)
+@wait 800
+@mark
+@reload
+window.__answer = function (n, mode) { var sid = 's' + n; function wrongOf(opts, right, k) { var w = opts.filter(function (o) { return [].concat(right).indexOf(o) === -1; }); return w[Math.min(k, w.length - 1)]; } for (var attempt = 0; attempt < 4; attempt++) { if (SCQ[sid]) { var q = SCQ[sid], st = scqSt(sid); if (st.done) return; var ids = [...document.querySelectorAll('#' + sid + ' [data-id]')].map(function (e) { return e.dataset.id; }); st.selected = mode === 'right' ? (q.correctId || q.correctIds[0]) : wrongOf(ids, q.correctId || q.correctIds, attempt); scqCheck(sid); } else if (MCQ[sid]) { var q = MCQ[sid], st = mcqSt(sid); if (st.done) return; var ids = [...mcqOpts(sid)].map(function (e) { return e.dataset.id; }); st.selected = mode === 'right' ? q.correct.slice() : [wrongOf(ids, q.correct, attempt)]; mcqCheck(sid); } else if (SAQ[sid]) { var q = SAQ[sid], st = saqSt(sid); if (st.done) return; Object.keys(q.correct).forEach(function (r) { var isInput = (q.inputs || []).indexOf(r) !== -1; if (mode === 'right') { st.picks[r] = q.correct[r]; return; } if (isInput) { st.picks[r] = String(Number(q.correct[r]) + 1 + attempt); return; } var opts = [...document.querySelectorAll('#' + sid + ' [data-row="' + r + '"] [data-opt]')].map(function (e) { return e.dataset.opt; }); st.picks[r] = wrongOf(opts, q.correct[r], attempt); }); saqCheck(sid); } else if (DDC[sid]) { var q = DDC[sid]; if (q.done) return; q.items.forEach(function (i) { q.placement[i] = 'source'; }); var used = {}; q.zones.forEach(function (z, k) { var cand = q.items.filter(function (i) { return !used[i] && (mode === 'right' ? q.correctMap[z].indexOf(i) !== -1 : q.correctMap[z].indexOf(i) === -1); }); var pick = cand[mode === 'right' ? 0 : Math.min(attempt, cand.length - 1)] || q.items.filter(function (i) { return !used[i]; })[0]; used[pick] = 1; q.placement[pick] = z; }); ddcCheck(sid); } else return; var done = (SCQ[sid] && scqSt(sid).done) || (MCQ[sid] && mcqSt(sid).done) || (SAQ[sid] && saqSt(sid).done) || (DDC[sid] && DDC[sid].done); if (done) return; if (mode === 'wrong' && typeof hintAvailable === 'function' && hintAvailable(sid)) { openHint(sid); window.__hints = (window.__hints || 0) + 1; } } }; true
+@expect currentScreen === 14
+@print stateLastResult720()
+goTo(12)
+@wait 600
+goTo(14)
+@wait 600
+goTo(12)
+@wait 600
+goTo(14)
+@wait 800
+@nonew
+__answer(14, 'right')
+@wait 900
+goTo(15)
+@wait 500
+__answer(15, 'right')
+@wait 900
+goTo(16)
+@wait 500
+goTo(8)
+@wait 500
+goTo(18)
+@wait 500
+__answer(18, 'right')
+@wait 900
+goTo(19)
+@wait 500
+__answer(19, 'right')
+@wait 900
+goTo(20)
+@wait 500
+__answer(20, 'right')
+@wait 900
+goTo(21)
+@wait 500
+goTo(8)
+@wait 500
+goTo(23)
+@wait 500
+goTo(24)
+@wait 500
+__answer(24, 'right')
+@wait 900
+goTo(25)
+@wait 500
+goTo(26)
+@wait 500
+goTo(27)
+@wait 500
+goTo(28)
+@wait 500
+goTo(29)
+@wait 500
+goTo(30)
+@wait 500
+goTo(31)
+@wait 500
+goTo(32)
+@wait 500
+goTo(33)
+@wait 500
+goTo(34)
+@wait 500
+goTo(35)
+@wait 500
+__answer(35, 'right')
+@wait 900
+goTo(PART_LAST + 1)
+@wait 2000
+@expect !!(lastScreenButton() && lastScreenButton().disabled)
+@mark
+@reload
+window.__answer = function (n, mode) { var sid = 's' + n; function wrongOf(opts, right, k) { var w = opts.filter(function (o) { return [].concat(right).indexOf(o) === -1; }); return w[Math.min(k, w.length - 1)]; } for (var attempt = 0; attempt < 4; attempt++) { if (SCQ[sid]) { var q = SCQ[sid], st = scqSt(sid); if (st.done) return; var ids = [...document.querySelectorAll('#' + sid + ' [data-id]')].map(function (e) { return e.dataset.id; }); st.selected = mode === 'right' ? (q.correctId || q.correctIds[0]) : wrongOf(ids, q.correctId || q.correctIds, attempt); scqCheck(sid); } else if (MCQ[sid]) { var q = MCQ[sid], st = mcqSt(sid); if (st.done) return; var ids = [...mcqOpts(sid)].map(function (e) { return e.dataset.id; }); st.selected = mode === 'right' ? q.correct.slice() : [wrongOf(ids, q.correct, attempt)]; mcqCheck(sid); } else if (SAQ[sid]) { var q = SAQ[sid], st = saqSt(sid); if (st.done) return; Object.keys(q.correct).forEach(function (r) { var isInput = (q.inputs || []).indexOf(r) !== -1; if (mode === 'right') { st.picks[r] = q.correct[r]; return; } if (isInput) { st.picks[r] = String(Number(q.correct[r]) + 1 + attempt); return; } var opts = [...document.querySelectorAll('#' + sid + ' [data-row="' + r + '"] [data-opt]')].map(function (e) { return e.dataset.opt; }); st.picks[r] = wrongOf(opts, q.correct[r], attempt); }); saqCheck(sid); } else if (DDC[sid]) { var q = DDC[sid]; if (q.done) return; q.items.forEach(function (i) { q.placement[i] = 'source'; }); var used = {}; q.zones.forEach(function (z, k) { var cand = q.items.filter(function (i) { return !used[i] && (mode === 'right' ? q.correctMap[z].indexOf(i) !== -1 : q.correctMap[z].indexOf(i) === -1); }); var pick = cand[mode === 'right' ? 0 : Math.min(attempt, cand.length - 1)] || q.items.filter(function (i) { return !used[i]; })[0]; used[pick] = 1; q.placement[pick] = z; }); ddcCheck(sid); } else return; var done = (SCQ[sid] && scqSt(sid).done) || (MCQ[sid] && mcqSt(sid).done) || (SAQ[sid] && saqSt(sid).done) || (DDC[sid] && DDC[sid].done); if (done) return; if (mode === 'wrong' && typeof hintAvailable === 'function' && hintAvailable(sid)) { openHint(sid); window.__hints = (window.__hints || 0) + 1; } } }; true
+@expect currentScreen === PART_LAST
+@expect !!(lastScreenButton() && lastScreenButton().disabled)
+goTo(PART_LAST + 1)
+@wait 1500
+@nonew

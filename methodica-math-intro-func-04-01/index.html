@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدخل إلى الدوال — الجزء 01</title>
+  <!-- The library is queued by the preload scanner before any media (BOOT-AND-RESUME-HARDENING-2026-11-03.md §2.3 C2).
+       The hrefs are byte-equal to what unit-js/50-loader.js builds: no ?v=, no crossorigin. The letter follows LIB720. -->
+  <link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapiwrapper.min.js">
+  <link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapi-720-l.js">
+  <link rel="preconnect" href="https://kata.cet.ac.il">
+  <link rel="stylesheet" href="../unit-css/styles.css?v=2026121201ar">
+  <link rel="stylesheet" href="../unit-css/motion.css?v=2026121201ar">
+</head>
+<!-- data-subject-theme activates the Math token override block in unit-css/styles.css.
+     :root holds the Science defaults; this one attribute is the entire theme switch. -->
+<body data-subject-theme="math">
+
+  <!-- Boot cover (ported from probability-20): hides the first screen until resume has decided
+       where to land. unit-js/50-loader.js removes it on every exit path; this inline net removes
+       it after 800ms if that never happens (waiting up to 11s while a restore is in flight). -->
+  <div id="boot-cover" style="position:fixed;inset:0;z-index:9999;background:#ffffff"></div>
+  <script>
+  (function () {
+    /* C1 (hardening 2026-11-03): a platform launch raises the flag here, from the markup — the loader's own
+       flag comes from the last script tag, after this net on a cold cache. */
+    if (/[?&]registration=/.test(location.search)) window.__resumeInFlight = true;
+    var t0 = Date.now();
+    function tick() {
+      var c = document.getElementById('boot-cover');
+      if (!c || !c.parentNode) return;
+      if (window.__resumeInFlight && Date.now() - t0 < 11000) { setTimeout(tick, 100); return; }
+      c.parentNode.removeChild(c);
+    }
+    setTimeout(tick, 800);
+  })();
+  </script>
+  <div id="app">
+
+    <!-- Report / Issue button — global, outside all .screen divs.
+         Glyph is live inline SVG on currentColor (see the Report/Issue block in styles.css). -->
+    <button class="flag-btn" id="flag-btn" type="button" onclick="openReportModal()" aria-label="هل وجدتم مشكلة؟">
+      <span class="flag-btn-icon">
+        <span class="flag-btn-glyph" aria-hidden="true">
+          <svg class="flag-btn-glyph-pole" viewBox="0 0 0.794329 17.0005" preserveAspectRatio="none" fill="none"><path d="M0.397164 17C0.177722 17 0 16.8239 0 16.6065V0.393501C0 0.176082 0.177722 0 0.397164 0C0.616607 0 0.794329 0.176082 0.794329 0.393501V16.607C0.794329 16.8245 0.616607 17.0005 0.397164 17.0005V17Z" fill="currentColor"/></svg>
+          <svg class="flag-btn-glyph-banner" viewBox="0 0 12 9.31542" preserveAspectRatio="none" fill="none"><path d="M2.76227 9.31542C1.91972 9.31542 1.06958 9.15545 0.213483 8.71363C0.0823588 8.64599 0 8.51124 0 8.36469V0.950975C0 0.814619 0.0715221 0.687925 0.188558 0.615989C0.305594 0.54459 0.45189 0.537611 0.574886 0.598811C0.577053 0.599884 0.578679 0.600958 0.580846 0.602032C2.31309 1.49586 4.05563 1.046 5.90003 0.569821C7.80946 0.0770055 9.78336 -0.431915 11.7865 0.601495C11.9176 0.669136 12 0.803882 12 0.950438V8.36415C12 8.4946 11.9344 8.617 11.8255 8.69001C11.7166 8.76302 11.5774 8.77805 11.4555 8.72974C11.443 8.7249 11.4311 8.71954 11.4197 8.71363C9.68745 7.8198 7.94491 8.26967 6.10051 8.7453C5.00709 9.02714 3.89199 9.31489 2.76281 9.31489L2.76227 9.31542ZM0.793787 8.11935C2.45559 8.87307 4.13094 8.44038 5.90003 7.98407C7.62469 7.53903 9.40191 7.08057 11.2062 7.75806V1.19631C9.54441 0.442591 7.86906 0.875281 6.09997 1.33159C4.37531 1.77663 2.59755 2.23509 0.793787 1.5576V8.11935Z" fill="currentColor"/></svg>
+        </span>
+      </span>
+      <span class="flag-btn-label">هل وجدتم مشكلة؟</span>
+    </button>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 3 (provisional number) — TwoOptionSelection, companion character
+         Source: script slide 3 ("איזו דמות תרצו שתלווה אתכם?", notes: TwoOptionSelection).
+         Label "בחרתי" per the script. Figma: SelectionScreen—ShortText States 01/02
+         (4909:25322 / 4909:25267). Ported from probability-20 screen 3 (same Figma design).
+         No subtitle / card names (none in the script). No Back button: first screen of the unit
+         (TwoOptionSelection "No Back button when this is the first screen") — the slide's "חזרה"
+         is the script template's default chrome.
+         Cards in LTR DOM order = the slide's own placement: left = character-2 (blue),
+         right = character-1 (grey).
+         Media: the producer's selection clips (unit-assets/video, 2026-10-13) — the video variant
+         of TwoOptionSelection, decorative (_global-components.md → "Decorative character video"):
+         autoplay once, muted, no loop, no controls, the card owns the click. The two clips differ
+         in format (blue 960×960, white 1280×720 with a smaller figure), so the white one is cropped
+         in CSS to the blue one's framing — see "#s3 .sel-video--white" in styles.css.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="3" id="s3" tabindex="-1" aria-labelledby="s3-title">
+      <!-- Motion: header, then the card row (one group — a direction:ltr grid reveals as one unit). -->
+      <div class="sel-text" data-reveal="1">
+        <h1 class="sel-title" id="s3-title">أي شخصية تريدون أن ترافقكم؟</h1>
+      </div>
+      <div class="option-cards sel-cards" data-reveal="2" role="radiogroup" aria-labelledby="s3-title">
+        <div class="option-card" role="radio" aria-checked="false" tabindex="0"
+             data-value="character-2" aria-label="الشخصية الزرقاء"
+             onclick="selectOption(this)">
+          <div class="option-card-img">
+            <div class="sel-window">
+              <video class="sel-video sel-video--blue" src="../unit-assets/video/blue-pick-opt.mp4"
+                     autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+            </div>
+          </div>
+        </div>
+        <div class="option-card" role="radio" aria-checked="false" tabindex="0"
+             data-value="character-1" aria-label="الشخصية الرمادية"
+             onclick="selectOption(this)">
+          <div class="option-card-img">
+            <div class="sel-window">
+              <video class="sel-video sel-video--white" src="../unit-assets/video/white-pick-opt.mp4"
+                     autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-continue" id="s3-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="اخترتُ"><span>اخترتُ</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 4 (provisional number) — FullImageWithTextOverlay, hook: the concert
+         Source: script slide 4 (notes: FullImageWithTextOverlay). Photo + ticket mounted from
+         FITO_IMAGES (70-screens.js). Figma: FullImageWithTextOverlay - A (1038:19205).
+         Card lower-right as in the template (producer 2026-10-11) — the slide puts it top-right.
+         Four authored paragraphs; bold runs as in the script.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen fito-screen" data-screen="4" id="s4" tabindex="-1" aria-labelledby="s4-title">
+      <!-- Motion: band fades (a full-bleed band must not translate), then the card (right), then
+           the ticket (left) — RTL right-before-left. -->
+      <div class="fito-img" data-reveal="1" data-reveal-fade><img loading="lazy" id="s4-img" alt="" decoding="async"></div>
+      <img loading="lazy" class="s4-ticket" id="s4-ticket" alt="" decoding="async" data-reveal="3">
+      <div class="fito-text" data-reveal="2">
+        <p id="s4-title"><strong>غدًا تُقام حفلة كبيرة في المدرج!</strong></p>
+        <p>لكل تذكرة باركود، وعند مسحه يظهر <strong>الصفّ المرتبط به.</strong></p>
+        <p>عشيّة الحفل اكتُشف عطل: توجد باركودات تؤدي إلى صفّين مختلفين.</p>
+        <p>طلب مدير الفعالية من المنظّمين إرسال بيانات الباركودات والصفوف المرتبطة بها، كي يحلّ المشكلة قبل فتح البوابات.</p>
+      </div>
+      <button class="btn-continue" id="s4-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 5 (provisional number) — LOCAL VARIANT of FullImageWithTextOverlay:
+         the three staff documents. Source: script slide 5 (notes: FullImageWithTextOverlay;
+         "הריבועים מופיעים בזה אחר זה, מלמעלה למטה"; "לא לשכוח זכוכית מגדלת").
+         Delta from the template: two cards (lead top-right, conclusion along the bottom) and a row
+         of three zoomable documents between them. Documents are live HTML (buildStaffDoc in
+         70-screens.js), not the script's raster images (producer 2026-10-11).
+         RTL order = the slide's right-to-left placement: team 1 (table), 2 (arrows), 3 (verbal).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen fito-screen" data-screen="5" id="s5" tabindex="-1" aria-labelledby="s5-lead-1">
+      <!-- Motion — script note "הריבועים מופיעים בזה אחר זה, מלמעלה למטה": three rows, top to bottom.
+           1 lead card · 2 the documents row (ONE group, fade only: zoom clones them)
+           · 3 the conclusion card. No backdrop photo on this screen (producer request). -->
+      <div class="fito-text s5-lead" data-reveal="1">
+        <p id="s5-lead-1">عرض كل منظّم البيانات بطريقة مختلفة تمامًا.</p>
+        <p><strong>اضغطوا على كل مستند لتكبيره:</strong></p>
+      </div>
+      <div class="s5-docs" data-reveal="2" data-reveal-fade>
+        <div class="sdoc-frame zoom-frame" data-zoom-src="true" data-zoom-label="مستند الفريق 1: جدول">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="table"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 1" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="sdoc-frame zoom-frame" data-zoom-src="true" data-zoom-label="مستند الفريق 2: مخطط بالأسهم">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="arrows"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 2" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="sdoc-frame zoom-frame" data-zoom-src="true" data-zoom-label="مستند الفريق 3: وصف لفظي">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="verbal"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 3" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <div class="fito-text s5-conclusion" data-reveal="3">
+        <p>هنا الأمر يتعلق بالدوال! يجب أن ترتبط كل تذكرة (المجال) بصف واحد فقط (المجال المقابل).</p>
+        <p>إذن هل هذا هو الوضع فعلًا في كل التذاكر؟ كيف نعرف إن كانت هذه دالة أم لا؟ هيا نتعلّم ذلك!</p>
+      </div>
+      <button class="btn-continue" id="s5-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 6 (provisional number) — FullImageWithTextOverlay, lead-in to the check
+         Source: script slide 6. The slide's in-card CTA was replaced (producer request) by a
+         closing line plus the standard Continue (id s6-continue, which lastScreenButton() finds).
+         The empty paragraph in the slide's box is an authored section break (.fito-gap); the
+         last paragraph's line break is the slide's own <a:br/>.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen fito-screen" data-screen="6" id="s6" tabindex="-1" aria-labelledby="s6-title">
+      <!-- Motion: band fades, then the card. -->
+      <div class="fito-img" data-reveal="1" data-reveal-fade><img loading="lazy" id="s6-img" alt="" decoding="async"></div>
+      <div class="fito-text" data-reveal="2">
+        <p id="s6-title"><span class="narr-seg" data-t="0.05">تعلّمنا</span> <span class="narr-seg" data-t="0.38">ما</span> <span class="narr-seg" data-t="0.49">هي</span> <span class="narr-seg" data-t="0.6">الدالة:</span> <span class="narr-seg" data-t="1.28">يلائم</span> <span class="narr-seg" data-t="1.82">لكل</span> <span class="narr-seg" data-t="2.07">عنصر</span> <span class="narr-seg" data-t="2.41">في</span> <span class="narr-seg" data-t="2.57">المجال</span> <span class="narr-seg" data-t="3.07">عنصرٌ</span> <span class="narr-seg" data-t="3.41">واحد</span> <span class="narr-seg" data-t="3.74">ووحيد</span> <span class="narr-seg" data-t="4.16">في</span> <span class="narr-seg" data-t="4.33">المجال</span> <span class="narr-seg" data-t="4.82">المقابل.</span></p>
+        <p><span class="narr-seg" data-t="5.78">تعرّفنا</span> <span class="narr-seg" data-t="6.4">على</span> <span class="narr-seg" data-t="6.7">عدة</span> <span class="narr-seg" data-t="7.01">طرق</span> <span class="narr-seg" data-t="7.31">لعرض</span> <span class="narr-seg" data-t="7.72">الدالة:</span> <span class="narr-seg" data-t="8.34">بالكلمات،</span> <span class="narr-seg" data-t="9.6">بالأسهم،</span> <span class="narr-seg" data-t="10.49">بجدول،</span> <span class="narr-seg" data-t="11.23">برسم</span> <span class="narr-seg" data-t="11.6">بياني</span> <span class="narr-seg" data-t="11.87">وبتمثيل</span> <span class="narr-seg" data-t="12.46">جبري.</span></p>
+        <p><span class="narr-seg" data-t="13.14">اليوم</span> <span class="narr-seg" data-t="13.57">نفهم</span> <span class="narr-seg" data-t="13.92">كيف</span> <span class="narr-seg" data-t="14.18">يمكن</span> <span class="narr-seg" data-t="14.52">التعرّف</span> <span class="narr-seg" data-t="15.04">على</span> <span class="narr-seg" data-t="15.29">الدالة</span> <span class="narr-seg" data-t="15.81">في</span> <span class="narr-seg" data-t="15.98">كل</span> <span class="narr-seg" data-t="16.15">واحد</span> <span class="narr-seg" data-t="16.5">من</span> <span class="narr-seg" data-t="16.67">التمثيلات،</span> <span class="narr-seg" data-t="17.83">كي</span> <span class="narr-seg" data-t="18">نحسم</span> <span class="narr-seg" data-t="18.35">إن</span> <span class="narr-seg" data-t="18.52">كانت</span> <span class="narr-seg" data-t="18.87">هذه</span> <span class="narr-seg" data-t="19.12">دالة</span> <span class="narr-seg" data-t="19.47">أم</span> <span class="narr-seg" data-t="19.64">لا،</span> <span class="narr-seg" data-t="19.91">مهما</span> <span class="narr-seg" data-t="20.51">كان</span> <span class="narr-seg" data-t="20.74">الشكل</span> <span class="narr-seg" data-t="21.14">الذي</span> <span class="narr-seg" data-t="21.45">تصلنا</span> <span class="narr-seg" data-t="21.84">به</span> <span class="narr-seg" data-t="21.99">المعلومات.</span></p>
+        <p class="fito-gap"><strong><span class="narr-seg" data-t="24">إذن،</span> <span class="narr-seg" data-t="24.19">كيف</span> <span class="narr-seg" data-t="24.39">نفحص</span> <span class="narr-seg" data-t="24.65">إن</span> <span class="narr-seg" data-t="24.78">كانت</span> <span class="narr-seg" data-t="25.04">هذه</span> <span class="narr-seg" data-t="25.23">دالة؟</span></strong><br><span class="narr-seg" data-t="25.79">أخبار</span> <span class="narr-seg" data-t="26.53">جيدة!</span> <span class="narr-seg" data-t="26.89">الفحص</span> <span class="narr-seg" data-t="27.34">يبقى</span> <span class="narr-seg" data-t="27.7">الفحص</span> <span class="narr-seg" data-t="28.15">نفسه،</span> <span class="narr-seg" data-t="28.51">حتى</span> <span class="narr-seg" data-t="28.78">عندما</span> <span class="narr-seg" data-t="29.54">تُعرض</span> <span class="narr-seg" data-t="29.92">المعلومات</span> <span class="narr-seg" data-t="30.71">بأشكال</span> <span class="narr-seg" data-t="31.23">مختلفة.</span></p>
+        <p><span class="narr-seg" data-t="32.35">هيا</span> <span class="narr-seg" data-t="32.63">نفحص</span> <span class="narr-seg" data-t="32.98">أين</span> <span class="narr-seg" data-t="33.25">العطل</span> <span class="narr-seg" data-t="33.7">في</span> <span class="narr-seg" data-t="33.87">تذاكر</span> <span class="narr-seg" data-t="34.32">الحفل!</span></p>
+      </div>
+      <audio id="s6-audio" src="../unit-assets/sounds/slide4.mp3" preload="none"></audio>
+      <!-- Narration control = Figma "Mode Buttons" (Type=Action; Text Reading with Audio 6737:29097): top-right pill,
+           "האזנה" + play / "עצירה" + pause, the glyph in a white circle (producer 2026-11-26, was the bottom-bar pill). -->
+      <button class="narr-btn" id="s6-audio-btn" type="button" onclick="narrToggle('s6')" aria-label="إيقاف السرد الصوتي">
+        <span class="narr-label">إيقاف</span>
+        <svg class="narr-ico" viewBox="0 0 30 30" width="26" height="26" aria-hidden="true"><circle cx="15" cy="15" r="10.68" fill="#fff"/><path class="narr-glyph narr-glyph--play" transform="translate(11.06 9.12)" d="M0.947695 11.7349C0.42506 11.7349 0 11.3098 0 10.7872V0.947695C0 0.42506 0.42506 0 0.947695 0C1.11319 0 1.27199 0.0430482 1.41931 0.128188L9.94059 5.0481C10.2368 5.21902 10.4138 5.52546 10.4138 5.86761C10.4138 6.20976 10.2368 6.5162 9.94059 6.68712L1.41931 11.607C1.27199 11.6922 1.11319 11.7352 0.947695 11.7352V11.7349Z"/><path class="narr-glyph narr-glyph--pause" transform="translate(11.52 10.53)" d="M2.00005 0H0.63735C0.285351 0 0 0.285352 0 0.63735V9.1311C0 9.4831 0.285351 9.76845 0.63735 9.76845H2.00005C2.35205 9.76845 2.6374 9.4831 2.6374 9.1311V0.63735C2.6374 0.285352 2.35205 0 2.00005 0ZM6.6375 0H5.2748C4.9228 0 4.63745 0.285352 4.63745 0.63735V9.1311C4.63745 9.4831 4.9228 9.76845 5.2748 9.76845H6.6375C6.9895 9.76845 7.27485 9.4831 7.27485 9.1311V0.63735C7.27485 0.285352 6.9895 0 6.6375 0Z"/></svg>
+      </button>
+      <button class="btn-continue" id="s6-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 7 (provisional number) — the checking flowchart ("איך נבדוק אם מדובר פונקציה?")
+         Source: script slide 7 (notes: Chartflow; "שלושת העיגולים עם המספרים מופיעים. מספר 1
+         מהבהב, לחיצה עליו תפתח את התיבה שלו והחץ שלצדו. מספר 2 מהבהב, לחיצה עליו תפתח את כל מה
+         שתחתיו, כולל החיצים. מספר 3 מהבהב, לחיצה עליו תפתח את כל מה שתחתיו").
+         Figma: 720 UI Templates → "Variant 2 — Decision Flowchart" (5923:28625, producer
+         2026-10-29). Questions in one centre column (Flowchart Text Box / Rectangle: Purple,
+         Light Blue, Dark Blue; Q-1 22 white), Flowchart_ChartArrow with ✓ / ✗ icons, outcomes
+         as a Cylinder ("זו פונקציה") and a Rhombus ("זו אינה פונקציה"). Box width 300 (Figma 234):
+         the script's questions are longer than the sample copy. Producer: ONE "זו אינה פונקציה"
+         outcome — both "לא" arrows run into it.
+         LOCAL VARIANT of AccordionText (720-templates): the same progress model — revealed steps
+         only grow, Continue unlocks once every step has been opened, re-entry keeps the progress —
+         with two deltas from the slide: steps open in a fixed order (1 → 2 → 3, only the current
+         number is active and pulses), and the items are a flowchart, not an accordion list.
+         Branch labels: the script's "כן" / "לא" pills become the template's ✓ / ✗ arrow icons
+         (the sr-only lines carry the words).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="7" id="s7" tabindex="-1" aria-labelledby="s7-title">
+      <!-- Motion: header, then the whole flowchart board as ONE group, fade only (it holds the
+           pulsing step badges — a component with its own functional animation; animation-system
+           role table → fade-only reveal). -->
+      <div class="cf-head" data-reveal="1">
+        <p id="s7-title"><strong>كيف نفحص إن كانت هذه دالة؟</strong></p>
+        <p>اضغطوا على كل مرحلة واكتشفوا.</p>
+      </div>
+      <div class="cf-board" data-reveal="2" data-reveal-fade>
+        <!-- Arrows = Flowchart_ChartArrow (2px Natural/800 line, open chevron head) with the
+             "כן" / "לא" pill on the line (green / red; producer 2026-11-19, was the ✓ / ✗ circles). Both "לא" branches join at x=400 and
+             run into the ONE "זו אינה פונקציה" rhombus (step 2 draws the joint and the head). -->
+        <svg class="cf-arrows" viewBox="0 0 1280 636" width="1280" height="636" aria-hidden="true">
+          <defs>
+            <g id="cf-ok"><rect x="-22" y="-14" width="44" height="28" rx="14" fill="#609E12"/><text y="1" text-anchor="middle" dominant-baseline="middle" direction="rtl" font-family="Calibri, Carlito, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">نعم</text></g>
+            <g id="cf-no"><rect x="-22" y="-14" width="44" height="28" rx="14" fill="#B20010"/><text y="1" text-anchor="middle" dominant-baseline="middle" direction="rtl" font-family="Calibri, Carlito, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">لا</text></g>
+          </defs>
+          <g data-step="1"><path d="M640 273V323M633 316L640 323L647 316"/></g>
+          <g data-step="2"><path d="M640 445V495M633 488L640 495L647 488"/><use href="#cf-ok" x="640" y="472"/></g>
+          <g data-step="2"><path d="M470 384H400V470H354M361 463L354 470L361 477"/><use href="#cf-no" x="435" y="384"/></g>
+          <g data-step="3"><path d="M470 556H400V470"/><use href="#cf-no" x="435" y="556"/></g>
+          <g data-step="3"><path d="M810 556H925M918 549L925 556L918 563"/><use href="#cf-ok" x="867" y="556"/></g>
+        </svg>
+
+        <div class="cf-box cf-box--purple" data-step="1" style="left:490px; top:159px;">
+          <p><span class="sr-only">المرحلة 1: </span>نحدّد: ما هو المجال وما هو المجال المقابل؟</p>
+          <p class="sr-only">ننتقل إلى المرحلة 2.</p>
+        </div>
+        <div class="cf-box cf-box--light" data-step="2" style="left:490px; top:331px;">
+          <p><span class="sr-only">المرحلة 2: </span>نفحص: هل <strong>لكل</strong> عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</p>
+          <p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، ننتقل إلى المرحلة 3.</p>
+        </div>
+        <div class="cf-box cf-box--dark" data-step="3" style="left:490px; top:503px;">
+          <p><span class="sr-only">المرحلة 3: </span>نفحص: هل يلائم لكل عنصر في المجال <strong>عنصرٌ واحد فقط</strong> في المجال المقابل؟</p>
+          <p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، فهذه دالة.</p>
+        </div>
+
+        <div class="cf-out cf-out--no"  data-step="2" style="left:124px; top:357px;" aria-hidden="true"><span>هذه ليست دالة</span></div>
+        <div class="cf-out cf-out--yes" data-step="3" style="left:945px; top:517px;" aria-hidden="true">هذه دالة</div>
+
+        <!-- The numbered circles: present from the start, opened strictly in order. -->
+        <button class="cf-badge" type="button" data-badge="1" style="left:770px; top:139px;" onclick="cfReveal(1)" aria-label="عرض المرحلة 1">1</button>
+        <button class="cf-badge" type="button" data-badge="2" style="left:770px; top:311px;" onclick="cfReveal(2)" aria-label="عرض المرحلة 2">2</button>
+        <button class="cf-badge" type="button" data-badge="3" style="left:770px; top:483px;" onclick="cfReveal(3)" aria-label="عرض المرحلة 3">3</button>
+      </div>
+      <button class="btn-continue" id="s7-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 8 (provisional number) — the documents hub: choose which staff document to check.
+         Source: script slides 8, 13, 17 and 22. They are ONE screen in four states, not four
+         screens: the notes on all of them say the learner picks the order ("תינתן אפשרות הבחירה
+         בסדר הלמידה"), and 13 / 17 / 22 only redraw slide 8 after one, two and three documents
+         have been checked. The order-dependent pictures on 13 / 17 (table ✓ first, then arrows ✗)
+         are therefore drawn from what the learner actually finished, in any order.
+           state 0  slide 8   "מנהל האירוע ביקש…" + "לחצו על המסמך שאיתו תרצו להתחיל:"
+           state 1  slide 13  "לחצו על המסמך הבא שאותו תרצו לבדוק:"
+           state 2  slide 17  "הגיעה הזמן לבדיקה האחרונה, לחצו על המסמך שעוד לא בדקתם:"
+           state 3  slide 22  "כל הכבוד! זיהינו את התקלות…" — Continue opens (slide 22 is the
+                              only one of the four that carries "המשך")
+         Routing (notes): right card (table) → slide 9, middle (arrows) → 14, left (verbal) → 18.
+         Each branch returns here from its closing screen (12 / 16 / 21), which also marks the
+         document checked. (Slide 22's notes still name the old targets 8 / 13 / 17 — stale copy.)
+         Figma: PlaylistView (196:3235 … 196:3262), per the notes "אפשר להשתמש ב PlaylistView אבל
+         אין פה באמת פליליסט" — its text column and card are used; the mode switch, the paging
+         arrows and the locked cards are not (nothing to page through, nothing locked).
+         Card: white, 2px Natural/300 border, r16, padding 12/10/24, gap 24, label row Body/B-7
+         20 + 30px icon; active (hover/focus) = Subject/500 3px look, drawn without a layout shift.
+         Card width 364 (Figma 200): it carries a landscape document, not a square thumbnail.
+         Status icons: the script's own Checkbox Checked / Crossed glyphs (slides 13/17/22), recoloured
+         to Feedback/Correct/300 and Feedback/Incorrect/300; "לבדיקה" uses the Figma file icon.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="8" id="s8" tabindex="-1" aria-labelledby="s8-text">
+      <!-- Motion: the text column, then the row of cards (one group). -->
+      <div class="hub-text" id="s8-text" data-reveal="1" aria-live="polite">
+        <p class="hub-body" id="s8-body"></p>
+        <p class="hub-instr" id="s8-instr"></p>
+      </div>
+      <div class="hub-cards" data-reveal="2">
+        <div class="hub-card" data-doc="table">
+          <div class="hub-thumb" aria-hidden="true"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="table"></div></div></div>
+          <div class="hub-label" aria-hidden="true"><span class="hub-status"></span><span class="hub-ico"></span></div>
+          <button class="hub-open" type="button" onclick="hubOpen('table')"></button>
+        </div>
+        <div class="hub-card" data-doc="arrows">
+          <div class="hub-thumb" aria-hidden="true"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="arrows"></div></div></div>
+          <div class="hub-label" aria-hidden="true"><span class="hub-status"></span><span class="hub-ico"></span></div>
+          <button class="hub-open" type="button" onclick="hubOpen('arrows')"></button>
+        </div>
+        <div class="hub-card" data-doc="verbal">
+          <div class="hub-thumb" aria-hidden="true"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="verbal"></div></div></div>
+          <div class="hub-label" aria-hidden="true"><span class="hub-status"></span><span class="hub-ico"></span></div>
+          <button class="hub-open" type="button" onclick="hubOpen('verbal')"></button>
+        </div>
+      </div>
+      <button class="btn-continue hidden" id="s8-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 9 (provisional number) — table branch, flowchart step 1: domain and range.
+         Source: script slide 9 (notes: StatementAssessmentQuestion; "אפשרות מענה אחת"; "ללא רמז";
+         correct: התחום = מספרי הכרטיסים, הטווח = מספרי השורות). Feedback copy as authored; correct
+         and final-wrong share one body (as in the script).
+         Figma: no "StatementAssessmentQuestion" frame exists in the library — built as a LOCAL
+         VARIANT of TrueFalseQuestion-Image-ShortSentences (Question Screens 2, 4827:28896 /
+         28903 / 28910 / 28918): statements on the right, a pair of radio pills per statement, the
+         image column on the left. Deltas: the pills carry the script's two answers instead of
+         נכון / לא נכון (so they size to their text, min 128); no א./ב. letters (the script has
+         none); no progress strip (not a practice set); the image is the live table document; the
+         flowchart's step-1 box (as on screen 7) heads the column, continuing the flowchart.
+         One attempt (notes): a check resolves the question. Wrong and correct answers stay visible
+         side by side in every row, so no View My Answer toggle (applicability rule).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="9" id="s9" tabindex="-1" aria-labelledby="s9-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s9-step">
+            <span class="saq-badge" aria-hidden="true">1</span>
+            <p><span class="sr-only">المرحلة 1: </span>نحدّد: ما هو المجال وما هو المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s9-instr">حدّدوا الإجابات الصحيحة:</p>
+          <div class="saq-rows">
+            <p class="saq-stmt" id="s9-q-domain">ما هو المجال؟</p>
+            <div class="saq-opts" data-row="domain" role="radiogroup" aria-labelledby="s9-q-domain">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="tickets" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام التذاكر</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="rows" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام الصفوف</span></button>
+            </div>
+            <p class="saq-stmt" id="s9-q-range">ما هو المجال المقابل؟</p>
+            <div class="saq-opts" data-row="range" role="radiogroup" aria-labelledby="s9-q-range">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="tickets" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام التذاكر</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="rows" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام الصفوف</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 1: جدول">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="table"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 1" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s9-check" disabled onclick="saqCheck('s9')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 10 (provisional number) — table branch, flowchart step 2: does every domain element
+         have a match in the range? Source: script slide 10 (notes: StatementAssessmentQuestion;
+         clickable answers כן / לא; "יש ליצור חיווי כמו הבהוב או מעבר עכבר על התשובות … שיבינו איפה
+         ללחוץ"; correct: כן; one attempt; no hint). Bold "לכל" as in the slide.
+         Same local TrueFalseQuestion variant as screen 9, with ONE row: the step box itself is the
+         statement, so the row carries only its pills (.saq-rows--single). Pill order = the Figma
+         template's (positive answer first, on the right); the slide draws לא on the right.
+         Cue for where to click = the pills' hover fill only; no blinking (producer 2026-10-11).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="10" id="s10" tabindex="-1" aria-labelledby="s10-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s10-step">
+            <span class="saq-badge" aria-hidden="true">2</span>
+            <p><span class="sr-only">المرحلة 2: </span>نفحص: هل <strong>لكل</strong> عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s10-instr">اضغطوا على الإجابة المناسبة:</p>
+          <div class="saq-rows saq-rows--single">
+            <div class="saq-opts" data-row="all" role="radiogroup" aria-labelledby="s10-step">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 1: جدول">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="table"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 1" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s10-check" disabled onclick="saqCheck('s10')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 11 (provisional number) — table branch, flowchart step 3: does every domain element
+         have only ONE match in the range? Source: script slide 11 (notes: StatementAssessmentQuestion;
+         כן / לא; correct: כן; one attempt; no hint). Bold "רק איבר אחד" and "היא פונקציה." as in
+         the slide. Same one-row variant as screen 10; no blinking (producer 2026-10-11).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="11" id="s11" tabindex="-1" aria-labelledby="s11-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s11-step">
+            <span class="saq-badge" aria-hidden="true">3</span>
+            <p><span class="sr-only">المرحلة 3: </span>نفحص: هل يلائم لكل عنصر في المجال <strong>عنصرٌ واحد فقط</strong> في المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s11-instr">اضغطوا على الإجابة المناسبة:</p>
+          <div class="saq-rows saq-rows--single">
+            <div class="saq-opts" data-row="one" role="radiogroup" aria-labelledby="s11-step">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 1: جدول">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="table"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 1" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s11-check" disabled onclick="saqCheck('s11')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 12 (provisional number) — table branch closing: "the table is a function".
+         Source: script slide 12 (notes: HookClosing-02-TextCharacter; "יש להנפיש בועית שימו לב ביחד
+         עם מסגרת אדומה על התמונה, בהשהייה אחרי הופעת השקף"; "להנפיש דמות – מוחאת כפיים").
+         Figma: HookClosing-02-TextCharacter exists only as the Science instance (3684:30877); its
+         roles are used with the math tokens: title = Headings/H-6 (Bold 40, Natural/800), text
+         column right 40 / top 64; companion = a white r16 placeholder card (158 × 171, p16) under a
+         speech bubble (white, 3px Subject/500 stroke, r8, tail).
+         Content-driven deltas: the slide adds the table document (left, as on the slide), so the
+         companion stands bottom-RIGHT (the slide's own position) instead of the template's
+         bottom-left, and its bubble opens to its left with the tail pointing at it; the bubble is
+         wider (440) for the authored "שימו לב" copy.
+         The red frame = the two "שורה 12" cells (rows 101/102) — the slide's red rectangle — drawn
+         on the live document (data-flag). The slide's green checkbox on the document = the hub's
+         verdict row under the document (✓ זו פונקציה), as on screen 8.
+         ⚠️ PLACEHOLDER companion: the selected character's still until the clapping clip arrives.
+         Reaching this screen marks the table checked (HUB.table.closing); Continue → hub (screen 8).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="12" id="s12" tabindex="-1" aria-labelledby="s12-title">
+      <!-- Motion (RTL: right before left): title (right) 1, companion (right) 2, document (left) 3 —
+           companion and document fade only (character media / zoom-measured image). Then, after a
+           pause, the bubble together with the red frame (group 8, producer-approved delay — see
+           styles.css "Screen 12"). -->
+      <div class="hc-stage">
+        <h1 class="hc-title" id="s12-title" data-reveal="1">وجدنا أن البيانات في الجدول تمثّل دالة، ولذلك التذاكر فيه سليمة.</h1>
+        <div class="hc-doc" data-reveal="3" data-reveal-fade>
+          <div class="saq-img zoom-frame" data-zoom-src="true" data-zoom-label="مستند الفريق 1: جدول">
+            <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="table" data-flag="0,1"></div></div></div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 1" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <p class="hub-label hc-verdict"><span>هذه دالة</span><span class="hub-ico" id="s12-verdict-ico" data-verdict="ok"></span></p>
+        </div>
+        <div class="hc-char" data-reveal="2" data-reveal-fade><img loading="lazy" id="s12-char" alt="" decoding="async"></div>
+        <div class="hc-bubble" data-reveal="8">
+          <p><strong>انتبهوا:</strong></p>
+          <p>الصف 12 يظهر مرتين، وهذا سليم لأنه من الممكن أن تكون تذكرتان مرتبطتين بالصف نفسه. المشكلة هي فقط في الاتجاه المعاكس: إذا كانت هناك تذكرة واحدة تؤدي إلى صفّين مختلفين.</p>
+        </div>
+      </div>
+      <button class="btn-continue" id="s12-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 14 (provisional number) — arrows branch, flowchart step 1: domain and range.
+         Source: script slide 14 (notes as slide 9: StatementAssessmentQuestion; one attempt; no
+         hint; התחום = מספרי הכרטיסים, הטווח = מספרי השורות). Screen 9's layout and engine with the
+         arrow-diagram document; the feedback adds "נמשיך לשלב הבא." as authored.
+         Back → hub (ROUTE_BACK). Slide 13 = the hub's state 1 (screen 8).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="14" id="s14" tabindex="-1" aria-labelledby="s14-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s14-step">
+            <span class="saq-badge" aria-hidden="true">1</span>
+            <p><span class="sr-only">المرحلة 1: </span>نحدّد: ما هو المجال وما هو المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s14-instr">حدّدوا الإجابات الصحيحة:</p>
+          <div class="saq-rows">
+            <p class="saq-stmt" id="s14-q-domain">ما هو المجال؟</p>
+            <div class="saq-opts" data-row="domain" role="radiogroup" aria-labelledby="s14-q-domain">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="tickets" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام التذاكر</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="rows" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام الصفوف</span></button>
+            </div>
+            <p class="saq-stmt" id="s14-q-range">ما هو المجال المقابل؟</p>
+            <div class="saq-opts" data-row="range" role="radiogroup" aria-labelledby="s14-q-range">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="tickets" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام التذاكر</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="rows" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام الصفوف</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 2: مخطط بالأسهم">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="arrows"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 2" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s14-check" disabled onclick="saqCheck('s14')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 15 (provisional number) — arrows branch, flowchart step 2: every domain element
+         matched? Source: script slide 15 (StatementAssessmentQuestion; כן / לא; one attempt; no hint).
+         ⚠️ Correct = לא, per the slide's feedback ("נכון! לכרטיסים 204 ו-206 אין שורות מתאימות …
+         ההתאמה אינה פונקציה") and the slide's green outline on "לא". The notes' "תשובה נכונה: כן" is a
+         copy of slide 10's notes — raised with the producer. The branch ends here (not a function),
+         so there is no step 3. No blinking (producer 2026-10-11).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="15" id="s15" tabindex="-1" aria-labelledby="s15-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s15-step">
+            <span class="saq-badge" aria-hidden="true">2</span>
+            <p><span class="sr-only">المرحلة 2: </span>نفحص: هل لكل عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s15-instr">اضغطوا على الإجابة المناسبة:</p>
+          <div class="saq-rows saq-rows--single">
+            <div class="saq-opts" data-row="all" role="radiogroup" aria-labelledby="s15-step">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 2: مخطط بالأسهم">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="arrows"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 2" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s15-check" disabled onclick="saqCheck('s15')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 16 (provisional number) — arrows branch closing: "not a function — fault found".
+         Source: script slide 16 (notes: HookClosing-02-TextCharacter; "הדמות מודה בתנועת ידיים
+         וקדה"). Screen 12's layout: title "כל הכבוד!" (bold) + "איתרנו תקלה והתרענו עליה בזמן!"
+         (regular, as authored) on the right, the arrow document left with the hub's verdict row
+         (✗ זו אינה פונקציה — the slide's red checkbox), the companion bottom-right with the
+         "שימו לב!" bubble. No red frame here; the bubble comes in delayed as on screen 12
+         (data-reveal="8", producer 2026-10-14).
+         ⚠️ PLACEHOLDER companion: the selected character's still until the thank-you/bow clip arrives.
+         Reaching this screen marks the arrows document checked; Continue → hub (screen 8).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="16" id="s16" tabindex="-1" aria-labelledby="s16-title">
+      <!-- Motion (RTL): title (right) 1, companion (right) 2, document (left) 3 — both fade only; then
+           the bubble, delayed (group 8, producer 2026-10-14). -->
+      <div class="hc-stage">
+        <div class="hc-title" data-reveal="1">
+          <h1 id="s16-title">أحسنتم!</h1>
+          <p class="hc-sub">اكتشفنا عطلًا ونبّهنا إليه في الوقت المناسب!</p>
+        </div>
+        <div class="hc-doc" data-reveal="3" data-reveal-fade>
+          <div class="saq-img zoom-frame" data-zoom-src="true" data-zoom-label="مستند الفريق 2: مخطط بالأسهم">
+            <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="arrows"></div></div></div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 2" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <p class="hub-label hc-verdict"><span>هذه ليست دالة</span><span class="hub-ico" id="s16-verdict-ico" data-verdict="no"></span></p>
+        </div>
+        <div class="hc-char" data-reveal="2" data-reveal-fade><img loading="lazy" id="s16-char" alt="" decoding="async"></div>
+        <div class="hc-bubble" data-reveal="8">
+          <p><strong>انتبهوا!</strong></p>
+          <p>لم تُربط أي تذكرة بالصف 5، وهذا يعني أن الصف فارغ، لكن قد تظل هذه دالة.</p>
+          <p>(لكن ما زال يجب أن يلائم لكل تذكرة صفّ)</p>
+        </div>
+      </div>
+      <button class="btn-continue" id="s16-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 18 (provisional number) — verbal branch, flowchart step 1: domain and range.
+         Source: script slide 18 (notes and feedback as slide 14, including "נמשיך לשלב הבא.").
+         Screen 14 with the verbal-description document. Back → hub (ROUTE_BACK).
+         Slide 17 = the hub's state 2 (screen 8).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="18" id="s18" tabindex="-1" aria-labelledby="s18-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s18-step">
+            <span class="saq-badge" aria-hidden="true">1</span>
+            <p><span class="sr-only">المرحلة 1: </span>نحدّد: ما هو المجال وما هو المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s18-instr">حدّدوا الإجابات الصحيحة:</p>
+          <div class="saq-rows">
+            <p class="saq-stmt" id="s18-q-domain">ما هو المجال؟</p>
+            <div class="saq-opts" data-row="domain" role="radiogroup" aria-labelledby="s18-q-domain">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="tickets" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام التذاكر</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="rows" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام الصفوف</span></button>
+            </div>
+            <p class="saq-stmt" id="s18-q-range">ما هو المجال المقابل؟</p>
+            <div class="saq-opts" data-row="range" role="radiogroup" aria-labelledby="s18-q-range">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="tickets" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام التذاكر</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="rows" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>أرقام الصفوف</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 3: وصف لفظي">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="verbal"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 3" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s18-check" disabled onclick="saqCheck('s18')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 19 (provisional number) — verbal branch, flowchart step 2: every domain element
+         matched? Source: script slide 19 (StatementAssessmentQuestion; כן / לא; correct: כן — notes,
+         feedback and the slide's green outline agree; one attempt; no hint). No blinking
+         (producer 2026-10-11).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="19" id="s19" tabindex="-1" aria-labelledby="s19-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s19-step">
+            <span class="saq-badge" aria-hidden="true">2</span>
+            <p><span class="sr-only">المرحلة 2: </span>نفحص: هل لكل عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s19-instr">اضغطوا على الإجابة المناسبة:</p>
+          <div class="saq-rows saq-rows--single">
+            <div class="saq-opts" data-row="all" role="radiogroup" aria-labelledby="s19-step">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 3: وصف لفظي">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="verbal"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 3" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s19-check" disabled onclick="saqCheck('s19')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 20 (provisional number) — verbal branch, flowchart step 3: only ONE match?
+         Source: script slide 20 (StatementAssessmentQuestion; כן / לא; correct: לא — overlapping
+         ranges; one attempt; no hint). Bold "רק" (only that word, as this slide bolds it) and
+         "וזו אינה פונקציה." as in the slide. No blinking (producer 2026-10-11).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="20" id="s20" tabindex="-1" aria-labelledby="s20-step">
+      <!-- Motion: the question column (right) first, then the document (left) — RTL order. -->
+      <div class="saq-stage">
+        <div class="saq-col" data-reveal="1">
+          <div class="saq-step" id="s20-step">
+            <span class="saq-badge" aria-hidden="true">3</span>
+            <p><span class="sr-only">المرحلة 3: </span>نفحص: هل يلائم لكل عنصر في المجال عنصرٌ واحد <strong>فقط</strong> في المجال المقابل؟</p>
+          </div>
+          <p class="saq-instr" id="s20-instr">اضغطوا على الإجابة المناسبة:</p>
+          <div class="saq-rows saq-rows--single">
+            <div class="saq-opts" data-row="one" role="radiogroup" aria-labelledby="s20-step">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="saq-img zoom-frame" data-reveal="2" data-reveal-fade data-zoom-src="true" data-zoom-label="مستند الفريق 3: وصف لفظي">
+          <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="verbal"></div></div></div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 3" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s20-check" disabled onclick="saqCheck('s20')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 21 (provisional number) — verbal branch closing: overlapping ranges, not a function.
+         Source: script slide 21 (notes: HookClosing-02-TextCharacter). Screen 16's layout: "כל הכבוד!"
+         (bold) + the authored line (regular; the slide's double space dropped), the verbal document
+         with the verdict row (✗ זו אינה פונקציה — the slide's red checkbox), the companion
+         bottom-right.
+         ⚠️ OPEN (raised with the producer): the notes ask for a "שימו לב" bubble with a red frame on
+         the image after a few seconds, a popup opened by a button, and Continue enabled only after
+         the popup opens — but the slide carries no bubble copy, no red frame, no popup content and
+         no button. Nothing is invented: no bubble, no popup, Continue enabled. Add them when the
+         content arrives (bubble + data-flag as on screen 12).
+         ⚠️ PLACEHOLDER companion: the selected character's still.
+         Reaching this screen marks the verbal document checked; Continue → hub (screen 8).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="21" id="s21" tabindex="-1" aria-labelledby="s21-title">
+      <!-- Motion (RTL): title (right) 1, companion (right) 2, document (left) 3 — both fade only. -->
+      <div class="hc-stage">
+        <div class="hc-title" data-reveal="1">
+          <h1 id="s21-title">أحسنتم!</h1>
+          <p class="hc-sub">اكتشفنا أن هناك تذاكر مرتبطة بأكثر من صف واحد<br>وبذلك منعنا الارتباك عند الدخول إلى الحفل.</p>
+        </div>
+        <div class="hc-doc" data-reveal="3" data-reveal-fade>
+          <div class="saq-img zoom-frame" data-zoom-src="true" data-zoom-label="مستند الفريق 3: وصف لفظي">
+            <div class="zoom-img-inner sdoc-box"><div class="sdoc-scaler"><div class="sdoc-slot" data-doc="verbal"></div></div></div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير مستند الفريق 3" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <p class="hub-label hc-verdict"><span>هذه ليست دالة</span><span class="hub-ico" id="s21-verdict-ico" data-verdict="no"></span></p>
+        </div>
+        <div class="hc-char" data-reveal="2" data-reveal-fade><img loading="lazy" id="s21-char" alt="" decoding="async"></div>
+      </div>
+      <button class="btn-continue" id="s21-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 23 (provisional number) — bridge to the graph and the algebraic representation.
+         Source: script slide 23 (notes: TextWithCallout (media=image)). Slide 22 = the hub's state 3.
+         Figma: TextWithCallout media=image (982:17031, in the file's "design templates request"
+         section): text column right (790, top 64; Body/B-6 bold / Body/B-4 regular, gap 16), image
+         column left (304, bottom-aligned) carrying a speech bubble above it.
+         Content-driven deltas: no section title (the slide has none); the image slot holds the
+         companion (the slide's character with its bubble "נתחיל בגרף ונמשיך בייצוג אלגברי"); the
+         slide's two representation cards (גרף right, ייצוג אלגברי left) sit under the text in the
+         text column. The graph is LIVE SVG (buildGraph in 70-screens.js) — the slide crops the middle
+         graph of ppt/media image13 (the broken line with the dashed vertical line at x = 4).
+         Bold runs as in the slide. Back → hub (ROUTE_BACK).
+         ⚠️ PLACEHOLDER companion: the selected character's still.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="23" id="s23" tabindex="-1" aria-labelledby="s23-text">
+      <!-- Motion: text (right), the two cards (one group), then the companion with its bubble as ONE
+           fade group, no stagger (animation-system → Video zones: character + attached bubble). -->
+      <div class="tc-stage">
+        <div class="tc-text" id="s23-text" data-reveal="1">
+          <p>فحصنا جدولًا ومخططًا بالأسهم ووصفًا لفظيًا.</p>
+          <p><strong>الآن نرى كيف يظهر المبدأ نفسه أيضًا في الرسم البياني وفي التمثيل الجبري.</strong></p>
+          <p>نطرح السؤال نفسه في كل تمثيل:</p>
+          <p><strong>هل يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل؟</strong></p>
+        </div>
+        <div class="tc-cards" data-reveal="2">
+          <div class="tc-card">
+            <p class="tc-card-title">رسم بياني</p>
+            <div class="tc-graph" data-graph="zigzag"></div>
+          </div>
+          <div class="tc-card">
+            <p class="tc-card-title">تمثيل جبري</p>
+            <p class="tc-formula"><bdi dir="ltr">ƒ(x) = 2x + 6</bdi></p>
+          </div>
+        </div>
+        <div class="tc-media" data-reveal="3" data-reveal-fade><img loading="lazy" id="s23-char" alt="" decoding="async"></div>
+        <div class="tc-bubble" data-reveal="3" data-reveal-fade><p>نبدأ بالرسم البياني<br>ونتابع بالتمثيل الجبري</p></div>
+      </div>
+      <button class="btn-continue" id="s23-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 24 — "ייצוג גרפי" (script slide 24). ImageOnlyDragAndDropQuestion (Figma 391:4247 …
+         391:4508, section "Drag and Drop Questions"): text block, the draggable images in a row of
+         slots, the drop targets under them with their labels. The DDC engine (70-screens.js, ported
+         from probability-20) drives it: ONE attempt, no hint (script notes), a View My Answer toggle
+         on a wrong answer (Figma states 05/06).
+         The images are LIVE SVG graphs (buildGraph): blue = image13's middle panel (the slide's own
+         crop), orange = image13's left panel — ⚠️ the slide shows only the blue graph; the orange one
+         is inferred from the feedback copy and image13 (raised with the producer).
+         Each target's label is the slide's pair: the verdict (bold) and the test result under it.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="24" id="s24" tabindex="-1" aria-labelledby="s24-title">
+      <!-- Motion: text, the graphs row, the targets row — the draggables and the boxes fade only
+           (measured interactive elements; animation-system → Rule precedence #1). -->
+      <div class="iod-stage">
+        <div class="iod-content">
+          <div class="iod-text" data-reveal="1">
+            <h2 class="iod-title" id="s24-title">تمثيل بياني</h2>
+            <p class="iod-body">لدينا في الرسم البياني طريقة سريعة لفحص ما إذا كان يلائم لكل <bdi>X</bdi> <bdi>y</bdi> واحد فقط: <strong>اختبار المستقيم العمودي</strong>.</p>
+            <p class="iod-instr">تأمّلوا كل رسم بياني وافحصوا: هل توجد قيمة <bdi>X</bdi> يقطع عندها المستقيم العمودي الرسم البياني في أكثر من نقطة واحدة؟ جرّوا كل رسم بياني إلى المكان المناسب.</p>
+            <p class="sr-only" id="s24-kbd">بلوحة المفاتيح: اختاروا رسمًا بيانيًا بواسطة Enter أو المسافة، ثم اختاروا مكانًا. Delete يعيد الرسم البياني من مكانه. Escape يلغي الاختيار.</p>
+          </div>
+
+          <!-- The graphs first in the DOM (keyboard flow: pick up, Tab forward to a target). -->
+          <ul class="ddc-events iod-tray" aria-label="الرسوم البيانية" data-reveal="2" data-reveal-fade>
+            <li class="iod-slot"><button class="ddc-pill iod-card" type="button" data-item="blue" aria-pressed="false" aria-describedby="s24-kbd"
+                data-say="الرسم البياني الأزرق: خط منكسر من النقطة (0.25, 1) إلى (2, 4)، إلى (4, 3) وحتى (7, 7)، وعليه خط عمودي متقطع عند x = 4."><span class="iod-graph" data-graph="zigzag"></span></button></li>
+            <li class="iod-slot"><button class="ddc-pill iod-card" type="button" data-item="orange" aria-pressed="false" aria-describedby="s24-kbd"
+                data-say="الرسم البياني البرتقالي: خط منكسر من النقطة (1, 1) إلى (7, 4)، وعودة إلى (2, 7)، وعليه خط عمودي متقطع عند x = 4."><span class="iod-graph" data-graph="arrowhead"></span></button></li>
+          </ul>
+
+          <!-- Drag gesture hint (decorative; s24Gh* in 70-screens.js places it from the real cards/places). -->
+          <div class="dgh" id="s24-gh" aria-hidden="true"><img src="../unit-assets/img/cursor-hand.svg" alt=""></div>
+          <!-- Targets after the graphs. RTL order = the slide's: "זו פונקציה" right. -->
+          <ul class="ddc-targets iod-targets" aria-label="الأماكن" data-reveal="3" data-reveal-fade>
+            <li class="iod-col">
+              <button class="ddc-zone iod-zone" type="button" data-zone="yes" data-label="هذه دالة، يجتاز الفحص" aria-describedby="s24-kbd"></button>
+              <p class="iod-label" aria-hidden="true"><strong>هذه دالة</strong><span>يجتاز الفحص</span></p>
+            </li>
+            <li class="iod-col">
+              <button class="ddc-zone iod-zone" type="button" data-zone="no" data-label="هذه ليست دالة، لا يجتاز الفحص" aria-describedby="s24-kbd"></button>
+              <p class="iod-label" aria-hidden="true"><strong>هذه ليست دالة</strong><span>لا يجتاز الفحص</span></p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s24-check" disabled onclick="ddcCheck('s24')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 25 — "ייצוג אלגברי" (script slide 25). TextWithCallout (media=image), Figma 982:17031,
+         as screen 23 (.tc-*), WITH the template's Section Title (982:17033: H-6 centred, top 64) —
+         the slide has a title — so the text column starts at the template's content top (150).
+         The slide's two examples sit in one centred row under "למשל:" (the slide staggers them).
+         ⚠️ The slide's first line carries an equation object that reads only "f(x) =" (the script's
+         own rendering, ppt/media image14) — kept exactly so; raised with the producer.
+         Bold runs as in the slide. Companion + bubble "המשיכו כדי לגלות!" as on screen 23.
+         ⚠️ PLACEHOLDER companion: the selected character's still.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="25" id="s25" tabindex="-1" aria-labelledby="s25-title">
+      <!-- Motion: title, then the text line by line (each paragraph and the formula row its own group), then the
+           companion with its bubble as ONE fade group — slower than the default (producer 2026-11-19, styles.css #s25). -->
+      <div class="tc-stage">
+        <h2 class="tc-title" id="s25-title" data-reveal="1">تمثيل جبري</h2>
+        <div class="tc-text tc-text--titled">
+          <p data-reveal="2">نحصل في تمثيل جبري من الشكل <bdi dir="ltr">ƒ(x) =</bdi> لكل قيمة لـ<bdi>x</bdi> على نتيجة واحدة ووحيدة.</p>
+          <p data-reveal="3"><strong>لذلك تمثيل كهذا يمثّل دالة.</strong></p>
+          <p data-reveal="4">مثلًا:</p>
+          <div class="tc-examples" data-reveal="5">
+            <p class="tc-formula-chip"><bdi dir="ltr">ƒ(x) = 2x + 6</bdi></p>
+            <p class="tc-formula-chip"><bdi dir="ltr">ƒ(x) = −4x</bdi></p>
+          </div>
+          <p data-reveal="6">تعويض قيمة معيّنة مكان <bdi>x</bdi> يعطي في الحالتين نتيجة <strong>واحدة فقط.</strong></p>
+          <p data-reveal="7">لكن هل كل علاقة جبرية بين <bdi>x</bdi> و<bdi>y</bdi> تمثل دالة لـ<bdi>x</bdi>؟</p>
+        </div>
+        <div class="tc-media" data-reveal="8" data-reveal-fade><img loading="lazy" id="s25-char" alt="" decoding="async"></div>
+        <div class="tc-bubble" data-reveal="8" data-reveal-fade><p>تابعوا كي تكتشفوا!</p></div>
+      </div>
+      <button class="btn-continue" id="s25-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 26 — vertical vs horizontal line (script slide 26). TextWithCallout (media=image),
+         Figma 982:17031, as screens 23/25 (.tc-*). No title on the slide → text at top 64 (as 23).
+         The slide's two images (image16 "הגרף של x = 5", image15 "הגרף של y = 5") are LIVE SVG
+         graphs (buildRangeGraph), each with its caption as live text, side by side under the text.
+         The script's "5x=" is the reversed "x = 5" (an LTR run in RTL text); "5 = y ," → "y = 5,".
+         Bold runs as in the slide.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="26" id="s26" tabindex="-1" aria-labelledby="s26-text">
+      <!-- Motion, slow (producer 2026-11-19): the not-a-function text, its graph (x = 5), then the function text,
+           its graph (y = 5). Two rows — text on the right, its graph on the left (the slide layout). -->
+      <div class="tc-stage">
+        <div class="s26-row">
+          <div class="tc-text" id="s26-text" data-reveal="1">
+            <p>حالة المستقيم <strong>العمودي</strong>: <strong>هذه ليست دالة</strong>.</p>
+            <p>عندما يكون المستقيم <bdi dir="ltr">x = 5</bdi>، يلائم لهذه القيمة من المجال عددٌ لا نهائي من القيم في المجال المقابل،<br>ولذلك <strong>هذه ليست دالة.</strong></p>
+          </div>
+          <figure class="tc-graph-fig zoom-frame" data-reveal="2" data-zoom-label="تكبير الرسم البياني لـx = 5">
+            <figcaption>الرسم البياني لـ<bdi dir="ltr">x = 5</bdi></figcaption>
+            <div class="tc-graph-svg zoom-img-inner" data-graph="vline5"></div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير الرسم البياني لـx = 5" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </figure>
+        </div>
+        <div class="s26-row">
+          <div class="tc-text" data-reveal="3">
+            <p>أما المستقيم <strong>الأفقي</strong>، مثلًا <bdi dir="ltr">y = 5</bdi>، فتوجد قيمة واحدة لكل قيمة لـ<bdi>x</bdi> ولذلك <strong>هو دالة</strong>.</p>
+          </div>
+          <figure class="tc-graph-fig zoom-frame" data-reveal="4" data-zoom-label="تكبير الرسم البياني لـy = 5">
+            <figcaption>الرسم البياني لـ<bdi dir="ltr">y = 5</bdi></figcaption>
+            <div class="tc-graph-svg zoom-img-inner" data-graph="hline5"></div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير الرسم البياني لـy = 5" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </figure>
+        </div>
+      </div>
+      <button class="btn-continue" id="s26-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 27 — "נסכם" (script slide 27). The TextWithCallout frame with its Section Title (as
+         screen 25). Notes: "פופ-אפ בלחיצה על אייקון", "דמות מצביעה על האייקון": the round table icon
+         (ppt/media image17.svg) opens the pocket table (#pocket-modal, a GLOBAL dialog outside the
+         screens — the script says it accompanies the practice, so later screens open the same one).
+         The icon sits at the left end of the text column, next to the companion (bottom-left).
+         ⚠️ PLACEHOLDER companion: the selected character's still — the "pointing" pose has no asset.
+         Continue is not gated on opening the table (the notes do not ask for it).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="27" id="s27" tabindex="-1" aria-labelledby="s27-title">
+      <!-- Motion: title and text come with the narration (.narr-seg); the companion and the pocket-table icon
+           (.narr-after) fade in when the narration first ends (producer 2026-11-19); on a return they are there at once. -->
+      <div class="tc-stage">
+        <h2 class="tc-title" id="s27-title" data-reveal="1"><span class="narr-seg" data-t="0.08">نلخّص</span></h2>
+        <div class="tc-text tc-text--titled" data-reveal="2">
+          <p><span class="narr-seg" data-t="1.62">يمكن</span> <span class="narr-seg" data-t="1.91">أن</span> <span class="narr-seg" data-t="2.06">تظهر</span> <span class="narr-seg" data-t="2.35">الدالة</span> <span class="narr-seg" data-t="2.79">في</span> <span class="narr-seg" data-t="2.93">جدول،</span> <span class="narr-seg" data-t="3.6">في</span> <span class="narr-seg" data-t="3.9">مخطط</span> <span class="narr-seg" data-t="4.27">بالأسهم،</span> <span class="narr-seg" data-t="5.24">في</span> <span class="narr-seg" data-t="5.64">رسم</span> <span class="narr-seg" data-t="6.38">بياني،</span> <span class="narr-seg" data-t="6.85">في</span> <span class="narr-seg" data-t="7.02">وصف</span> <span class="narr-seg" data-t="7.47">لفظي</span> <span class="narr-seg" data-t="7.98">أو</span> <span class="narr-seg" data-t="8.13">في</span> <span class="narr-seg" data-t="8.29">تمثيل</span> <span class="narr-seg" data-t="8.83">جبري.</span></p>
+          <p><span class="narr-seg" data-t="9.61">نفحص</span> <span class="narr-seg" data-t="9.91">المبدأ</span> <span class="narr-seg" data-t="10.36">نفسه</span> <span class="narr-seg" data-t="10.67">في</span> <span class="narr-seg" data-t="10.82">كل</span> <span class="narr-seg" data-t="10.97">تمثيل:</span> <strong><span class="narr-seg" data-t="11.47">يلائم</span> <span class="narr-seg" data-t="12.34">لكل</span> <span class="narr-seg" data-t="12.7">عنصر</span> <span class="narr-seg" data-t="13.08">في</span> <span class="narr-seg" data-t="13.26">المجال</span> <span class="narr-seg" data-t="13.83">عنصرٌ</span> <span class="narr-seg" data-t="14.2">واحد</span> <span class="narr-seg" data-t="14.58">فقط</span> <span class="narr-seg" data-t="14.86">في</span> <span class="narr-seg" data-t="15.04">المجال</span> <span class="narr-seg" data-t="15.6">المقابل.</span></strong></p>
+          <p class="tc-gap"><span class="narr-seg" data-t="17.68">اضغطوا</span> <span class="narr-seg" data-t="18.09">على</span> <span class="narr-seg" data-t="18.29">الأيقونة</span> <span class="narr-seg" data-t="18.83">لفتح</span> <span class="narr-seg" data-t="19.11">«جدول</span> <span class="narr-seg" data-t="19.38">الجيب»</span> <span class="narr-seg" data-t="19.72">الخاص</span> <span class="narr-seg" data-t="20.19">بكم.</span></p>
+          <p><span class="narr-seg" data-t="20.86">يرافقكم</span> <span class="narr-seg" data-t="21.4">الجدول</span> <span class="narr-seg" data-t="21.85">طوال</span> <span class="narr-seg" data-t="22.16">التدريب</span> <span class="narr-seg" data-t="22.87">ويذكّركم</span> <span class="narr-seg" data-t="23.63">بما</span> <span class="narr-seg" data-t="23.89">يجب</span> <span class="narr-seg" data-t="24.16">فحصه</span> <span class="narr-seg" data-t="24.5">في</span> <span class="narr-seg" data-t="24.67">كل</span> <span class="narr-seg" data-t="24.85">نوع</span> <span class="narr-seg" data-t="25.11">من</span> <span class="narr-seg" data-t="25.28">التمثيل.</span></p>
+        </div>
+        <div class="tc-media narr-after"><img loading="lazy" id="s27-char" alt="" decoding="async"></div>
+        <!-- The pocket-table icon under the text it introduces, the companion (mirrored) pointing at it
+             (producer 2026-11-01; it was in the corner beside the report flag). Fades in with the companion. -->
+        <button class="pocket-btn pocket-btn--intro narr-after" type="button" id="s27-pocket" onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+          <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+      <audio id="s27-audio" src="../unit-assets/sounds/slide27.mp3" preload="none"></audio>
+      <!-- Narration control = Figma "Mode Buttons" (Type=Action; Text Reading with Audio 6737:29097): top-right pill,
+           "האזנה" + play / "עצירה" + pause, the glyph in a white circle (producer 2026-11-26, was the bottom-bar pill). -->
+      <button class="narr-btn" id="s27-audio-btn" type="button" onclick="narrToggle('s27')" aria-label="إيقاف السرد الصوتي">
+        <span class="narr-label">إيقاف</span>
+        <svg class="narr-ico" viewBox="0 0 30 30" width="26" height="26" aria-hidden="true"><circle cx="15" cy="15" r="10.68" fill="#fff"/><path class="narr-glyph narr-glyph--play" transform="translate(11.06 9.12)" d="M0.947695 11.7349C0.42506 11.7349 0 11.3098 0 10.7872V0.947695C0 0.42506 0.42506 0 0.947695 0C1.11319 0 1.27199 0.0430482 1.41931 0.128188L9.94059 5.0481C10.2368 5.21902 10.4138 5.52546 10.4138 5.86761C10.4138 6.20976 10.2368 6.5162 9.94059 6.68712L1.41931 11.607C1.27199 11.6922 1.11319 11.7352 0.947695 11.7352V11.7349Z"/><path class="narr-glyph narr-glyph--pause" transform="translate(11.52 10.53)" d="M2.00005 0H0.63735C0.285351 0 0 0.285352 0 0.63735V9.1311C0 9.4831 0.285351 9.76845 0.63735 9.76845H2.00005C2.35205 9.76845 2.6374 9.4831 2.6374 9.1311V0.63735C2.6374 0.285352 2.35205 0 2.00005 0ZM6.6375 0H5.2748C4.9228 0 4.63745 0.285352 4.63745 0.63735V9.1311C4.63745 9.4831 4.9228 9.76845 5.2748 9.76845H6.6375C6.9895 9.76845 7.27485 9.4831 7.27485 9.1311V0.63735C7.27485 0.285352 6.9895 0 6.6375 0Z"/></svg>
+      </button>
+      <button class="btn-continue" id="s27-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 28 — TransitionScreen, ShortText (script slide 28; Figma 4905:25066), the s1-* block
+         from probability-20. No lead-in; headline H-4 + closing line B-1.
+         Media: the script's still (ppt/media image19 → unit-assets/img/s28-characters-opt.jpg, two
+         characters dressed for the trip) in a 16:9 frame 294 high (the node's character height),
+         feet on the bar line. ⚠️ Raised: is it the final asset, or a stand-in for a clip of the
+         selected character (the template's default)?
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="28" id="s28" tabindex="-1" aria-labelledby="s28-title">
+      <div class="s1-content">
+        <div class="s1-text" data-reveal="1">
+          <h2 class="s1-title" id="s28-title">نبدأ التدريب بعد قليل</h2>
+          <p class="s1-subtitle">لكن قبل ذلك، تعالوا نحلّ تمرينًا واحدًا معًا</p>
+        </div>
+        <!-- Motion: the video zone (here the image stand-in) fades in as group 1 with the text (animation-system → Video zones). -->
+        <div class="s1-video-wrap s1-video-wrap--wide" data-reveal="1" data-reveal-fade>
+          <div class="s1-video-clip">
+            <img loading="lazy" class="s1-char-media" src="../unit-assets/img/s28-characters-opt.jpg" alt="" decoding="async">
+          </div>
+        </div>
+      </div>
+      <button class="btn-continue" id="s28-continue" onclick="advanceScreen()"><span class="nav-label" data-label="هل نبدأ؟"><span>هل نبدأ؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 29 — guided practice, step 0 (script slide 29). GuidedMathPracticeScreen
+         (720-templates), Figma Guided Instruction Flow State 01 - Text (4384:35454 / 3580:25990):
+         an EXPLANATORY step (B1) — no controls, Continue ungated. Layout per the node: 40px sides,
+         the right column 683 wide = the bold instruction (Body/B-6) over the "Instruction" card (white,
+         2px Subject/500, r24, px32 py20) that holds the exercise — the PERSISTENT CONTEXT of the
+         run (slides 29–33 repeat it), so it is built as .gm-exercise and reused unchanged. The left
+         column (the node's Guided Step card on later steps) holds, on this step, the companion and
+         its bubble "תיכף נפתור יחד, שלב אחר שלב" (as the slide). No section title (none on the slide).
+         ⚠️ PLACEHOLDER companion: the selected character's still.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="29" id="s29" tabindex="-1" aria-labelledby="s29-instr">
+      <!-- Motion: instruction + exercise (right), then the companion with its bubble as ONE fade group. -->
+      <div class="tc-stage">
+        <div class="gm-main" data-reveal="1">
+          <p class="gm-instr" id="s29-instr">تأمّلوا التمرين التالي. لا تحلّوه.<br>فقط انظروا إلى المعطيات وفكّروا في اتجاه للحل.</p>
+          <div class="gm-exercise" data-exercise="bus"></div>
+        </div>
+        <div class="tc-media gm-media" data-reveal="2" data-reveal-fade><img loading="lazy" id="s29-char" alt="" decoding="async"></div>
+        <div class="tc-bubble gm-bubble" data-reveal="2" data-reveal-fade><p>نحلّه معًا بعد قليل،<br>خطوة بخطوة</p></div>
+      </div>
+      <button class="btn-continue" id="s29-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screens 30–32 — guided practice, steps 1–3 (script slides 30–32). GuidedMathPracticeScreen,
+         OPTION-BASED steps (B2) — Figma Guided Instruction Flow Binary Choice states (4384:35461 /
+         35462 / 35460). Right: the persistent exercise card at the same place as on 29 (no
+         instruction line on these slides). Left: the Guided Step card (Purple/900, 459, p26, r24,
+         white Body/B-4, bulb icon from the component) with the step's text — bold as in the slides —
+         and its answer capsules (Guided Instruction-Answer Option). Selecting is submitting: the
+         click reveals the correct capsule and locks the step; Continue waits for it (GMQ engine in
+         70-screens.js). No verbal feedback, no hint, no second attempt (none in the script).
+         Correct answers: 30 "שם התלמיד" (slide 31 states it), 31 "כן" and 32 "כן" (slides 32/33).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="30" id="s30" tabindex="-1" aria-labelledby="s30-step">
+      <!-- Motion (RTL: right before left): the exercise card (right), then the step card (left). -->
+      <div class="tc-stage">
+        <div class="gm-step" id="s30-step" data-reveal="2">
+          <img class="gm-bulb" src="../unit-assets/img/icon-bulb.svg" alt="" aria-hidden="true">
+          <p>نفحص مرحلة بعد مرحلة كما تعلّمنا كي نجيب.</p>
+          <p><strong>المرحلة 1: نحدّد ما هو المجال وما هو المجال المقابل.</strong></p>
+          <p>يُخصَّص لكل طالب رقم حافلة في هذه الحالة.</p>
+          <p id="s30-q">ما هو المجال؟</p>
+          <div class="gm-opts" role="group" aria-labelledby="s30-q">
+            <button class="gm-opt gm-opt--long" type="button" data-opt="name" aria-pressed="false"><span class="gm-opt-label">اسم الطالب</span></button>
+            <button class="gm-opt gm-opt--long" type="button" data-opt="bus" aria-pressed="false"><span class="gm-opt-label">رقم الحافلة</span></button>
+          </div>
+        </div>
+        <div class="gm-main gm-main--step" data-reveal="1"><div class="gm-exercise" data-exercise="bus"></div></div>
+      </div>
+      <button class="btn-continue" id="s30-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <section class="screen" data-screen="31" id="s31" tabindex="-1" aria-labelledby="s31-step">
+      <div class="tc-stage">
+        <div class="gm-step" id="s31-step" data-reveal="2">
+          <img class="gm-bulb" src="../unit-assets/img/icon-bulb.svg" alt="" aria-hidden="true">
+          <p>المجال هو اسم الطالب والمجال المقابل هو رقم الحافلة.</p>
+          <p><strong>ننتقل إلى المرحلة 2: هل لكل عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</strong></p>
+          <p id="s31-q">أي، هل لكل طالب يوجد رقم حافلة؟</p>
+          <div class="gm-opts" role="group" aria-labelledby="s31-q">
+            <button class="gm-opt" type="button" data-opt="yes" aria-pressed="false"><span class="gm-opt-label">نعم</span></button>
+            <button class="gm-opt" type="button" data-opt="no" aria-pressed="false"><span class="gm-opt-label">لا</span></button>
+          </div>
+        </div>
+        <div class="gm-main gm-main--step" data-reveal="1"><div class="gm-exercise" data-exercise="bus"></div></div>
+      </div>
+      <button class="btn-continue" id="s31-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <section class="screen" data-screen="32" id="s32" tabindex="-1" aria-labelledby="s32-step">
+      <div class="tc-stage">
+        <div class="gm-step" id="s32-step" data-reveal="2">
+          <img class="gm-bulb" src="../unit-assets/img/icon-bulb.svg" alt="" aria-hidden="true">
+          <p>لكل طالب يوجد رقم حافلة، ولذلك ننتقل <strong>إلى المرحلة 3: هل يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل؟</strong></p>
+          <p id="s32-q">أي، هل لكل طالب رقم حافلة واحد فقط؟</p>
+          <div class="gm-opts" role="group" aria-labelledby="s32-q">
+            <button class="gm-opt" type="button" data-opt="yes" aria-pressed="false"><span class="gm-opt-label">نعم</span></button>
+            <button class="gm-opt" type="button" data-opt="no" aria-pressed="false"><span class="gm-opt-label">لا</span></button>
+          </div>
+        </div>
+        <div class="gm-main gm-main--step" data-reveal="1"><div class="gm-exercise" data-exercise="bus"></div></div>
+      </div>
+      <button class="btn-continue" id="s32-continue" disabled onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 33 — guided practice, the conclusion (script slide 33): an EXPLANATORY step (B1).
+         The step card holds the conclusion (bold "היא פונקציה." as in the slide); under it, the
+         companion with its bubble "בעזרת בדיקת שלושת השלבים…" (bubble right of the character, tail
+         towards it, as on the slide). The exercise card stays on the right. Last screen of
+         component 1: Continue hands over to component 2.
+         ⚠️ PLACEHOLDER companion: the selected character's still.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="33" id="s33" tabindex="-1" aria-labelledby="s33-step">
+      <!-- Motion (RTL): the exercise card (right), the step card (left), then the companion with its
+           bubble as ONE fade group. -->
+      <div class="tc-stage">
+        <div class="gm-step" id="s33-step" data-reveal="2">
+          <img class="gm-bulb" src="../unit-assets/img/icon-bulb.svg" alt="" aria-hidden="true">
+          <p>الآن يمكننا أن نستنتج:</p>
+          <p>الملائمة: طالب ← رقم حافلته،<br><strong>هي دالة.</strong></p>
+        </div>
+        <div class="gm-main gm-main--step" data-reveal="1"><div class="gm-exercise" data-exercise="bus"></div></div>
+        <div class="tc-media gm-media gm-media--low" data-reveal="3" data-reveal-fade><img loading="lazy" id="s33-char" alt="" decoding="async"></div>
+        <div class="tc-bubble gm-bubble--side" data-reveal="3" data-reveal-fade><p>بمساعدة فحص المراحل الثلاث، من السهل تحديد ما إذا كانت الملائمة دالة.</p></div>
+      </div>
+      <button class="btn-continue" id="s33-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 34 — TransitionScreen, ShortText (script slide 34, "מסך הזנקה"; Figma 4905:25066),
+         the s1-* block as screen 28. No lead-in; headline H-4 + closing line B-1, as the slide.
+         Continue reads "שנתחיל?" (all transition screens, 2026-11-02).
+         Media: the producer's warm-up clip of the character chosen on screen 3 (CHARACTER_CLIPS.warmup,
+         unit-assets/video, 2026-10-14) — decorative, muted, one play, no loop, restarted on every
+         entry (playScreenClips).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="34" id="s34" tabindex="-1" aria-labelledby="s34-title">
+      <div class="s1-content">
+        <div class="s1-text" data-reveal="1">
+          <h2 class="s1-title" id="s34-title">هيا نبدأ بالإحماء</h2>
+          <p class="s1-subtitle">سؤال خفيف قبل أن نتقدم</p>
+        </div>
+        <!-- Motion: the video zone fades in as group 1 with the text (animation-system → Video zones). -->
+        <div class="s1-video-wrap" data-reveal="1" data-reveal-fade>
+          <div class="s1-video-clip">
+            <video class="s1-char-media s1-char-video" id="s34-char-video" muted playsinline preload="auto"
+                   disablepictureinpicture aria-hidden="true"></video>
+          </div>
+        </div>
+      </div>
+      <button class="btn-continue" id="s34-continue" onclick="advanceScreen()"><span class="nav-label" data-label="هل نبدأ؟"><span>هل نبدأ؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 35 — the warm-up question (script slide 35). SingleChoiceQuestion - ImageOptions
+         (Figma 2134:26156 / 26163 / 26170 / 26178): the options ARE the pictures. LOCAL VARIANT:
+         two options instead of four, so the cards are 400 wide (the node's 283 square would shrink
+         the diagrams below legibility); the card keeps the node's states — Static (3px
+         Natural/Alpha/200 40%, r16), Selected (Subject/100 fill, 3px Subject/500, r24), Correct /
+         Incorrect (3px #609e12 / #b20010 with the 32px ✓ / ✗ badge on the corner) — and the
+         node's caption under the card (Headings/H-8, 32 bold). No progress strip (one question).
+         The diagrams are live SVG (buildArrowDiagram, as the staff documents), drawn from
+         image21 (א׳) / image22 (ב׳); their colours are the script's (content colours).
+         Notes: correct = ב׳, one attempt, no hint. Correct and wrong bodies are the same text.
+         The pocket-table icon: the notes' global remark — top left, blinking, opens the pocket
+         table. ⚠️ PLACEHOLDER companion (the slide's image23 points up at it).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="35" id="s35" tabindex="-1" aria-labelledby="s35-q">
+      <!-- Motion: question, the two diagrams, then the companion with its bubble as ONE fade group.
+           The pocket-table icon is NOT revealed (corner chrome beside the report flag, as on s27 and
+           every practice screen) — so the reveal never overrides its blink (.is-blinking). -->
+      <div class="tc-stage">
+        <div class="sci-text" data-reveal="1">
+          <h2 class="sci-title" id="s35-q">أيُّ المخططات التالية تمثّل دالة؟</h2>
+          <p class="sci-instr">اضغطوا على المخطط المناسب.</p>
+        </div>
+        <div class="scq-answers sci-answers" role="radiogroup" aria-labelledby="s35-q" data-reveal="2">
+          <div class="sci-item">
+            <button class="sci-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)" aria-labelledby="s35-cap-a" aria-describedby="s35-desc-a">
+              <span class="sci-slot" data-diagram="a"></span>
+            </button>
+            <p class="sci-cap" id="s35-cap-a">المخطط أ</p>
+            <p class="sr-only" id="s35-desc-a" data-diagram-desc="a"></p>
+          </div>
+          <div class="sci-item">
+            <button class="sci-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)" aria-labelledby="s35-cap-b" aria-describedby="s35-desc-b">
+              <span class="sci-slot" data-diagram="b"></span>
+            </button>
+            <p class="sci-cap" id="s35-cap-b">المخطط ب</p>
+            <p class="sr-only" id="s35-desc-b" data-diagram-desc="b"></p>
+          </div>
+        </div>
+        <div class="tc-media sci-media" data-reveal="3" data-reveal-fade><img loading="lazy" id="s35-char" alt="" decoding="async"></div>
+      </div>
+      <!-- The pocket-table icon and its bubble are anchored to the canvas edge (with the report flag),
+           outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" id="s35-pocket" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <div class="tc-bubble gm-bubble--side sci-bubble" data-reveal="3" data-reveal-fade><p>يمكنكم الاستعانة بعملية التعرّف على الدالة.</p></div>
+
+
+      <button class="btn-continue" id="s35-check" disabled onclick="scqCheck('s35')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- Feedback popups and hint overlays — outside every .screen, directly in #app
+         (_global-components.md → Feedback popup system → Reuse rules; SingleChoiceQuestion.md →
+         Markup contract). Ids keep the sN- prefix; resetScreenState hides them all on every navigation. -->
+    <div class="scq-popup m-popup hidden" id="s9-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's9-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s9-popup-title"></p></div><div class="scq-popup-body" id="s9-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s10-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's10-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s10-popup-title"></p></div><div class="scq-popup-body" id="s10-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s11-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's11-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s11-popup-title"></p></div><div class="scq-popup-body" id="s11-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s14-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's14-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s14-popup-title"></p></div><div class="scq-popup-body" id="s14-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s15-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's15-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s15-popup-title"></p></div><div class="scq-popup-body" id="s15-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s18-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's18-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s18-popup-title"></p></div><div class="scq-popup-body" id="s18-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s19-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's19-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s19-popup-title"></p></div><div class="scq-popup-body" id="s19-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s20-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's20-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s20-popup-title"></p></div><div class="scq-popup-body" id="s20-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s24-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's24-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s24-popup-title"></p></div><div class="scq-popup-body" id="s24-popup-body"></div><div class="scq-popup-actions" id="s24-popup-actions" hidden></div></div>
+    <div class="scq-popup m-popup hidden" id="s35-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's35-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s35-popup-title"></p></div><div class="scq-popup-body" id="s35-popup-body"></div></div>
+
+    <!-- Standard clone-based zoom modal — enlarges images and the live staff documents -->
+    <div id="img-zoom-modal" class="img-zoom-modal hidden" aria-hidden="true">
+      <div class="img-zoom-backdrop" data-zoom-close="true"></div>
+      <div class="img-zoom-panel" role="dialog" aria-modal="true" aria-label="تكبير الصورة">
+        <button class="img-zoom-close-btn" type="button" aria-label="إغلاق" data-zoom-close="true">
+          <svg viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M1 1L14 14M14 1L1 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="img-zoom-stage" id="img-zoom-stage"></div>
+      </div>
+    </div>
+
+    <!-- "טבלת הכיס" — the pocket table (script slide 27: "כך נזהה פונקציה"). A GLOBAL dialog,
+         outside every screen, so any later screen can open it with openPocket(button). Surface =
+         Figma PopupPage - Text (275:6982): white card r48 p36, title Headings/H-6 in the subject
+         colour, the table in Table Layout Screen24px; the close control is the General Popup Close Btn. Rows in the slide's order. -->
+    <div id="pocket-modal" class="pocket-modal m-popup hidden">
+      <div class="pocket-backdrop" data-pocket-close="true"></div>
+      <div class="pocket-panel" role="dialog" aria-modal="true" aria-labelledby="pocket-title">
+        <!-- General Popup Close Btn (Figma 249:5261, property=close), 40×40 minimum footprint -->
+        <button class="gp-close-btn pocket-close-btn" type="button" aria-label="إغلاق مسار التعرّف على الدالة" data-pocket-close="true"><svg class="gp-close-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 class="pocket-title" id="pocket-title">كيف نفحص إن كانت هذه دالة؟</h2>
+        <!-- The checking process (producer 2026-11-26, replaces the pocket table): screen 7's flowchart laid
+             out right-to-left as in the producer's picture, every step already open. Coordinates are the
+             1100×440 stage's (physical px); the arrows are one SVG under the boxes. -->
+        <div class="pf-stage">
+          <svg class="pf-arrows" viewBox="0 0 1100 440" width="1100" height="440" aria-hidden="true">
+            <path d="M820 90H778M785 83L778 90L785 97"/>
+            <path d="M690 140V300M683 293L690 300L697 293"/>
+            <path d="M550 140V240H402M409 233L402 240L409 247"/>
+            <path d="M310 290V372M303 365L310 372L317 365"/>
+            <path d="M130 290V372M123 365L130 372L137 365"/>
+          </svg>
+          <div class="pf-box pf-box--1" style="right:10px; top:40px; width:270px;"><p><span class="sr-only">المرحلة 1: </span>نحدّد: ما هو المجال وما هو المجال المقابل؟</p></div>
+          <div class="pf-box pf-box--2" style="right:322px; top:40px; width:300px;"><p><span class="sr-only">المرحلة 2: </span>نفحص: هل <strong>لكل</strong> عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</p><p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، ننتقل إلى المرحلة 3.</p></div>
+          <div class="pf-box pf-box--3" style="right:700px; top:190px; width:340px;"><p><span class="sr-only">المرحلة 3: </span>نفحص: هل يلائم لكل عنصر في المجال <strong>عنصرٌ واحد فقط</strong> في المجال المقابل؟</p><p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، فهذه دالة.</p></div>
+          <span class="pf-num" style="left:935px; top:20px;" aria-hidden="true">1</span> <span class="pf-num" style="left:608px; top:20px;" aria-hidden="true">2</span> <span class="pf-num" style="left:210px; top:170px;" aria-hidden="true">3</span> <span class="pf-pill pf-pill--no"  style="left:668px; top:196px;" aria-hidden="true">لا</span> <span class="pf-pill pf-pill--yes" style="left:528px; top:176px;" aria-hidden="true">نعم</span> <span class="pf-pill pf-pill--no"  style="left:288px; top:316px;" aria-hidden="true">لا</span> <span class="pf-pill pf-pill--yes" style="left:108px; top:316px;" aria-hidden="true">نعم</span>
+          <div class="pf-out pf-out--no"  style="left:600px; top:300px; width:180px;" aria-hidden="true">هذه ليست دالة</div>
+          <div class="pf-out pf-out--no"  style="left:220px; top:372px; width:180px;" aria-hidden="true">هذه ليست دالة</div>
+          <div class="pf-out pf-out--yes" style="left:50px; top:372px; width:160px;" aria-hidden="true">هذه دالة</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Report modals — verbatim client chrome (matches unit-js/25-report.js). Inside #app, outside every .screen
+         (guide §7.1): the overlay is position:absolute against the scaled canvas. -->
+    <div id="report-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="report-modal-title">
+        <div class="report-modal-box">
+          <button class="report-close-btn gp-close-btn" type="button" onclick="tryCloseReportModal()" aria-label="إغلاق"><svg class="gp-close-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h2 class="report-modal-title" id="report-modal-title">التبليغ عن مشكلة</h2>
+          <p class="report-modal-body">هل هناك شيء غير واضح أو لا يعمل كما يجب؟<br>أخبرونا بما حدث كي نعالجه.</p>
+
+          <div class="report-field">
+            <label class="report-label" for="report-type"><span class="required-star">*</span> ما نوع المشكلة</label>
+            <div class="report-custom-select" id="report-type-wrapper">
+              <button class="report-select-btn is-placeholder" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="report-select-value">اختاروا نوع المشكلة</span>
+              </button>
+              <ul class="report-select-list" role="listbox" hidden>
+                <li class="report-select-option" data-value="technical" role="option">عطل تقني أو شيء ما لا يعمل</li>
+                <li class="report-select-option" data-value="unclear" role="option">هناك شيء لا أفهمه</li>
+                <li class="report-select-option" data-value="other" role="option">آخر</li>
+              </ul>
+              <input type="hidden" id="report-type" value="">
+            </div>
+            <span class="report-field-error" id="report-type-error" hidden>اختاروا نوع المشكلة</span>
+          </div>
+
+          <div class="report-field">
+            <label class="report-label" for="report-text"><span class="required-star">*</span> ماذا حدث؟</label>
+            <textarea class="report-textarea" id="report-text" maxlength="250" rows="4" placeholder="وضّحوا ما الذي حدث كي نتمكن من فهم المشكلة" onblur="reportTextBlur()"></textarea>
+            <span class="report-field-error" id="report-text-error" hidden>اكتبوا ماذا حدث</span> <span class="report-char-count" id="report-char-count">0 / 250</span>
+          </div>
+
+          <div class="report-actions">
+            <button class="report-cancel-btn" onclick="tryCloseReportModal()">إلغاء</button>
+            <button class="report-submit-btn" onclick="submitReport()" disabled>إرسال البلاغ</button>
+          </div>
+        </div>
+      </div>
+    <div id="report-confirm-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="confirm-modal-title">
+        <div class="report-modal-box report-confirm-box">
+          <h2 class="report-modal-title" id="confirm-modal-title">هل تريدون إغلاق النافذة فعلًا؟</h2>
+          <p class="report-modal-body">إذا ضغطتم على إغلاق لن يتم إرسال التبليغ</p>
+          <div class="report-actions">
+            <button class="report-cancel-btn" onclick="forceCloseReportModal()">إغلاق النافذة</button>
+            <button class="report-submit-btn" onclick="backToReportForm()">أريد التبليغ</button>
+          </div>
+        </div>
+      </div>
+    <div id="report-thanks-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="thanks-modal-title">
+        <div class="report-modal-box report-confirm-box">
+          <h2 class="report-modal-title" id="thanks-modal-title">تم إرسال البلاغ، شكرًا لك!</h2>
+          <p class="report-modal-body">تلقّينا بلاغكم وسنعالجه في أقرب وقت.</p>
+          <div class="report-actions">
+            <button class="report-submit-btn" onclick="closeReportThanks()">إغلاق</button>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <div id="a11y-announcer" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"></div>
+
+  <script src="../unit-js/10-identity.js?v=2026121201ar"></script>
+  <script src="../unit-js/15-ui.js?v=2026121201ar"></script>
+  <script src="../unit-js/20-xapi.js?v=2026121201ar"></script>
+  <script src="../unit-js/22-scoring.js?v=2026121201ar"></script>
+  <script src="../unit-js/25-report.js?v=2026121201ar"></script>
+  <script src="../unit-js/motion.js?v=2026121201ar"></script>
+  <script src="../unit-js/30-nav.js?v=2026121201ar"></script>
+  <script src="../unit-js/40-resume.js?v=2026121201ar"></script>
+  <script src="../unit-js/50-loader.js?v=2026121201ar"></script>
+  <script src="../unit-js/60-devbridge.js?v=2026121201ar"></script>
+  <script src="script.js?v=2026121201ar"></script>
+  <script src="../unit-js/70-screens.js?v=2026121201ar"></script>
+  <script src="../unit-js/90-boot.js?v=2026121201ar"></script>
+</body>
+</html>

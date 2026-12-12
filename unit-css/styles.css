@@ -1,0 +1,2897 @@
+/* ═══════════════════════════════════════════════════════
+   unit-css/styles.css — methodica-math-intro-func-04 (מבוא לפונקציות, יעד 21.4)
+   Canvas: 1280 × 710 px (720 reference engine).
+   Ported from the approved sibling unit methodica-math-probability-20 (unit-css/styles.css):
+   only its shared sections are carried over — fonts, subject tokens, canvas, report button,
+   Back / Continue, nav-label, TwoOptionSelection base, report modal, image zoom.
+   Its screen-specific rules were left behind; port further sections from it as screens need them.
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Fonts (Assistant) ─────────────────────────────────
+   Assistant as a variable font in two unicode-range subsets, byte-identical to
+   methodica-math-intro-func-01/-02 (MD5 0b80c383 / 684ac5f2). Replaces 7 static TTF weights (phase 1b, 29.11.26).
+
+   "ƒ" (U+0192, the f(x) formulas, drawn at 400/600) is in the static TTFs but in neither subset, so a
+   static face carries it, restricted to U+0192. ⚠️ Chrome matches the WEIGHT first and only then the
+   unicode-range: a static face declared at 400 beside a variable face declared at "200 800" wins every
+   400 request on its own, and all other text falls back to the system font (seen in the 1b gate). So
+   the weight axis is cut into three bands, and in each band the variable subsets and the static "ƒ"
+   face carry the SAME weight descriptor, which makes them one composite font. The browser fetches each
+   woff2 once (same URL) and a TTF only on a screen that draws "ƒ".
+   "←" (U+2190) is in neither font; it falls back to the system font, as it always did.
+   ───────────────────────────────────────────────────────── */
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 200 500; font-display: swap; src: url('../unit-assets/fonts/assistant-var-hebrew.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 200 500; font-display: swap; src: url('../unit-assets/fonts/assistant-var-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 200 500; font-display: swap; src: url('../unit-assets/fonts/assistant-regular.ttf') format('truetype'); unicode-range: U+0192; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 501 650; font-display: swap; src: url('../unit-assets/fonts/assistant-var-hebrew.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 501 650; font-display: swap; src: url('../unit-assets/fonts/assistant-var-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 501 650; font-display: swap; src: url('../unit-assets/fonts/assistant-semibold.ttf') format('truetype'); unicode-range: U+0192; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 651 800; font-display: swap; src: url('../unit-assets/fonts/assistant-var-hebrew.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 651 800; font-display: swap; src: url('../unit-assets/fonts/assistant-var-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Assistant'; font-style: normal; font-weight: 651 800; font-display: swap; src: url('../unit-assets/fonts/assistant-bold.ttf') format('truetype'); unicode-range: U+0192; }
+
+/* ─── Reset ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Subject theme tokens — Figma Variable Collection (720 UI Templates).
+   Canonical architecture per figma-lomda-builder → reference/subject-theming.md:
+   :root carries the DEFAULT (Science) theme; each additional theme is an
+   override block keyed by data-subject-theme on <body>. This lomda ships
+   with data-subject-theme="math" baked into index.html.
+   All 12 token values: 720-design-guidelines → references/colors-and-gradients.md
+   (verified against the live Figma Foundations page, 2026-08-04). ── */
+:root {
+  --subject-100: #d4f3ff;
+  --subject-200: #c7f0ff;
+  --subject-300: #b9ecff;
+  --subject-350: #b0dfff;
+  --subject-400: #00baff;
+  --subject-500: #019de5;
+  --subject-600: #0690d0;
+  --subject-700: #007ac6;
+  --subject-800: #0070c0;
+  --subject-900: #002060;
+  --subject-alpha-100: rgba(0, 186, 255, 0);
+  --subject-alpha-200: rgba(0, 186, 255, 0.3);
+  /* Official Subject/Gradient/Science Paint Style. Role-scoped name
+     because it is applied ONLY to confirmed primary actions (Continue /
+     Submit) — the Subject gradient's wider usage scope is not defined,
+     so this property must not be reused for other components.
+     Stops per colors-and-gradients.md → "Known Subject-related
+     gradients", matching the Type=Science NavButton component. */
+  --primary-action-gradient: linear-gradient(to bottom, #005fbe 9%, #0059b2 23.361%, #003971 100%);
+  /* Neutral and feedback palette (not subject tokens — a theme switch never changes them).
+     Natural/* are Figma paint styles; values as recorded in 720-design-guidelines. */
+  --natural-100: #ffffff;
+  --natural-200: #f3f4f5;
+  --natural-300: #ececec;
+  --natural-600: #aeaeae;
+  --natural-800: #303030;
+  --feedback-incorrect: #b20010;   /* Feedback/Incorrect/300 */
+  /* Table Layout (720-design-guidelines → "Table Layout"): the component's own literal values */
+  --table-header-fill: #f2f2f2;
+  --table-border: #c9ced8;
+}
+
+body[data-subject-theme="math"] {
+  --subject-100: #ead9ff;
+  --subject-200: #cec7ff;
+  --subject-300: #e1d9ff;
+  --subject-350: #b3b0ff;
+  --subject-400: #bdb3fc;
+  --subject-500: #3b2fc2;
+  --subject-600: #383896;
+  --subject-700: #5656cc;
+  --subject-800: #4b35a5;
+  --subject-900: #2f2478;
+  --subject-alpha-100: rgba(165, 28, 255, 0);
+  --subject-alpha-200: rgba(165, 28, 255, 0.3);
+  /* Official Subject/Gradient/Math Paint Style values (producer-confirmed
+     as canonical): 9% #6F6AD5 → 38% #4B35A5 → 100% #270075, vertical.
+     These are the Paint Style's own values, NOT pixels sampled from a
+     rendered component. An earlier revision used #676AD5 8.654% /
+     38.462%, read off the Type=Math NavButton render; the Paint Style
+     supersedes it. (colors-and-gradients.md records the same stop colours
+     with finer percentages, 8.654% / 38.462% — the values here are the
+     confirmed canonical ones.)
+     Role-scoped name, same as the Science counterpart: applied ONLY to
+     confirmed primary actions (Continue / Submit), because the Subject
+     gradient's wider usage scope is not defined. Do not reuse this
+     property for other components. */
+  --primary-action-gradient: linear-gradient(to bottom, #6f6ad5 9%, #4b35a5 38%, #270075 100%);
+}
+
+/* ─── Global utility ───────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ─── Global ────────────────────────────────────────────── */
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  background: #fff;
+}
+
+/* ─── App Canvas ────────────────────────────────────────── */
+#app {
+  position: absolute;
+  /* Width/height are set dynamically by scaleApp() to fill the viewport
+     (in design coords). The 1280×710 fallback keeps the page sensible if JS
+     is still booting. */
+  width: 1280px; height: 710px;
+  transform-origin: top left;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ─── Screens ───────────────────────────────────────────── */
+/* .screen fills #app (which fills the viewport) so chrome anchored to its
+   bottom/top edges (flag button, bottom bar) reaches the actual screen
+   edges on tablet aspect ratios. Per-screen content stays positioned via
+   absolute/centered layout against the 1280-wide design grid. */
+.screen {
+  position: absolute; inset: 0;
+  display: none; overflow: hidden;
+}
+.screen.active { display: block; }
+/* goTo() focuses the screen (tabindex -1) so screen readers land on it — a programmatic focus
+   target, not a control, so it shows no ring. */
+.screen:focus { outline: none; }
+
+/* 74px white feedback bar at the bottom of every screen (Figma standard). */
+.screen::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 74px;
+  background: #fff;
+  border-top: 0.4px solid #AEAEAE;
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL COMPONENT — Report / Issue button (top-left).
+   Figma "issue button" component set (node 207:3590): state=default
+   (207:3588) and state=hover (207:3589). Appears on every screen.
+   Visual only for now (no behavior).
+   - default: #ececec circle, rgba(0,0,0,.06) border, #484848 glyph
+   - hover:   white circle, Subject/500 border + glyph + label
+
+   THEME-AWARE, NOT BAKED. Verified in Figma: the hover state binds
+   Subject/500 on FOUR properties — circle stroke (207:3566), flag-pole
+   vector (207:3558), flag-banner vector (207:3559) and the label
+   (201:3552). state=default returns zero variable bindings, so its
+   greys are Natural, not subject. The component therefore re-colours
+   purely by switching the Figma Subject mode and has no Type=Math
+   variant (and correctly needs none).
+
+   The former btn-flag-hover.jpg was a stale SCIENCE-mode export
+   (pixel-verified: dominant #019DE5), which is why the glyph is now
+   live inline SVG driven by `currentColor` instead of a raster. Glyph
+   paths + geometry are the exact Figma vector exports; the two states
+   share identical viewBoxes, so one markup serves both.
+   Deviation on record: _global-components.md still specifies these
+   icon shapes as "the exact Figma PNG exports" — superseded here by
+   the higher-order rule never to bake a subject colour into an asset.
+   ═══════════════════════════════════════════════════════ */
+.flag-btn {
+  position: absolute; top: 16px; left: 16px;
+  width: 88px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: none; padding: 0; cursor: pointer;
+  z-index: 30;          /* above screen content + feedback bar */
+}
+.flag-btn-icon {
+  position: relative;
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 1000px;
+  overflow: hidden;
+  background: #ececec;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  color: #484848;               /* glyph colour — Natural, theme-independent */
+}
+.flag-btn:hover .flag-btn-icon,
+.flag-btn:focus-visible .flag-btn-icon {
+  background: #fff;
+  border: 0.7px solid var(--subject-500);
+  color: var(--subject-500);    /* glyph follows the Subject token */
+}
+/* Glyph box — Figma "icon" frame: aspect 28/40, left calc(50% + 1px),
+   top calc(31.58% - 0.26px), bottom calc(23.68% - 0.37px) of the 38px
+   circle. Resolved to px for determinism: top 11.74, height
+   38 - 11.74 - 8.63 = 17.63, width 17.63 x 28/40 = 12.34.
+   (Figma's default state differs from hover by <0.12px on these
+   offsets — below one rendered pixel, so one geometry serves both.) */
+.flag-btn-glyph {
+  position: absolute;
+  top: 11.74px;
+  left: calc(50% + 1px);
+  transform: translateX(-50%);
+  width: 12.34px; height: 17.63px;
+}
+/* Each vector keeps its own Figma inset box and stretches into it,
+   exactly as the original <img size-full> exports did. */
+.flag-btn-glyph-pole,
+.flag-btn-glyph-banner { position: absolute; display: block; }
+.flag-btn-glyph-pole   { inset: 0 93.38% 0 0; }
+.flag-btn-glyph-banner { inset: 3.49% 0 41.72% 0; }
+.flag-btn-label {
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-weight: 600; font-size: 14px; color: var(--subject-500);
+  text-align: center; width: 80px; line-height: normal;
+  direction: rtl; display: none;
+}
+.flag-btn:hover .flag-btn-label,
+.flag-btn:focus-visible .flag-btn-label { display: block; }
+/* Over a full-bleed photo (the FullImageWithTextOverlay screens: 4–6, 66, 70, 73) the label sits on
+   a small white pill so it stays readable (producer 2026-10-18). #app.on-photo is set on entry. */
+#app.on-photo .flag-btn-label {
+  width: auto; margin-top: 2px; padding: 2px 10px;
+  background: #fff; border-radius: 1000px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+/* ─── Back button — white pill, bottom-right of bar (never shown on the
+   first screen) ── */
+/* Back button — one shared position rule (not per-screen IDs) so every
+   screen's Back sits at the exact same spot, per the same size/position
+   consistency rule as .btn-continue. */
+.scq-back {
+  position: absolute;
+  bottom: 17.5px;
+  right: 24px;
+  z-index: 12;
+  height: 39px; box-sizing: border-box;   /* nav bar button geometry: 39 + 17.5 + 17.5 = 74 */
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; min-width: 140px; padding: 0 40px;
+  border: 1px solid var(--subject-700); border-radius: 1000px; background: #fff;
+  color: var(--subject-700);
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  cursor: pointer; direction: rtl; white-space: nowrap;
+}
+.scq-back:hover { font-weight: 600; border-width: 1.5px; }
+.scq-back:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+
+/* ─── Shared: Continue Button — gradient pill, bottom-left of bar.
+   Also serves the confirmed primary actions that reuse this class:
+   Submit / "צדקתי?" / "שנמשיך?". This is the ONLY consumer of
+   --primary-action-gradient (see the token blocks at the top of this
+   file for why that property is role-named rather than subject-named). ── */
+.btn-continue {
+  position: absolute;
+  bottom: 17.5px; left: 24px;   /* Figma 1731:45026: the pill is 39 tall, centred in the 74px bar —
+                                   _global-components.md "Nav bar button geometry" (39 + 17.5 + 17.5) */
+  z-index: 12;                /* above the ::after white bar (z-index 9) */
+  height: 39px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 140px;
+  padding: 0 40px;
+  background: var(--primary-action-gradient);
+  color: #fff;
+  border: none; border-radius: 1000px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 400;
+  cursor: pointer; direction: rtl;
+  text-align: center; white-space: nowrap;
+}
+.btn-continue:not(:disabled):hover { font-weight: 600; }
+.btn-continue:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+.btn-continue.hidden { display: none !important; }
+.btn-continue:disabled {
+  background: #AEAEAE;
+  color: #303030;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* ─── Nav-button width consistency (Foundation rule, ported from
+   methodica-science-mass-measure-01-01's style.css — same fix applies
+   here): W(label) = max(box floor, intrinsic width of the SAME label
+   at the HOVER weight). Any button whose hover changes font-weight
+   must never resize/reflow between Default and Hover.
+   Mechanism: .nav-label stacks an invisible copy of the label at the
+   hover weight (a ::before fed by attr(data-label)) into the same grid
+   cell as the visible <span>, so the box always reserves the heavier
+   measurement. Not a DOM node (attr()-driven) and visibility:hidden
+   keeps it out of the accessibility tree — data-label always mirrors
+   the visible text, never authored separately from it (see
+   setNavLabel() in main.js for every place a button's label changes
+   at runtime). */
+.nav-label { display: inline-grid; }
+.nav-label::before {
+  content: attr(data-label);
+  grid-area: 1 / 1;
+  font-weight: 600;
+  block-size: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nav-label > span { grid-area: 1 / 1; }
+/* .scq-hint-close reserves at its own hover weight (600 — see its rule
+   below), same mechanism, same reason. */
+
+/* ═══════════════════════════════════════════════════════
+   TEMPLATE — TwoOptionSelection (Screen 01 — character selection)
+   Title + two single-select cards. Card states: hover + selected.
+   First screen: no Back button, no subtitle (none in the source script).
+   ═══════════════════════════════════════════════════════ */
+
+.select-content {
+  position: absolute;
+  left: 50%; top: calc(50% - 37px);   /* vertically centered above the 74px bar */
+  transform: translate(-50%, -50%);
+  width: 810px;
+  display: flex; flex-direction: column; align-items: center; gap: 40px;
+}
+
+.select-head {
+  display: flex; flex-direction: column; gap: 8px;
+  align-items: center; width: 100%;
+}
+.select-title {
+  width: 100%; text-align: center;
+  font-size: 40px; font-weight: 700; color: #303030;
+  direction: rtl; line-height: 1.2;
+}
+.select-subtitle {
+  width: 100%; text-align: center;
+  font-size: 28px; font-weight: 700; color: #303030;
+  direction: rtl;
+}
+
+/* ── Cards row ── */
+.option-cards {
+  display: flex; justify-content: center; gap: 24px;
+  direction: ltr;   /* keep the two cards in a stable left-to-right order */
+}
+
+.option-card {
+  width: 296px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  outline: none;
+}
+.option-card-labels {
+  display: flex; flex-direction: column; gap: 12px;
+  align-items: center; text-align: center; color: #303030;
+}
+.option-card-name {
+  font-size: 32px; font-weight: 700;
+  color: #303030; white-space: nowrap;
+}
+.option-card-desc {
+  font-size: 24px; font-weight: 400; color: #303030;
+  width: 228px; text-align: center; direction: rtl;
+}
+.option-card-img {
+  position: relative; /* zoom-button anchor on screens that add one (S4)
+                          — no transform/filter/z-index here, so it does
+                          not create a stacking context (720-templates →
+                          _global-components.md → Image zoom stacking rule) */
+  width: 220px;
+  border: 3px solid rgba(201, 206, 216, 0.4);
+  border-radius: 16px;
+  padding: 16px;
+  transition: none; /* instant state changes, per 720 CSS conventions */
+}
+.option-card-img img {
+  width: 100%;
+  aspect-ratio: 296 / 278;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+/* Hover + keyboard-focus — Figma ImageContainer state=hover: Subject/500 border */
+.option-card:hover .option-card-img,
+.option-card:focus-visible .option-card-img { border-color: var(--subject-500); }
+/* Selected — Figma ImageContainer state=selected: 2px Subject/500 border + Subject/100 fill */
+.option-card.selected .option-card-img {
+  border: 2px solid var(--subject-500);
+  background: var(--subject-100);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   REPORT MODAL — "מצאתם בעיה?" (ported verbatim from
+   methodica-science-mass-measure-01; same behavior in all
+   720 projects)
+   ═══════════════════════════════════════════════════════ */
+/* Required-field star (the dead one-line legacy duplicate of this whole block — purple #8900E1 focus
+   rings, .report-select / .report-error / .report-thanks — was removed 2026-10-18; the client block
+   below is the one in force). */
+.required-star { color: var(--feedback-incorrect); }
+
+
+/* ── report modal styles — verbatim from the client example (25-report DOM) ── */
+/* ============================================================
+   REPORT MODAL
+   ============================================================ */
+.report-modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+}
+
+
+.report-modal-overlay[hidden] {
+  display: none;
+}
+
+
+.report-modal-box {
+  width: 520px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px 36px 28px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  direction: rtl;
+}
+
+
+.report-confirm-box {
+  width: 420px;
+  padding: 40px 36px 32px;
+  gap: 20px;
+}
+
+
+/* The close control is the General Popup Close Btn (.gp-close-btn); this only places it. */
+.report-close-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+}
+
+
+.report-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--natural-800);
+  line-height: 1.2;
+}
+
+
+.report-modal-body {
+  font-size: 20px;
+  color: var(--natural-800);
+  line-height: 1.5;
+  margin-top: -6px;
+}
+
+
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.report-label {
+  font-size: 20px;
+  font-weight: 600;
+  color: #303030;
+}
+
+
+.report-custom-select {
+  position: relative;
+}
+
+
+.report-select-btn {
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid #ECECEC;
+  border-radius: 9px;
+  padding: 0 14px 0 40px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px;
+  color: #303030;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='20 17 16 8'%3E%3Cpath d='M35.6677 17.3299C35.5615 17.2254 35.4351 17.1424 35.2958 17.0858C35.1566 17.0292 35.0072 17 34.8564 17C34.7055 17 34.5562 17.0292 34.4169 17.0858C34.2776 17.1424 34.1513 17.2254 34.045 17.3299L28.8113 22.4378C28.7051 22.5424 28.5787 22.6253 28.4395 22.6819C28.3002 22.7386 28.1509 22.7677 28 22.7677C27.8491 22.7677 27.6998 22.7386 27.5605 22.6819C27.4213 22.6253 27.2949 22.5424 27.1887 22.4378L21.955 17.3299C21.8487 17.2254 21.7224 17.1424 21.5831 17.0858C21.4438 17.0292 21.2945 17 21.1436 17C20.9928 17 20.8434 17.0292 20.7042 17.0858C20.5649 17.1424 20.4385 17.2254 20.3323 17.3299C20.1195 17.5389 20 17.8215 20 18.1162C20 18.4108 20.1195 18.6935 20.3323 18.9024L25.5774 24.0215C26.2202 24.6481 27.0915 25 28 25C28.9085 25 29.7798 24.6481 30.4226 24.0215L35.6677 18.9024C35.8805 18.6935 36 18.4108 36 18.1162C36 17.8215 35.8805 17.5389 35.6677 17.3299Z' fill='%23AEAEAE'/%3E%3C/svg%3E") no-repeat left 14px center;
+  direction: rtl;
+  text-align: right;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.12s;
+  display: flex;
+  align-items: center;
+}
+
+
+/* placeholder in Natural/800 too: #8A8A8A failed AA (3.5:1) at 20px; the wording marks it as a prompt */
+.report-select-btn.is-placeholder {
+  color: var(--natural-800);
+}
+
+
+.report-select-btn:focus,
+.report-select-btn[aria-expanded="true"] {
+  border-color: var(--subject-500);
+}
+
+
+.report-select-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1.5px solid #ECECEC;
+  border-radius: 9px;
+  padding: 4px;
+  margin: 0;
+  list-style: none;
+  z-index: 200;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  direction: rtl;
+}
+
+
+.report-select-option {
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px;
+  color: #303030;
+  text-align: right;
+  transition: background 0.1s;
+}
+
+
+.report-select-option:hover {
+  background: var(--natural-200);   /* neutral, not light purple (producer 2026-10-29) */
+}
+
+
+.report-select-option.is-selected {
+  background: var(--subject-500);
+}
+
+
+.report-select-btn.has-error {
+  border-color: var(--feedback-incorrect);
+}
+
+
+.report-field-error {
+  display: none;
+  color: var(--feedback-incorrect);
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 4px;
+  direction: rtl;
+  text-align: right;
+}
+
+.report-textarea {
+  border: 2px solid #C9CED8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px;
+  color: #303030;
+  direction: rtl;
+  resize: none;
+  outline: none;
+  transition: border-color 0.12s;
+  line-height: 1.5;
+}
+
+
+.report-textarea:focus {
+  border-color: var(--subject-500);
+}
+
+
+.report-char-count {
+  font-size: 20px;
+  color: var(--natural-800);   /* was #8A9AAA (2.8:1) */
+  text-align: left;
+  direction: ltr;
+}
+
+
+.report-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  direction: rtl;
+  margin-top: 4px;
+  justify-content: flex-end;
+}
+
+
+.report-submit-btn {
+  height: 44px;
+  padding: 0 32px;
+  background: var(--subject-500);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.12s;
+}
+
+
+.report-submit-btn:hover {
+  opacity: 0.88;
+}
+
+
+.report-submit-btn:focus-visible {
+  outline: 3px solid var(--subject-500);
+  outline-offset: 3px;
+}
+
+
+.report-submit-btn:disabled {
+  background: var(--natural-600);   /* as .btn-continue:disabled (white text on #F3F3F5 was unreadable) */
+  color: var(--natural-800);
+  cursor: not-allowed;
+}
+
+
+.report-cancel-btn {
+  height: 44px;
+  padding: 0 28px;
+  background: #ffffff;
+  color: var(--natural-800);
+  border: 0px solid #C9CED8;
+  border-radius: 50px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+
+.report-cancel-btn:hover {
+  border-color: var(--natural-600);
+  color: var(--natural-800);
+}
+
+
+.report-cancel-btn:focus-visible {
+  outline: 3px solid var(--subject-500);
+  outline-offset: 3px;
+}
+
+/* General Popup Close Btn (Figma "720 – UI Templates" 249:5261, property=close): white circle, 1px
+   Natural/800 outline, the component's 16px X (stroke 1.333, Natural/800). The component is 30×30; the
+   footprint is raised to 40×40 (720-design-guidelines → "Close controls — minimum footprint"), the X
+   stays centred at its own size. The component has one state, so no hover treatment. Used by the
+   report modal and the pocket-table dialog (general popups) — not by feedback, hint or zoom. */
+.gp-close-btn {
+  width: 40px; height: 40px; box-sizing: border-box; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--natural-100); border: 1px solid var(--natural-800); border-radius: 50%;
+  color: var(--natural-800); cursor: pointer; outline: none;
+}
+.gp-close-btn:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 2px; }
+.gp-close-x { width: 16px; height: 16px; display: block; }
+
+
+
+/* ═══ SHARED — Image zoom button + modal (ported from probability-20, which vendored percent-02) ═══
+   Behaviour: 720-templates → _global-components.md → "Image zoom". Here the same clone-based modal
+   also enlarges the live-HTML staff documents (.sdoc), not only <img>. */
+.img-zoom-btn {
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--subject-500);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; cursor: pointer; color: var(--subject-500);
+}
+.img-zoom-btn:hover { background: var(--subject-500); color: #fff; }
+.img-zoom-btn:focus-visible { outline: 2px solid var(--subject-700); outline-offset: 2px; }
+.img-zoom-btn__icon { width: 20px; height: 20px; display: block; }
+.zoom-img-inner { display: block; width: 100%; height: 100%; }
+
+.img-zoom-modal {
+  position: absolute; inset: 0;
+  z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+}
+.img-zoom-modal.hidden { display: none !important; }
+.img-zoom-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(255, 255, 255, 0.78);
+}
+.img-zoom-panel {
+  position: relative; z-index: 1;
+  width: auto; height: 88%; max-width: 90%;
+  background: #fff; border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.img-zoom-close-btn {
+  position: absolute; top: 16px; left: 16px; /* top-left per spec, regardless of RTL */
+  z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--subject-500);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; cursor: pointer; color: var(--subject-500);
+}
+.img-zoom-close-btn:hover { background: var(--subject-500); color: #fff; }
+.img-zoom-close-btn:focus-visible { outline: 2px solid var(--subject-700); outline-offset: 2px; }
+.img-zoom-close-btn svg { width: 15px; height: 15px; display: block; }
+#img-zoom-stage { width: auto; height: 100%; display: flex; align-items: center; justify-content: center; }
+#img-zoom-stage .zoom-img-inner { width: auto; height: 100%; }
+#img-zoom-stage img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; }
+
+/* Visually hidden, still read by assistive technology. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Screen 3 — companion-character selection (TwoOptionSelection).
+   Ported from probability-20 screen 3, which implements the same Figma frames:
+   SelectionScreen—ShortText States 01/02 (4909:25322 / 4909:25267).
+     text frame  x235 y70 w810 p10 → title Assistant Bold 64 #303030, centred
+     cards row   x332 w616, two 296px columns, gap 24, bottom-aligned
+     frame       220 default/hover; the SELECTED card grows to 296 (State 02)
+   Media: the producer's selection clips (2026-10-13), TwoOptionSelection's video variant.
+   ═══════════════════════════════════════════════════════ */
+#s3 { background: #fff; }
+/* Centred with left/right 0 + auto margins, not translateX(-50%): the block takes a float-in
+   reveal, which drives transform and would override a static centring transform (animation-system
+   → transform-conflict check). Same position at every canvas width. */
+#s3 .sel-text {
+  position: absolute; left: 0; right: 0; margin-inline: auto;
+  top: 70px; width: 810px; padding: 10px; box-sizing: border-box;
+}
+#s3 .sel-title {
+  margin: 0; width: 100%; text-align: center; direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 64px; font-weight: 700;
+  color: #303030; line-height: normal;
+}
+#s3 .sel-cards {
+  position: absolute; left: 0; right: 0; margin-inline: auto; width: 616px; bottom: 131px;
+  display: flex; justify-content: center; align-items: flex-end; gap: 24px;
+  direction: ltr;
+}
+#s3 .option-card { width: 296px; }
+/* Card frame — ImageContainer (Figma component set 196:6045), producer spec carried over from
+   probability-20: not selected = 220 frame (default border Natural/Alpha/200 @40%, hover
+   Subject/500); SELECTED = the 296 frame of State 02 painted with the hover look. */
+#s3 .option-card-img {
+  width: 220px; height: 220px; padding: 16px; background: #fff;
+  border: 3px solid rgba(201, 206, 216, 0.4); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+#s3 .option-card:not(.selected):hover .option-card-img,
+#s3 .option-card:not(.selected):focus-visible .option-card-img { border-color: var(--subject-500); }
+#s3 .option-card.selected .option-card-img {
+  width: 296px; height: 298px;          /* 260px square window + 2×16 padding + 2×3 border */
+  padding: 16px 15px; background: #fff;
+  border: 3px solid var(--subject-500); border-radius: 16px;
+}
+#s3 .option-card.selected:focus-visible .option-card-img { outline: 2px solid var(--subject-700); outline-offset: 3px; }
+/* The square window inside the frame (the video variant: square, the whole figure visible).
+   Decorative clips — no pointer events, the card owns the click. */
+#s3 .sel-window {
+  position: relative; width: 100%; height: 100%; aspect-ratio: 1;
+  overflow: hidden; border-radius: 16px; background: #fff;
+}
+/* brightness: both clips' backgrounds are off-white (249–254); +3% lifts them to the frame's white,
+   so the window has no visible edge inside the card. */
+#s3 .sel-video { display: block; pointer-events: none; filter: brightness(1.03); }
+/* The two clips are different formats, so each gets its own fit and both figures come out the same
+   size and in the same place in the window (measured on the clips' frames):
+     blue  960×960 — the figure spans y 62–898 (87% of the height), centred → the whole clip, contain.
+     white 1280×720 — a smaller figure, y 106–634, centred on x≈637 → shown through a 606×606 crop
+           at (334, 67), which gives it the blue clip's proportions (87% tall, the same top margin).
+           The video is sized and offset in % of the window: 1280/606, 720/606, −334/606, −67/606. */
+#s3 .sel-video--blue { width: 100%; height: 100%; object-fit: contain; }
+#s3 .sel-video--white {
+  position: absolute; width: 211.22%; height: 118.81%; left: -55.12%; top: -11.06%;
+  max-width: none;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FullImageWithTextOverlay (720-templates) — screens 4, 5, 6.
+   Figma: "FullImageWithTextOverlay - A" (1038:19205).
+     band   full width, from y=0 down to the bar (Figma 635 tall over a 75px bar; here an inset
+            against this unit's own 74px bar — template §A)
+     card   "Explanation Text" 1038:19394: white, r12, p16, no shadow, right 40, 40px above the
+            band's bottom edge; Body/B-4 Assistant 24 Regular #303030
+   Card width is fit-content with a max-width guard (template §B) — Figma's 788 is the guard.
+   The band starts at y=0 like Figma A, so the report button sits on the photo (as in Figma A).
+   Photo: the script crops the amphitheatre 10.08% top / 16.47% bottom (srcRect t/b on slides
+   4–6). object-position 50% 38% keeps the visible band inside the rows the producer kept: at
+   1280×636 the photo loses ≈218px of its scaled height, 38% of it from the top (≈83px, ~8% of
+   the source) — never more than the slide's own crop from either edge.
+   ═══════════════════════════════════════════════════════ */
+.fito-img {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 74px;
+  z-index: 1; overflow: hidden; background: #fff;
+}
+.fito-img img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 38%;
+  pointer-events: none;
+}
+.fito-text {
+  position: absolute; right: 40px; bottom: 114px; z-index: 2;   /* 74 bar + 40 */
+  width: fit-content; max-width: 788px;
+  padding: 16px; box-sizing: border-box;
+  background: #fff; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 16px;
+  direction: rtl; text-align: right;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400;
+  color: #303030; line-height: normal;
+}
+.fito-text p { margin: 0; align-self: stretch; }   /* a short paragraph keeps to the right edge (flex-end is the LEFT in RTL) */
+.fito-text strong { font-weight: 700; }
+
+/* Screen 4 — the concert ticket from the script (slide 4), over the photo's upper left. The
+   slide puts it in the middle; with the card in its template position (producer 2026-10-11) the
+   middle is taken, so it moves to the free upper-left area at the slide's own size (543×271). */
+.s4-ticket {
+  position: absolute; left: 56px; top: 96px; z-index: 2;
+  width: 543px; height: auto; display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+/* Screen 5 — LOCAL VARIANT of FullImageWithTextOverlay: two cards and three zoomable staff
+   documents (script slide 5). Layout follows the slide: lead card top-right (slide 698,34),
+   documents in one row (slide y≈150–438), conclusion card along the bottom (slide 53,486 w1175). */
+#s5 .s5-lead { top: 34px; bottom: auto; }
+#s5 .s5-conclusion { max-width: 1200px; }
+.s5-docs {
+  position: absolute; top: 160px; left: 0; right: 0; z-index: 2;
+  display: flex; justify-content: center; gap: 24px;
+  direction: rtl;               /* team 1 on the right, reading start — the slide's own order */
+}
+
+/* Screen 6 — FITO with the standard Continue in the bar.
+   The empty paragraph in the slide's text box is an authored section break → .fito-gap. */
+#s6 .fito-text .fito-gap { margin-top: 16px; }
+
+/* ═══════════════════════════════════════════════════════
+   Staff documents (.sdoc) — the three "documents the ushers sent" (script slides 5, 8, 9, 13 …).
+   Rebuilt as live HTML/SVG instead of the script's raster images (producer 2026-10-11: more
+   accessible, sharp when enlarged). Composition, colours and every value follow the script's
+   images (ppt/media image7 / image9 / image8). Built by buildStaffDoc() in 70-screens.js.
+   Natural size 740×520; a thumbnail scales it with --sdoc-scale, the zoom modal enlarges it.
+   The document colours are content (each team's identity), not subject tokens.
+   ═══════════════════════════════════════════════════════ */
+.sdoc-frame {
+  position: relative;
+  width: calc(740px * var(--sdoc-scale, 0.52));
+  height: calc(520px * var(--sdoc-scale, 0.52));
+  cursor: zoom-in;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+.sdoc-frame .zoom-img-inner { overflow: hidden; border-radius: 12px; }
+/* The zoom trigger keeps its size and corner, inset 6px instead of 10px: with the 24px title gap
+   in .sdoc it then ends above every document's content (labels, table header) — the image-zoom
+   rule that an overlay control must not cover learner-relevant content. */
+.sdoc-frame .img-zoom-btn { top: 6px; right: 6px; }
+.sdoc-scaler {
+  width: 740px; height: 520px;
+  transform: scale(var(--sdoc-scale, 0.52));
+  transform-origin: top right;   /* RTL: the box is right-aligned in its frame and overflows left */
+}
+#img-zoom-stage .zoom-img-inner.sdoc-box {
+  --sdoc-scale: 1.1;
+  width: calc(740px * var(--sdoc-scale)); height: calc(520px * var(--sdoc-scale));
+  overflow: hidden; border-radius: 12px;
+}
+
+.sdoc {
+  --doc-c: #6cc77a; --doc-ink: #1f9a2e; --doc-tint: #dcf3df;
+  width: 740px; height: 520px; box-sizing: border-box;
+  background: #fff;
+  /* No coloured outline (producer 2026-10-29) — transparent, not none, so the document keeps its
+     740×520 box. Screen 5's first look at the documents keeps it (rule below). */
+  border: 3px solid transparent; border-radius: 18px;
+  padding: 10px 28px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif; color: #1c1c1c; line-height: normal;
+}
+.sdoc--table  { --doc-c: #6cc77a; --doc-ink: #1f9a2e; --doc-tint: #dcf3df; }
+.sdoc--arrows { --doc-c: #2f7ff0; --doc-ink: #1747d6; --doc-tint: #d3e5ff; }
+.sdoc--verbal { --doc-c: #f5a03a; --doc-ink: #ee7f00; --doc-tint: #fdf1e3; }
+.sdoc-title {
+  margin: 0;
+  padding: 4px 56px;
+  background: var(--doc-tint);
+  border: 2px solid var(--doc-c); border-radius: 10px;
+  font-size: 38px; font-weight: 800; color: var(--doc-ink);
+  white-space: nowrap;
+}
+
+/* Team 1 — table */
+.sdoc-table {
+  width: 560px; border-collapse: collapse;
+  font-size: 23px; text-align: center;
+}
+.sdoc-table th, .sdoc-table td {
+  border: 1.5px solid #3a3a3a; height: 34px; padding: 0 8px; width: 50%;
+}
+.sdoc-table th { background: var(--doc-tint); font-weight: 400; }
+
+/* Team 2 — arrow diagram. Fixed coordinates shared by the HTML labels and the SVG arrows
+   (680 × 400 drawing area); computed in buildStaffDoc(). The script image keeps the ticket
+   column on the physical left with arrows pointing right, and later screens refer to it as is,
+   so the drawing is laid out physically (direction: ltr) while each label stays RTL text. */
+.sdoc-arrows { position: relative; width: 680px; height: 400px; direction: ltr; }
+.sdoc-arrows svg { position: absolute; left: 0; top: 0; width: 680px; height: 400px; overflow: visible; }
+.sdoc-arrows .sa-head {
+  position: absolute; top: 0; font-size: 26px; font-weight: 700; color: var(--doc-ink);
+  direction: rtl; white-space: nowrap;
+}
+.sdoc-arrows .sa-box {
+  position: absolute; left: 30px; width: 170px; height: 36px; box-sizing: border-box;
+  border: 2px solid #2a2a2a; border-radius: 6px; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 700;
+}
+.sdoc-arrows .sa-row {
+  position: absolute; right: 40px; height: 30px; line-height: 30px;   /* block, not flex: a flex row drops the space before the number */
+  font-size: 23px; direction: rtl; white-space: nowrap;
+}
+.sdoc-arrows .sa-more { position: absolute; font-size: 26px; letter-spacing: 4px; }
+
+/* Team 3 — verbal description */
+.sdoc-list {
+  margin: 0; list-style: none;
+  width: 100%; flex: 1; box-sizing: border-box;
+  background: var(--doc-tint);
+  border: 2px solid var(--doc-c); border-radius: 12px;
+  padding: 10px 0;
+  display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+  font-size: 27px;
+}
+.sdoc-list li { position: relative; padding-right: 28px; }
+.sdoc-list li::before {
+  content: ''; position: absolute; right: 0; top: 50%;
+  width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: #1c1c1c;
+}
+.sdoc bdi { unicode-bidi: isolate; }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 7 — the checking flowchart (local variant of AccordionText, Figma 720 UI Templates
+   "Variant 2 — Decision Flowchart" 5923:28625). Coordinates are the Figma 1280 frame's; .cf-head
+   and .cf-board are centred 1280 stages (left/right 0 + auto margins — no transform, the board
+   takes a float-in reveal), so the composition stays centred when scaleApp() widens the canvas.
+   ═══════════════════════════════════════════════════════ */
+/* Figma "question text (B-4)": right-aligned at x 492–1240, top 61, Q-1 22. */
+.cf-head {
+  position: absolute; top: 61px; left: 0; right: 0; margin-inline: auto;
+  width: 1280px; padding-right: 40px; box-sizing: border-box;
+  text-align: right; direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400;
+  color: var(--natural-800); line-height: normal;
+}
+.cf-head p { margin: 0; }
+.cf-head strong { font-weight: 700; }
+
+.cf-board {
+  position: absolute; top: 0; left: 0; right: 0; margin-inline: auto;
+  width: 1280px; height: 636px;
+}
+/* Flowchart_ChartArrow: 2px Natural/800 line, open chevron head with round ends. */
+.cf-arrows { position: absolute; left: 0; top: 0; width: 1280px; height: 636px; overflow: visible; pointer-events: none; }
+.cf-arrows path:not([fill]) {
+  fill: none; stroke: var(--natural-800); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Question box — Flowchart Text Box / Rectangle: p16, r20, Q-1 Regular 22 white. */
+.cf-box {
+  position: absolute; width: 300px; min-height: 106px;
+  padding: 16px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 20px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400;
+  color: #fff; text-align: center; direction: rtl; line-height: normal;
+}
+.cf-box p { margin: 0; }
+.cf-box strong { font-weight: 700; }
+/* The template's three box colours (Purple, Light Blue = Subject/700, Dark Blue). */
+.cf-box--purple { background: #544ade; }
+.cf-box--light,  .cf-out--yes { background: var(--subject-700); }
+.cf-box--dark  { background: #0048a7; }
+
+/* Outcomes — "זו פונקציה" = Cylinder (234×78, r100); "זו אינה פונקציה" = Rhombus (160 square
+   turned 45°, r12; the 226 box is its bounding square, text stays level). */
+.cf-out {
+  position: absolute;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400;
+  color: #fff; text-align: center; direction: rtl; line-height: normal; white-space: nowrap;
+}
+.cf-out--yes { width: 234px; height: 78px; padding: 16px; box-sizing: border-box; border-radius: 100px; }
+.cf-out--no  { width: 226px; height: 226px; background: none; }
+.cf-out--no::before {
+  content: ''; position: absolute; inset: 33px;
+  background: #544ade; border-radius: 12px; transform: rotate(45deg);
+}
+.cf-out--no span { position: relative; }
+
+/* Hidden until its step is opened. display:none also takes it out of the accessibility tree. */
+.cf-board [data-step]:not(.is-shown) { display: none; }
+
+/* The numbered circles. Current = pulses (the slide's "מהבהב") and is the only enabled one;
+   later = dimmed and inactive; opened = a plain number badge on its box. */
+.cf-badge {
+  position: absolute; z-index: 3;
+  width: 40px; height: 40px; border-radius: 50%; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--subject-500); color: #fff; border: 2px solid #fff;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 700; line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: default;
+}
+/* Attention pulse: two cycles, then still (720-templates _gesture-hints.md → "Default lifecycle: finite
+   two-cycle" — never infinite). A badge that becomes current starts its own two cycles; re-entering the
+   screen (display none → block restarts it) plays two more while the step is still unopened. */
+.cf-badge.is-current { cursor: pointer; animation: cf-pulse 1.4s ease-out 2; }
+.cf-badge.is-current:hover { background: var(--subject-700); }
+.cf-badge.is-current:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+.cf-badge.is-later { opacity: 0.45; }
+/* Functional animation owned by this component (animation-system: allowed, not a reveal). */
+@keyframes cf-pulse {
+  0%   { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 0 0 0 var(--subject-500); }
+  70%  { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 0 0 14px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-badge.is-current { animation: none; box-shadow: 0 0 0 4px var(--subject-350); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Screen 8 — the documents hub (Figma PlaylistView 196:3235–196:3262, without its mode switch,
+   paging arrows and locked cards). Text column: top 32, p10, right-aligned, its right edge on the
+   cards row's right edge (producer 2026-10-29: pinned right, 24 instead of the Figma 28);
+   instruction line SemiBold, Natural/800.
+   ═══════════════════════════════════════════════════════ */
+.hub-text {
+  position: absolute; top: 32px; left: 0; right: 0; margin-inline: auto;
+  width: 1176px; padding: 10px; box-sizing: border-box;   /* 3 × 364 cards + 2 × 32 gaps + padding */
+  display: flex; flex-direction: column; gap: 16px;
+  direction: rtl; text-align: right;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; font-weight: 400;
+  color: #303030; line-height: normal;
+}
+.hub-text p { margin: 0; }
+.hub-text p:empty { display: none; }
+.hub-instr { font-weight: 600; color: var(--natural-800); }   /* producer 2026-10-29: #303030 */
+
+.hub-cards {
+  position: absolute; top: 236px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 32px;
+  direction: rtl;               /* team 1 on the right — the slide's order and the routing in the notes */
+}
+.hub-card {
+  position: relative; width: 364px; box-sizing: border-box;
+  background: #fff; border: 2px solid #ececec; border-radius: 16px;      /* Natural/300 */
+  padding: 12px 10px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+/* Active look = the Figma selected card's 3px Subject/500 border, drawn as border + 1px ring so the
+   card never changes size (the Figma card also grows 200 → 224; not reproduced — no layout shift). */
+.hub-card:hover,
+.hub-card:focus-within { border-color: var(--subject-500); box-shadow: 0 0 0 1px var(--subject-500); }
+.hub-thumb {
+  width: 340px; height: 239px;                      /* 740×520 document at 0.46 */
+  --sdoc-scale: 0.46;
+  overflow: hidden; border-radius: 12px;
+}.hub-label {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  height: 36px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  color: #303030; direction: rtl; white-space: nowrap;
+}
+.hub-ico, .hub-ico svg { display: block; width: 30px; height: 30px; }
+/* ✓ / ✗ verdict: no checkbox square, larger than the file icon (producer, 2026-10-14) */
+.hub-ico:has(.hub-mark), .hub-ico svg.hub-mark { width: 36px; height: 36px; }
+/* The whole card is the target; the button is stretched over it (the card holds a table, which
+   may not sit inside a <button>). */
+.hub-open {
+  position: absolute; inset: -2px; z-index: 1;
+  background: none; border: 0; border-radius: 16px; padding: 0;
+  cursor: pointer;
+}
+.hub-open:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+
+/* ── Feedback popup — draggable, no close button (_global-components.md → Feedback popup system).
+   Ported verbatim from probability-20; placement + drag live in 70-screens.js
+   (resetPopupPosition / mcqPopupPointerDown). ── */
+.scq-popup {
+  position: absolute;
+  left: 2px; bottom: 76px;
+  width: 426px;
+  height: auto;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: none;                       /* no drop shadow on feedback (producer 2026-10-29) */
+  display: flex; flex-direction: column; gap: 4px;
+  direction: rtl; z-index: 50;
+  cursor: move;
+  touch-action: none;
+}
+.scq-popup.hidden { display: none !important; }
+.scq-popup-header {
+  display: flex; align-items: flex-start; gap: 8px;
+  direction: ltr;
+  width: 100%;
+}
+.scq-popup-title {
+  flex: 1;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 700; color: #222;
+  text-align: right; direction: rtl;
+  line-height: normal; margin: 0;
+  padding-top: 4px;
+}
+.scq-popup-body { direction: rtl; }
+.scq-popup-body p {
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 400; color: #222;
+  text-align: right; direction: rtl;
+  line-height: normal; margin: 0 0 4px;
+}
+.scq-popup-body p:last-child { margin-bottom: 0; }
+
+/* ═══════════════════════════════════════════════════════
+   Statement-assessment screens (9 …) — LOCAL VARIANT of TrueFalseQuestion-Image-ShortSentences
+   (Figma Question Screens 2, 4827:28896 / 28903 / 28910 / 28918). Figma row: px 40, gap 24,
+   top 139; image column left, text column right (text → slot gap 56, rows gap 40).
+   Pills = Figma "answers": 2px Subject/500, h46, r1000, px20, gap 8, Questions/Q-1 (22);
+   radio 22px, 2px Subject/500; selected = filled; correct = Feedback/Correct/100 fill +
+   Correct/300 border, ✓ disc; wrong = Feedback/Incorrect/100 + Incorrect/300, ✗ disc.
+   A centred 1280 stage (left/right 0 + auto margins, no transform — it takes a float-in reveal).
+   ═══════════════════════════════════════════════════════ */
+.saq-stage {
+  position: absolute; top: 0; left: 0; right: 0; margin-inline: auto;
+  width: 1280px; height: 636px;
+  direction: rtl;
+}
+.saq-col {
+  position: absolute; top: 120px; right: 40px; width: 790px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 40px;
+  font-family: Calibri, Carlito, Arial, sans-serif; color: #303030; line-height: normal;
+}
+.saq-col p { margin: 0; }
+
+/* The flowchart step this screen checks — screen 7's question box and number badge, static.
+   Pinned to the column's right edge (producer 2026-10-29), in line with the text below it. */
+.saq-step {
+  position: relative; align-self: flex-start;
+  width: 340px; min-height: 84px;
+  padding: 8px 20px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1.5px solid #303030; border-radius: 16px;
+  font-size: 22px; font-weight: 600; text-align: center;
+}
+.saq-step strong { font-weight: 800; }
+.saq-badge {
+  position: absolute; top: -20px; right: -24px;
+  width: 40px; height: 40px; border-radius: 50%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--subject-500); color: #fff; border: 2px solid #fff;
+  font-size: 22px; font-weight: 700; line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Figma text-block title role: Body/B-6, Bold 24, Subject/500. */
+.saq-instr { font-size: 24px; font-weight: 700; color: var(--subject-500); }
+
+/* Statement | its pills — a grid, so the pill pairs line up across rows. */
+.saq-rows {
+  display: grid; grid-template-columns: max-content max-content;
+  column-gap: 24px; row-gap: 40px; align-items: center;
+  margin-top: 16px;                     /* text → slot 56 = column gap 40 + 16 */
+}
+.saq-stmt { font-size: 24px; font-weight: 400; color: #303030; }
+.saq-opts { display: flex; gap: 16px; }
+.saq-opt {
+  height: 46px; min-width: 128px; box-sizing: border-box;
+  padding: 0 20px;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; border: 2px solid var(--subject-500); border-radius: 1000px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400; color: #222;
+  line-height: normal; white-space: nowrap; direction: rtl;
+  cursor: pointer;
+}
+.saq-opt:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+.saq-opt:disabled { cursor: default; }
+.saq-radio {
+  flex: none; width: 22px; height: 22px; box-sizing: border-box;
+  border: 2px solid var(--subject-500); border-radius: 50%;
+  background: #fff no-repeat center / 12px 12px;
+}
+.saq-opt.selected .saq-radio { background-color: var(--subject-500); }
+.saq-opt.correct { background: #edf8ed; border-color: #609e12; }
+.saq-opt.correct .saq-radio {
+  background-color: #609e12; border-color: #609e12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M4.52 12c-.4 0-.78-.19-1.06-.52L.26 7.68a1.05 1.05 0 0 1 0-1.48c.35-.41.9-.41 1.25 0l3.01 3.57L12.49.31c.35-.41.9-.41 1.25 0 .35.41.35 1.07 0 1.48L5.58 11.48c-.28.33-.66.52-1.06.52Z' fill='%23fff'/%3E%3C/svg%3E");
+}
+.saq-opt.wrong { background: #fff0f4; border-color: #b20010; }
+.saq-opt.wrong .saq-radio {
+  background-color: #b20010; border-color: #b20010; background-size: 10px 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M13.67.33a1.11 1.11 0 0 0-1.57 0L7 5.43 1.9.33A1.11 1.11 0 0 0 .33 1.9L5.43 7 .33 12.1a1.11 1.11 0 0 0 1.57 1.57L7 8.57l5.1 5.1a1.11 1.11 0 0 0 1.57-1.57L8.57 7l5.1-5.1a1.11 1.11 0 0 0 0-1.57Z' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+/* Image column — Figma "img": a hairline (rgba(174,174,174,.5), r16) tracing the picture, no
+   white padding inside it (producer 2026-11-02); the 740×520 document at 473 wide (producer 2026-10-29: 30% over the Figma 364).
+   On screens with answer rows, saqAlignImg() (70-screens.js) moves `top` so the document's
+   centre sits on the rows' centre; 139 is the fallback. */
+.saq-img {
+  position: absolute; top: 139px; left: 40px;
+  --sdoc-scale: 0.6395;
+  width: calc(740px * var(--sdoc-scale));
+  height: calc(520px * var(--sdoc-scale));
+  box-sizing: border-box;
+  cursor: zoom-in;
+}
+.saq-img::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border: 1px solid rgba(174, 174, 174, 0.5); border-radius: 16px;
+}
+.saq-img .zoom-img-inner {
+  width: calc(740px * var(--sdoc-scale)); height: calc(520px * var(--sdoc-scale));
+  overflow: hidden; border-radius: 16px;
+}
+.saq-img .img-zoom-btn { top: 14px; right: 14px; }
+
+/* One-row screens (10 …): the step box is the statement, so the row is just its pills. */
+.saq-rows--single { display: flex; }
+
+/* Red frame on table cells (screen 12: "שורה 12" twice). The script's red rectangle, drawn with
+   the cells' own borders; collapsed borders let the 3px red win over the 1.5px grid. */
+.sdoc-table td.is-flag { border-left: 3px solid #e00000; border-right: 3px solid #e00000; }
+.sdoc-table td.is-flag-first { border-top: 3px solid #e00000; }
+.sdoc-table td.is-flag-last  { border-bottom: 3px solid #e00000; }
+.sdoc-table td.is-flag { font-weight: 700; }   /* the flagged values in bold (producer 2026-10-29) */
+
+/* ═══════════════════════════════════════════════════════
+   Screen 12 — HookClosing-02-TextCharacter (Figma 3684:30877, the Science instance, on the math
+   tokens). Text column = Figma "Text Content Layout": right 40, top 64; title Headings/H-6.
+   Companion card = Figma "placrholder" (158 × 171, white, r16, p16, image ratio 296/278) at
+   TWICE its size — 316 × 342, p32 (producer 2026-10-13: the characters were too small).
+   Bubble = Figma "Speech Bubbles": white, 3px Subject/500 stroke, r8; tail turned to the side.
+   A centred 1280 stage (no transform — its groups take float-in reveals).
+   ═══════════════════════════════════════════════════════ */
+.hc-stage {
+  position: absolute; top: 0; left: 0; right: 0; margin-inline: auto;
+  width: 1280px; height: 636px;
+  direction: rtl; font-family: Calibri, Carlito, Arial, sans-serif; color: #303030; line-height: normal;
+}
+.hc-title {
+  position: absolute; top: 64px; right: 40px; width: 640px; margin: 0;
+  font-size: 40px; font-weight: 700; text-align: right;
+}
+.hc-doc {
+  position: absolute; top: 120px; left: 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.hc-doc .saq-img { position: relative; top: auto; left: auto; --sdoc-scale: 0.62; }
+.hc-verdict { margin: 0; }
+.hc-verdict .hub-ico { order: -1; }   /* the ✓ / ✗ on the text's right (producer 2026-10-29) */
+
+.hc-char {
+  position: absolute; right: 40px; bottom: 0;
+  width: 316px; height: 342px; box-sizing: border-box; padding: 32px;
+  background: #fff; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hc-char img {
+  width: 100%; aspect-ratio: 296 / 278; display: block;
+  object-fit: contain; border-radius: 16px;
+}
+/* PLACEHOLDER only (as on screen 3): the grey still is a small figure on a wide white canvas —
+   cover drops the empty sides, the zoom brings the figure up to the card. Remove with the still. */
+.hc-char { overflow: hidden; }
+.hc-char img.is-wide-placeholder { object-fit: cover; filter: brightness(1.05); transform: scale(1.35); }
+
+.hc-bubble {
+  position: absolute; right: 320px; bottom: 140px; width: 380px; box-sizing: border-box;   /* tail close to the companion (producer 2026-10-29); clear of the document (right edge ≈515) */
+  padding: 16px 20px;
+  background: #fff; border: 3px solid var(--subject-500); border-radius: 8px;
+  font-size: 20px; font-weight: 400; color: #000; text-align: right;
+}
+.hc-bubble p { margin: 0; }
+.hc-bubble strong { font-weight: 700; }
+/* Tail on the bubble's right edge, pointing at the companion (outline triangle + white fill).
+   Every bubble tail's white fill reaches back to the padding edge, so it covers the 3px border where
+   the tail joins and no line shows across the tail's base (producer, 2026-10-14). Same slope as
+   the outline, so the tail's own outline stays ~3px. */
+.hc-bubble::before, .hc-bubble::after {
+  content: ''; position: absolute; top: 50%; border-style: solid; border-color: transparent;
+}
+.hc-bubble::before { right: -19px; margin-top: -14.25px; border-width: 14.25px 0 14.25px 19px; border-left-color: var(--subject-500); }
+.hc-bubble::after  { right: -14px; margin-top: -12px; border-width: 12px 0 12px 16px; border-left-color: #fff; }
+
+/* "בהשהייה אחרי הופעת השקף" (notes): the bubble is reveal group 8 (screens 12 and 16, producer-
+   approved delay), and the red frame turns red on the same beat. No project delay rule is needed for
+   the bubble: the engine (motion.js rev 2026-10-18) starts ANY group N at (N-1) × --m-reveal-stagger
+   (via --m-reveal-step), so group 8 starts 7 staggers in on its own, and the clean-up is measured
+   from the real reveal animations — so it waits for group 8. The frame is not a [data-reveal]
+   element, so it keeps its own rule on the same beat (7 staggers) and ends with group 8.
+   Revisits and reduced motion show both at once, as for every reveal. */
+.screen.m-animate .sdoc-table td.is-flag { animation: hc-flag var(--m-reveal-duration) calc(var(--m-reveal-stagger) * 7) both; }
+@keyframes hc-flag { from { border-color: #3a3a3a; } }
+
+/* Closing title as a block (screen 16): Headings/H-6 heading + an authored regular line under it
+   (Figma Title group: gap 24; the second line Body/B-4 24 — regular, as the script writes it). */
+.hc-title h1 { margin: 0; font: inherit; }
+.hc-title .hc-sub { margin: 24px 0 0; font-size: 24px; font-weight: 400; }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 23 — TextWithCallout (media=image) (Figma 982:17031). Text column = Figma
+   "TextContent with image": 790 wide, right 40, top 64, gap 16; bold lines Body/B-6, regular
+   Body/B-4. Image column = Figma "img": 304 square, p8 (its 1px hairline dropped, producer 2026-10-13),
+   bottom-aligned on the left, with the Speech Bubble (158, white, 3px Subject/500, r8, tail down)
+   above it. The representation cards are the slide's addition, under the text.
+   A centred 1280 stage (no transform — its groups take float-in reveals).
+   ═══════════════════════════════════════════════════════ */
+.tc-stage {
+  position: absolute; top: 0; left: 0; right: 0; margin-inline: auto;
+  width: 1280px; height: 636px;
+  direction: rtl; font-family: Calibri, Carlito, Arial, sans-serif; color: #303030; line-height: normal;
+}
+.tc-text {
+  position: absolute; top: 64px; right: 40px; width: 790px;
+  display: flex; flex-direction: column; gap: 16px;
+  font-size: 22px; font-weight: 400; text-align: right;
+}
+.tc-text p { margin: 0; }
+.tc-text strong { font-weight: 700; }
+
+.tc-cards {
+  position: absolute; top: 264px; right: 40px; width: 790px;
+  display: flex; justify-content: center; gap: 56px;
+}
+.tc-card {
+  width: 280px; box-sizing: border-box; padding: 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: #fff; border: 2px solid #ececec; border-radius: 16px;      /* Natural/300 */
+}
+.tc-card-title { margin: 0; font-size: 24px; font-weight: 700; }
+.tc-graph svg { display: block; width: 236px; height: auto; }
+.tc-formula {
+  margin: 0; flex: 1; display: flex; align-items: center;
+  font-size: 32px; font-weight: 600; direction: ltr; white-space: nowrap;
+}
+
+.tc-media {
+  position: absolute; left: 40px; bottom: 0;
+  width: 304px; height: 304px; box-sizing: border-box; padding: 8px;
+  background: #fff;
+}
+/* No outline around the companion (producer 2026-10-13) — the Figma hairline is dropped. */
+.tc-media img { width: 100%; height: 100%; display: block; object-fit: contain; border-radius: 16px; }
+/* PLACEHOLDER only: the grey still is a small figure on a wide white canvas. */
+.tc-media img.is-wide-placeholder { object-fit: cover; filter: brightness(1.05); }
+/* The pointing stills (screens 27 / 35, slide27+35-*.png) sit on an off-white canvas: lift it to the
+   page white so no box shows around the figure. */
+#s27-char, #s35-char { filter: brightness(1.06); }
+
+.tc-bubble {
+  position: absolute; left: 146px; bottom: 277px; width: 158px; box-sizing: border-box;   /* close to the companion (producer 2026-11-01) */
+  padding: 12px 8px;
+  background: #fff; border: 3px solid var(--subject-500); border-radius: 8px;
+  font-size: 20px; font-weight: 400; color: #000; text-align: right;
+}
+.tc-bubble p { margin: 0; }
+.tc-bubble::before, .tc-bubble::after {
+  content: ''; position: absolute; left: 50%; border-style: solid; border-color: transparent;
+}
+/* Tail outline starts at the padding edge and the white fill reaches 2px inside it, so no border line
+   shows across the tail's base (producer 2026-11-01; same geometry as .hc-bubble). */
+.tc-bubble::before { bottom: -17px; margin-left: -13.4px; border-width: 17px 13.4px 0; border-top-color: var(--subject-500); }
+.tc-bubble::after  { bottom: -12px; margin-left: -11px; border-width: 14px 11px 0; border-top-color: #fff; }
+
+/* Screen 25 — the same template WITH its Section Title (982:17033: Headings/H-6, 40 bold
+   Natural/800, centred, top 64), so the text column starts at the template's content top (150).
+   The slide's two examples: one centred row of formula chips (the s23 representation-card surface:
+   white, 2px Natural/300, r16; the s23 formula type, 32 semibold, LTR). */
+.tc-title {
+  position: absolute; top: 64px; left: 115px; width: 1050px; margin: 0;
+  font-size: 40px; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap;
+}
+.tc-text.tc-text--titled { top: 150px; }
+.tc-examples { display: flex; justify-content: center; gap: 40px; margin-bottom: 16px; }   /* extra space before the text under the chips (producer 2026-11-01) */
+.tc-formula-chip {
+  margin: 0; padding: 12px 28px;
+  background: #fff; border: 2px solid #ececec; border-radius: 16px;      /* Natural/300 */
+  font-size: 32px; font-weight: 600; direction: ltr; white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════
+   DDC — drag into boxes (720-templates → DragAndDropQuestion.md), base rules verbatim from
+   probability-20 (unit-css/styles.css, screen 6). Figma: Drag&Drop State 422:8586 — zone Default
+   (#f3f4f5, 1px dashed rgba(0,0,0,.6), r12), Hover (white, dashed Subject/500), Dropped
+   (Subject/100, 1.5px Subject/500), Correct / Incorrect (white, #609e12 / #b20010, round icon);
+   draggable Default (white, 1px rgba(174,174,174,.5), r12) and Selected (Subject/500).
+   ═══════════════════════════════════════════════════════ */
+.ddc-zone {
+  width: 521px; height: 52px; box-sizing: border-box; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+  background: #f3f4f5; border: 1px dashed rgba(0, 0, 0, 0.6); border-radius: 12px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400; color: #222;
+  line-height: normal; white-space: nowrap; direction: rtl; text-align: right;
+  cursor: pointer; touch-action: none;
+}
+/* Hover look: under a dragged item, and — keyboard parity — on an empty box while an item is
+   picked up. */
+.ddc-zone.drag-over,
+.ddc-picking .ddc-zone:not(.is-filled):hover,
+.ddc-picking .ddc-zone:not(.is-filled):focus-visible {
+  background: #fff; border: 1px dashed var(--subject-500);
+}
+.ddc-zone.is-filled { background: var(--subject-100); border: 1.5px solid var(--subject-500); cursor: grab; }
+.ddc-zone.is-filled.drag-over { background: #fff; border: 1.5px dashed var(--subject-500); }
+.ddc-zone.selected { outline: 2px solid var(--subject-500); outline-offset: 3px; }
+.ddc-zone.correct { background: #fff; border: 1.5px solid #609e12; }
+.ddc-zone.wrong   { background: #fff; border: 1.5px solid #b20010; }
+.ddc-zone[aria-disabled="true"] { cursor: default; }
+.ddc-zone:focus-visible { outline: 2px solid var(--subject-700); outline-offset: 3px; }
+.ddc-zone-text { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+.ddc-icon {
+  flex: 0 0 26px; width: 26px; height: 26px; border-radius: 1000px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ddc-icon svg { width: 11px; height: auto; display: block; }
+.ddc-icon--ok  { background: #609e12; }
+.ddc-icon--bad { background: #b20010; }
+
+.ddc-events, .ddc-targets { margin: 0; padding: 0; list-style: none; }
+/* The draggable. Every visual property lives on .ddc-pill itself, so the drag ghost — a clone
+   appended to <body>, outside #sN and #app — keeps it (DragAndDropQuestion.md). */
+.ddc-pill {
+  width: 296px; min-height: 52px; box-sizing: border-box; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: flex-start;
+  background: #fff; border: 1px solid rgba(174, 174, 174, 0.5); border-radius: 12px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400; color: #222;
+  line-height: normal; direction: rtl; text-align: right;
+  cursor: grab; touch-action: none; user-select: none;
+}
+.ddc-pill.selected { border-color: var(--subject-500); }
+.ddc-pill:focus-visible { outline: 2px solid var(--subject-700); outline-offset: 3px; }
+.ddc-pill.is-dragging { opacity: 0.45; }
+.ddc-pill.is-placed { visibility: hidden; }
+.ddc-pill.is-ghost {
+  background: transparent; border: 1px dashed #9a9a9a; color: #6b6b6b; cursor: pointer;
+}
+.ddc-pill[aria-disabled="true"] { cursor: default; }
+.ddc-drag-ghost {
+  position: fixed; z-index: 10000; pointer-events: none; margin: 0;
+  transform-origin: center center;
+  border-color: var(--subject-500);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* View My Answer toggle (_global-components.md → Feedback popup system): body → button 24px
+   via margin-top 20 + the popup's own 4px gap; Figma ShowAnswer 196:6020 — neutral, hover
+   changes font weight only. */
+.scq-popup-actions { margin-top: 20px; display: flex; justify-content: flex-start; direction: rtl; }
+.scq-popup-actions[hidden] { display: none; }
+.popup-action {
+  height: 39px; box-sizing: border-box; padding: 0 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; color: #222; border: 1px solid #484848; border-radius: 1000px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  cursor: pointer; direction: rtl; white-space: nowrap;
+}
+.popup-action:hover { font-weight: 600; }
+.popup-action:focus-visible { outline: 2px solid var(--subject-700); outline-offset: 2px; }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 24 — ImageOnlyDragAndDropQuestion (Figma 391:4247 … 391:4508). Content column 810 wide,
+   centred (Figma gap 30, here 20 — the second label line needs the room): text (title H-6 40 bold · text 26 · instruction 28 bold, centred), the
+   images row (167 squares, gap 100), the targets row (167 squares, gap 100, label 28 bold under).
+   Image frame: white, 3px rgba(201,206,216,.4), r16 (391:4375). Dropped: 3px Subject/500 r16
+   (1725:43110). Correct / Incorrect: 2px #609e12 / #b20010, r10, 22px round icon at 4.5/4.5
+   top-right (395:4275). The label adds the slide's second line (the test result, 20 regular).
+   A centred 1280 stage (no transform — its groups take float-in reveals).
+   ═══════════════════════════════════════════════════════ */
+.iod-stage {
+  position: absolute; top: 0; left: 0; right: 0; margin-inline: auto;
+  width: 1280px; height: 636px;
+  direction: rtl; font-family: Calibri, Carlito, Arial, sans-serif; color: #303030; line-height: normal;
+}
+.iod-content {
+  position: absolute; top: 0; bottom: 0; left: 235px; width: 810px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+}
+/* Text pinned right like the other screens (producer 2026-11-01): wider than the centred column, so
+   it overflows it evenly and its right edge lands on the stage's 52px text margin. */
+.iod-text {
+  width: 1176px; flex: none; box-sizing: border-box; padding: 0;
+  display: flex; flex-direction: column; gap: 5px; text-align: right;
+}
+.iod-text p, .iod-title { margin: 0; }
+.iod-title { font-size: 40px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
+.iod-body { font-size: 26px; font-weight: 400; }
+.iod-body strong { font-weight: 700; }
+.iod-instr { font-size: 26px; font-weight: 400; }   /* same as the body line above it (producer 2026-11-01) */
+
+.iod-tray, .iod-targets { display: flex; justify-content: center; gap: 100px; direction: rtl; }
+.iod-tray { gap: 113px; }   /* centres the graphs over the targets (180 columns + 100 gap → ±140) */
+.iod-slot {
+  position: relative; width: 167px; height: 167px; box-sizing: border-box;
+  border: 3px solid rgba(201, 206, 216, 0.4); border-radius: 16px; background: #fff;
+}
+.iod-slot > .ddc-pill { position: absolute; inset: -3px; }
+/* The graph card — self-contained (the drag ghost is its clone in <body>). */
+.ddc-pill.iod-card {
+  width: 167px; height: 167px; min-height: 0; padding: 0;
+  justify-content: center; align-items: center;
+  border: 3px solid rgba(201, 206, 216, 0.4); border-radius: 16px; background: #fff;
+}
+.ddc-pill.iod-card.selected, .ddc-drag-ghost.iod-card { border-color: var(--subject-500); }
+.iod-graph { display: block; pointer-events: none; }
+.iod-graph svg { display: block; height: 150px; width: auto; }
+
+.iod-col { display: flex; flex-direction: column; align-items: center; width: 180px; }
+.ddc-zone.iod-zone {
+  position: relative; width: 167px; height: 167px; padding: 0;
+  justify-content: center; border-radius: 16px;
+}
+.ddc-zone.iod-zone.is-filled { background: #fff; border: 3px solid var(--subject-500); }
+.ddc-zone.iod-zone.is-filled.drag-over { border-style: dashed; }
+.ddc-zone.iod-zone.correct { border: 2px solid #609e12; border-radius: 10px; }
+.ddc-zone.iod-zone.wrong   { border: 2px solid #b20010; border-radius: 10px; }
+.iod-zone .ddc-zone-text { overflow: visible; }
+.iod-zone .ddc-icon {
+  position: absolute; top: 4.5px; right: 4.5px; z-index: 1;
+  width: 22px; height: 22px; box-shadow: 0 0 0 2px #fff;
+}
+.iod-zone .ddc-icon svg { width: 10px; }
+.iod-label { margin: 2px 0 0; text-align: center; font-size: 20px; font-weight: 400; line-height: 1.1; white-space: nowrap; }
+.iod-label strong { display: block; font-size: 28px; font-weight: 700; line-height: 1.15; }
+/* Screen 24 drag gesture hint (720-templates _gesture-hints.md; Figma 2904:30978, hand = "Cursor Click"
+   3287:22205 at its native 28×33). Decorative only. JS (s24Gh*) owns the phases: the hand fades in on
+   the blue graph, presses, glides toward the middle between the two places (never into one, so it
+   does not give the answer away), fades out, and is moved back only while invisible. Two
+   demonstrations, then gone (producer 2026-11-01). */
+.dgh {
+  position: absolute; left: 0; top: 0; z-index: 6; width: 28px; height: 33px;
+  pointer-events: none; opacity: 0; transform-origin: 12px 2px;
+  transition: opacity 300ms ease;
+}
+.dgh img { display: block; width: 28px; height: 33px; }
+.dgh.is-on { opacity: 1; }
+.dgh.is-press { transform: scale(0.88); transition: opacity 300ms ease, transform 160ms ease-out; }
+.dgh.is-move { transition: opacity 300ms ease, transform 160ms ease-out, left 1100ms cubic-bezier(0.45, 0, 0.25, 1), top 1100ms cubic-bezier(0.45, 0, 0.25, 1); }
+@media (prefers-reduced-motion: reduce) { .dgh { display: none !important; } }
+/* Deviation on record: the popup is narrower here (340 instead of 426) so that, opened low-left,
+   it clears the left target (its graph is what the feedback talks about). Still draggable. */
+#s24-popup { width: 340px; }   /* the popup lives in #app, outside #s24 (Reuse rules) */
+#s41-popup { width: 480px; }  /* wide enough that "בפונקציה." is not alone on its own line (producer 2026-11-02) */
+#s72-popup { width: 480px; }  /* "שונים." not alone on its own line, as #s41-popup (producer 2026-11-02) */
+
+/* ═══════════════════════════════════════════════════════
+   Screen 26 — two rows (producer 2026-11-19, as the slide): the vertical line's text on the right with the x = 5
+   graph on its left, then the horizontal line's text with the y = 5 graph. Live SVG (buildRangeGraph), the
+   caption above each graph as live text (24 bold). The reveal is slow, one step each: text, graph, text, graph.
+   ═══════════════════════════════════════════════════════ */
+#s26 { --m-reveal-duration: 800ms; --m-reveal-stagger: 900ms; }
+#s26 .tc-stage { display: grid; grid-template-rows: 1fr 1fr; row-gap: 12px; padding: 16px 40px 8px; box-sizing: border-box; }
+.s26-row { display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 0; }   /* RTL: text right, graph left */
+#s26 .s26-row .tc-text { position: static; width: 720px; }
+#s26 .tc-graph-svg svg { height: 252px; }
+.tc-graph-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tc-graph-fig figcaption { font-size: 24px; font-weight: 700; }
+.tc-graph-svg svg { display: block; height: 330px; width: auto; }
+/* s26 — each graph zooms (producer 2026-11-26): the magnifier at the figure's top-right corner, the copy enlarged. */
+.tc-graph-fig.zoom-frame { position: relative; }
+.tc-graph-fig .img-zoom-btn { top: 0; right: 0; }
+.tc-graph-svg.zoom-img-inner { width: auto; height: auto; }
+#img-zoom-stage .zoom-img-inner.tc-graph-svg { width: auto; height: auto; padding: 56px 24px 16px; box-sizing: border-box; }
+#img-zoom-stage .tc-graph-svg svg { height: 520px; width: auto; }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 27 — the pocket-table icon button (slide: a 113px round button, the white table icon
+   image17.svg on it). Subject/500 fill; hover/focus as the other round controls.
+   ═══════════════════════════════════════════════════════ */
+.tc-text p.tc-gap { margin-top: 16px; }
+.pocket-btn {
+  position: absolute; left: 430px; top: 420px;
+  width: 113px; height: 113px; border-radius: 50%; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--subject-500); border: 3px solid var(--subject-500); cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+.pocket-btn img { width: 78px; height: 78px; display: block; pointer-events: none; }
+.pocket-btn:hover { background: var(--subject-700); border-color: var(--subject-700); }
+.pocket-btn:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 4px; }
+
+/* The pocket table dialog (global) — Figma PopupPage - Text 275:6982: a white card, r48, p36,
+   title Headings/H-6 in the subject colour, body Assistant 26 #303030; the page behind dims to
+   Natural/200 (#f3f4f5) as in the node. */
+.pocket-modal {
+  position: absolute; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  direction: rtl; font-family: Calibri, Carlito, Arial, sans-serif;
+}
+.pocket-modal.hidden { display: none !important; }
+.pocket-backdrop { position: absolute; inset: 0; background: rgba(243, 244, 245, 0.94); }
+.pocket-panel {
+  position: relative; z-index: 1; width: 900px; max-width: calc(100% - 80px); box-sizing: border-box;
+  padding: 36px 68px 44px;
+  background: #fff; border-radius: 48px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.pocket-close-btn { position: absolute; top: 24px; left: 24px; z-index: 2; }   /* RecallPopup placement: 24/24 physical left */
+.pocket-title { margin: 0 0 28px; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--subject-500); text-align: right; }
+/* Table Layout, Screen24px (2026-10-18): header row #F2F2F2 + Bold 24, body Regular 24, border #C9CED8,
+   text Natural/800, no subject tint. The row headers (th scope=row) keep the header weight on the
+   white body fill. */
+.pocket-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 24px; line-height: 1.25; color: var(--natural-800); text-align: right;
+}
+.pocket-table th, .pocket-table td { padding: 12px 18px; border: 1px solid var(--table-border); vertical-align: middle; font-weight: 400; background: #fff; }
+.pocket-table thead th { background: var(--table-header-fill); font-weight: 700; }
+.pocket-table tbody th { font-weight: 700; white-space: nowrap; }
+
+/* The pocket dialog now holds the checking process (producer 2026-11-26): screen 7's flowchart, every
+   step open, laid out right-to-left. Same box colours and כן/לא pills as screen 7; the outcomes are
+   the feedback tints. */
+.pocket-panel:has(.pf-stage) { width: 1200px; max-width: calc(100% - 40px); padding: 32px 50px 36px; }
+.pocket-panel:has(.pf-stage) .pocket-title { font-size: 32px; margin-bottom: 8px; }
+.pf-stage { position: relative; width: 1100px; height: 440px; margin: 0 auto; direction: rtl; }
+.pf-arrows { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.pf-arrows path { fill: none; stroke: var(--natural-800); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pf-box {
+  position: absolute; height: 100px; padding: 12px 16px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 20px; font-size: 20px; line-height: 1.25; color: #fff; text-align: center;
+}
+.pf-box p { margin: 0; }
+.pf-box strong { font-weight: 700; }
+.pf-box--1 { background: #544ade; }
+.pf-box--2 { background: var(--subject-700); }
+.pf-box--3 { background: #0048a7; }
+.pf-num {
+  position: absolute; width: 40px; height: 40px; border-radius: 50%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 3px solid var(--subject-500); color: var(--subject-500);
+  font-size: 20px; font-weight: 700; line-height: 1;
+}
+.pf-pill {
+  position: absolute; width: 44px; height: 28px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; line-height: 1; color: #fff;
+}
+.pf-pill--yes { background: #609E12; }
+.pf-pill--no  { background: #B20010; }
+.pf-out {
+  position: absolute; height: 56px; border-radius: 28px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: var(--natural-800); white-space: nowrap;
+}
+.pf-out--yes { background: #edf8ed; border: 2px solid #609E12; }
+.pf-out--no  { background: #ffdbdc; border: 2px solid #B20010; }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 28 — TransitionScreen, ShortText (720-templates TransitionScreen.md; Figma 4905:25066).
+   Verbatim from probability-20 (unit-css/styles.css "TransitionScreen — ShortText variant"):
+   the text block (790 wide) starts at y=115; the character sits at the bottom, flush with the bar
+   line; the leftover space lies between them. Headline Heading/H-4 64 Bold, closing line Body/B-1
+   28 Regular, 24px stack gap; both trim cap-height→baseline, and the stack never depends on the
+   trim to fit. .s1-video-wrap > .s1-video-clip is kept as the template requires.
+   ═══════════════════════════════════════════════════════ */
+.s1-content {
+  position: absolute; inset: 0 0 74px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding-top: 115px; box-sizing: border-box;
+}
+.s1-text {
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  width: 790px; max-width: calc(100% - 80px);
+  text-align: center;
+}
+.s1-title, .s1-subtitle {
+  font-family: Calibri, Carlito, Arial, sans-serif; color: #303030; margin: 0;
+  line-height: normal;
+  text-box: trim-both cap alphabetic;
+}
+.s1-title    { font-size: 64px; font-weight: 700; }
+.s1-subtitle { font-size: 28px; font-weight: 400; }
+/* Screen 37 — the lead-in line (probability-20: 10px frame padding, from the SelectionScreenTitle
+   node) and a closing line kept bold as the slide authors it. */
+.s1-subtitle--regular { padding: 10px; }
+.s1-subtitle--strong  { font-weight: 700; }
+/* The character frame is 20% larger than the node's 304 × 294 on every transition screen (producer
+   2026-11-01). Still flush with the bar line; the extra height comes out of the space above it. */
+.s1-video-wrap {
+  position: relative; width: 365px; height: 353px;
+  flex-shrink: 1; min-height: 0;
+}
+.s1-video-clip { position: absolute; inset: 0; overflow: hidden; }
+.s1-char-media {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: center bottom;
+  transform: translateY(var(--char-shift-y, 0px)) scale(var(--char-scale, 1));
+  transform-origin: center center;
+}
+/* Screen 28's still is a 16:9 picture of two characters: the node's 294 height, 16:9 wide. */
+.s1-video-wrap--wide { width: 628px; }   /* 523 × 1.2 */
+.s1-video-wrap--wide .s1-char-media { filter: brightness(1.04); }   /* lifts the picture's off-white backdrop to the page white */
+
+/* ═══════════════════════════════════════════════════════
+   Screens 29… — GuidedMathPracticeScreen (720-templates), Figma Guided Instruction Flow
+   State 01 - Text (3580:25990). Right column 683 wide at right 40, top 100 (the node's row is at
+   134 under a title; with no title and a six-row table the card needs the room — the same top on
+   every step, so the exercise card never moves): the instruction Body/B-6 (24 bold #303030), gap 24, then the "Instruction" card — white,
+   2px Subject/500, r24, px32 py20, gap 24, body Body/B-4 (24). The card is the run's persistent
+   context (.gm-exercise). The left column: the companion (.tc-media) with its bubble on this step.
+   ═══════════════════════════════════════════════════════ */
+.gm-main {
+  position: absolute; top: 100px; right: 40px; width: 683px;
+  display: flex; flex-direction: column; gap: 24px;
+  font-size: 24px; text-align: right;
+}
+.gm-instr { margin: 0; font-weight: 700; }
+.gm-exercise {
+  box-sizing: border-box; padding: 20px 32px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: #fff; border: 2px solid var(--subject-500); border-radius: 24px;
+}
+.gm-exercise p { margin: 0; }
+/* Table Layout, Screen24px: header #F2F2F2 Bold 24, body Regular 24, border #C9CED8, Natural/800. */
+.gm-table {
+  align-self: center; border-collapse: collapse; min-width: 380px;
+  font-size: 24px; line-height: 1.2; text-align: center; color: var(--natural-800);
+}
+.gm-table th, .gm-table td { padding: 3px 28px; border: 1px solid var(--table-border); background: #fff; }
+.gm-table thead th { background: var(--table-header-fill); font-weight: 700; }
+/* The companion: the template's image column, lower than on 23/25 so the bubble clears the top. */
+.tc-media.gm-media { width: 260px; height: 260px; left: 60px; }
+.tc-bubble.gm-bubble { left: 150px; bottom: 249px; width: 190px; }   /* close to the companion (producer 2026-11-01) */
+
+/* ═══════════════════════════════════════════════════════
+   Screens 30–33 — guided steps. 720-design-guidelines → "Guided Math Practice": the Guided Step
+   card (Purple/900, 459 wide, p26, r24; Body/B-6 bold / Body/B-4 regular, white) on the left at
+   the right column's top; the bulb is the component's title-row icon, at the reading start.
+   The exercise card keeps screen 29's position (top 188 = 29's 100 + its instruction + gap).
+   ═══════════════════════════════════════════════════════ */
+.gm-main.gm-main--step { top: 188px; }
+.gm-step {
+  position: absolute; top: 100px; left: 40px; width: 459px; box-sizing: border-box; padding: 26px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: #5749c4; border-radius: 24px;                                     /* Purple/900 */
+  color: #fff; font-size: 24px; text-align: right;
+}
+.gm-step p { margin: 0; }
+.gm-step strong { font-weight: 700; }
+/* the bulb has its own row; the text starts on the line below it (producer, 2026-11-02) */
+.gm-bulb { display: block; align-self: flex-start; width: 21px; height: 28px; }   /* RTL: flex-start = right */
+
+/* Answer capsules — Guided Instruction-Answer Option (component set 2384:19588): white pill, 38
+   high, fixed width per size (Short 76, Long 187), padding 8/14, Questions/Q-4 22 Natural/800 in
+   every state. Picked: Purple/300 fill + SemiBold. Correct: an 18px Feedback/Correct/300 badge
+   AFTER the label on the physical right (direction:ltr inside the pill keeps it there). The row
+   hugs its capsules at the card's right edge, gap 10. */
+.gm-opts { display: flex; gap: 10px; justify-content: flex-start; direction: rtl; margin-top: 4px; }
+.gm-opt {
+  height: 38px; min-width: 76px; box-sizing: border-box; padding: 8px 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; direction: ltr;
+  background: #fff; border: 0; border-radius: 1000px; cursor: pointer;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400; color: #303030; line-height: 1;
+}
+.gm-opt--long { width: 187px; }
+.gm-opt-label { direction: rtl; white-space: nowrap; }
+/* no hover fill: the Guided Instruction-Answer Option defines none (the invented #f1edff was removed) */
+.gm-opt:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.gm-opt.is-picked { background: #e1d9ff; font-weight: 600; }                    /* Purple/300 */
+.gm-opt[aria-disabled="true"] { cursor: default; }
+/* Figma badge: 18px circle + 2px Feedback/Correct/300 stroke (22 overall), glyph at its native
+   10.4 × 7.5 — same as probability-20's s19-badge-correct (was 18 overall with a 9px glyph). */
+.gm-badge {
+  width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #609e12; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; background: #609e12;
+}
+.gm-badge svg { width: 10.4px; height: 7.5px; display: block; }
+
+/* Screen 33 — the companion under the step card, its bubble to its right with the tail pointing
+   at it (the slide's arrangement). */
+.tc-media.gm-media--low { width: 250px; height: 250px; left: 40px; }
+.tc-bubble.gm-bubble--side { left: 312px; bottom: 120px; width: 220px; }
+.tc-bubble.gm-bubble--side::before {
+  left: -19px; bottom: auto; top: 50%; margin: -14.25px 0 0;
+  border-width: 14.25px 19px 14.25px 0; border-color: transparent var(--subject-500) transparent transparent;
+}
+.tc-bubble.gm-bubble--side::after {
+  left: -14px; bottom: auto; top: 50%; margin: -12px 0 0;
+  border-width: 12px 16px 12px 0; border-color: transparent #fff transparent transparent;
+}
+
+/* A TransitionScreen's PLACEHOLDER still (screen 37, until its clip arrives): the grey still is a
+   small figure on a wide white canvas, so it fills the frame instead of fitting it. */
+.s1-char-media.is-wide-placeholder { object-fit: cover; filter: brightness(1.05); }
+/* Screen 34 — the warm-up clips are 768×768 with the character filling the frame; brightness lifts
+   their off-white backdrop (#f9f9fb) to the page white, as on screen 3. */
+.s1-char-video { pointer-events: none; filter: brightness(1.03); }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 35 — SingleChoiceQuestion - ImageOptions (Figma 2134:26156 / 26163 / 26170 / 26178),
+   LOCAL VARIANT with two options. Text block = the node's "text" frame (right 40, gap 16): the
+   question Body/B-6 in Subject/500, the instruction Body/B-6 Natural/800. The option row sits under
+   it (the node's gap 24); each card is the node's FlipCard img states, widened 283 → 400 for the
+   diagrams, with the node's 16px slot padding in every state (so no state moves the picture), and
+   the node's caption Headings/H-8 (32 bold) 12px under the card. No progress strip, so the stack
+   starts at the content top used elsewhere (64) instead of the node's 139.
+   ═══════════════════════════════════════════════════════ */
+.sci-text {
+  position: absolute; top: 64px; right: 40px; width: 824px;
+  display: flex; flex-direction: column; gap: 16px; text-align: right;
+}
+.sci-title, .sci-instr { margin: 0; font-size: 24px; font-weight: 700; line-height: normal; }
+.sci-title { color: var(--subject-500); }
+.sci-title--part { color: var(--natural-800); }   /* a lettered sub-question, as .scq-qtext--part */
+.sci-instr { color: #303030; }
+
+.scq-answers.sci-answers {
+  position: absolute; top: 152px; right: 40px; width: auto;
+  display: flex; flex-direction: row; gap: 24px; direction: rtl;
+}
+.sci-item { width: 400px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.sci-opt {
+  position: relative; width: 100%; box-sizing: border-box; padding: 16px; margin: 0;
+  display: block; background: #fff; cursor: pointer;
+  border: 3px solid rgba(201, 206, 216, 0.4); border-radius: 16px;          /* Static */
+  font: inherit; color: inherit;
+}
+.sci-slot { display: block; }
+.sci-slot svg { display: block; width: 100%; height: auto; font-family: Calibri, Carlito, Arial, sans-serif; }
+.sci-opt:not(:disabled):hover { border-color: var(--subject-500); }
+.sci-opt:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 4px; }
+.sci-opt.selected {                                                          /* Selected */
+  background: var(--subject-100); border-color: var(--subject-500); border-radius: 24px;
+}
+.sci-opt.selected .sci-slot { background: #fff; border-radius: 16px; }
+.sci-opt.correct { border-color: #609e12; }                                  /* Completed */
+.sci-opt.wrong   { border-color: #b20010; }                                  /* Incorrect */
+.sci-opt:disabled { cursor: default; }
+/* The node's 32px feedback icon on the card's top-right corner. */
+.sci-opt.correct::after, .sci-opt.wrong::after {
+  content: ''; position: absolute; top: -16px; right: -16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background-repeat: no-repeat; background-position: center;
+}
+.sci-opt.correct::after {
+  background-color: #609e12; background-size: 15px auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10.4133 7.51728'%3E%3Cpath fill='white' d='M3.36229 7.51715C3.06671 7.51727 2.78322 7.39978 2.57439 7.1906L0.192279 4.80937C-0.0640367 4.55298 -0.0640367 4.13736 0.192279 3.88096C0.448678 3.62464 0.864299 3.62464 1.1207 3.88096L3.36229 6.12255L9.29261 0.192237C9.54901 -0.064079 9.96463 -0.064079 10.221 0.192237C10.4773 0.448635 10.4773 0.864256 10.221 1.12065L4.1502 7.1906C3.94136 7.39978 3.65788 7.51727 3.36229 7.51715Z'/%3E%3C/svg%3E");
+}
+.sci-opt.wrong::after {
+  background-color: #b20010; background-size: 12px auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='white' d='M9.76736 0.232637C9.61836 0.0836796 9.4163 0 9.20561 0C8.99492 0 8.79286 0.0836796 8.64386 0.232637L5 3.87649L1.35615 0.232637C1.20714 0.0836796 1.00508 0 0.794391 0C0.583702 0 0.381639 0.0836796 0.232637 0.232637C0.0836796 0.381639 0 0.583702 0 0.794391C0 1.00508 0.0836796 1.20714 0.232637 1.35615L3.87649 5L0.232637 8.64386C0.0836796 8.79286 0 8.99492 0 9.20561C0 9.4163 0.0836796 9.61836 0.232637 9.76736C0.381639 9.91632 0.583702 10 0.794391 10C1.00508 10 1.20714 9.91632 1.35615 9.76736L5 6.12351L8.64386 9.76736C8.79286 9.91632 8.99492 10 9.20561 10C9.4163 10 9.61836 9.91632 9.76736 9.76736C9.91632 9.61836 10 9.4163 10 9.20561C10 8.99492 9.91632 8.79286 9.76736 8.64386L6.12351 5L9.76736 1.35615C9.91632 1.20714 10 1.00508 10 0.794391C10 0.583702 9.91632 0.381639 9.76736 0.232637Z'/%3E%3C/svg%3E");
+}
+.sci-cap { margin: 0; font-size: 32px; font-weight: 700; line-height: normal; color: #303030; text-align: center; }
+
+/* The pocket-table icon of the practice screens (35, 38 …): a direct child of the screen (NOT the
+   centred .tc-stage), so it stays beside the report flag at every viewport width; the spot the
+   producer marked (2026-10-14) — right of the flag and a little lower. Top left, beside the
+   report flag (the notes' "אייקון טבלה מצד שמאל למעלה"), clear of the progress strip and the
+   content. On screen 35 its bubble sits beside it with the tail pointing at it, the companion below. */
+.pocket-btn.pocket-btn--corner { left: 108px; top: 46px; width: 64px; height: 64px; z-index: 20; }   /* above the stage, below the flag (30) */
+.pocket-btn--corner img { width: 42px; height: 42px; }
+/* Screen 27: the icon under the text that introduces it, right-aligned with it; the pointing companion
+   is mirrored so it points at the text and the icon (producer 2026-11-01). */
+.pocket-btn.pocket-btn--intro { left: auto; right: 40px; top: 360px; width: 64px; height: 64px; }   /* the corner icon's size */
+.pocket-btn--intro img { width: 42px; height: 42px; }
+#s27-char { transform: scaleX(-1); }
+#s27 .tc-media { left: auto; right: 80px; }   /* beside the icon, its raised hand pointing at it (producer 2026-11-08) */
+.tc-media.sci-media { left: 40px; bottom: 170px; width: 250px; height: 250px; }
+.tc-bubble.sci-bubble { left: 190px; top: 39px; bottom: auto; width: 246px; }
+
+/* "מהבהב" — a pulsing ring until the table has been opened once (paintPocketButtons). Functional
+   animation owned by the component (animation-system: allowed, not a reveal). */
+/* Two cycles, then still (_gesture-hints.md → "Default lifecycle: finite two-cycle", attention pulse on
+   the object itself). The screen's display none → block on every re-entry restarts it, so it pulses
+   twice more while the table is still unopened. The icon is never a reveal group (corner chrome), so
+   the reveal shorthand never overrides this animation (s35). */
+.pocket-btn.is-blinking { animation: pocket-pulse 1.4s ease-out 2; }
+@keyframes pocket-pulse {
+  0%   { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16), 0 0 0 0 var(--subject-500); }
+  70%  { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16), 0 0 0 16px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pocket-btn.is-blinking { animation: none; box-shadow: 0 0 0 5px var(--subject-350); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Question chrome for the practice screens (38 …), vendored VERBATIM from probability-20
+   (unit-css/styles.css): the SingleChoiceQuestion pills, the hint button + overlay, the
+   question-progress strip, the SingleChoiceQuestionImage column (.pq-*), and the point-hotspot
+   dots (.hs-*). Local additions follow in the next block.
+   ═══════════════════════════════════════════════════════ */
+/* Question block — Figma: top 139px, right 40px, width 1188px */
+.scq-question {
+  position: absolute; top: 139px; right: 40px;
+  width: 1188px; height: auto;
+}
+
+/* Image/widget placeholder (left) — 380×380 square. Stays a plain gray
+   box until a real image/widget is supplied; never invent a photo. */
+.scq-img {
+  position: absolute; left: 0; top: 0;
+  width: 380px; height: 380px; padding: 8px;
+}
+.scq-img-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  background: #f2f2f2; border: 0.5px solid rgba(174, 174, 174, 0.5);
+  border-radius: 16px; overflow: hidden;
+}
+.scq-img-inner img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Question text (right) — default: short single-run bold question,
+   Subject/500. For multi-part question text, a screen-scoped wrapper
+   overrides position to stack in normal flow (see #s2 below). */
+.scq-qtext {
+  position: absolute; right: 0; top: 0;
+  width: 792px; height: auto;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
+  padding-top: 16px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 24px; font-weight: 700; color: var(--subject-500);
+  text-align: right; direction: rtl; line-height: normal;
+}
+/* A lettered sub-question ("ב. …") reads in the text colour, letter and all (producer 2026-11-02). */
+.scq-qtext--part { color: var(--natural-800); }
+.scq-qtext em { font-style: normal; color: var(--subject-500); text-decoration: underline; text-underline-offset: 4px; }   /* the stressed word ("אינו") in the subject colour, not italic (producer 2026-11-08), underlined (producer 2026-11-26) */
+
+/* Answers (right, below the question text) */
+.scq-answers {
+  position: absolute; right: 0; top: 100px;
+  width: 604px;
+  display: grid; grid-auto-rows: 1fr; gap: 12px;   /* every option as tall as the tallest (producer 2026-11-02) */
+}
+.scq-opt {
+  width: 604px; min-height: 46px;
+  border: 2px solid var(--subject-500); border-radius: 1000px;
+  background: #fff; padding: 7px 20px;
+  display: flex; align-items: center; gap: 10px;
+  direction: rtl; cursor: pointer;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  overflow: visible;
+}
+.scq-opt-text {
+  flex: 1; text-align: right;
+  font-size: 22px; font-weight: 400; color: #222; line-height: 1.1;
+}
+.scq-opt:focus-visible { outline: 2px solid var(--subject-700); outline-offset: 2px; }
+.scq-opt:disabled { cursor: default; }
+.scq-opt.correct { background: #edf8ed; border: 2px solid #609e12; }
+.scq-opt.wrong   { background: #fff0f4; border: 2px solid #b20010; }
+
+/* Radio indicator (22px) — RTL: sits on the RIGHT (reading start) of the pill */
+.scq-radio {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border: 2px solid var(--subject-500); border-radius: 1000px;
+  position: relative; box-sizing: border-box;
+  order: -1;
+}
+.scq-opt.selected .scq-radio { background: var(--subject-500); }
+.scq-opt.correct  .scq-radio { background: #609e12; border-color: #609e12; }
+.scq-opt.wrong    .scq-radio { background: #b20010; border-color: #b20010; }
+.scq-opt.correct .scq-radio::after,
+.scq-opt.wrong .scq-radio::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+.scq-opt.correct .scq-radio::after {
+  width: 13px; height: 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none'%3E%3Cpath d='M4.52036 12C4.12296 12.0002 3.74183 11.8126 3.46106 11.4787L0.258452 7.67744C-0.0861507 7.26814 -0.0861507 6.60467 0.258452 6.19536C0.603165 5.78619 1.16194 5.78619 1.50666 6.19536L4.52036 9.77374L12.4933 0.306878C12.8381 -0.102293 13.3968 -0.102293 13.7415 0.306878C14.0862 0.716179 14.0862 1.37966 13.7415 1.78896L5.57966 11.4787C5.29889 11.8126 4.91776 12.0002 4.52036 12Z' fill='white'/%3E%3C/svg%3E");
+}
+.scq-opt.wrong .scq-radio::after {
+  width: 11px; height: 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M13.6743 0.325691C13.4657 0.117151 13.1828 0 12.8879 0C12.5929 0 12.31 0.117151 12.1014 0.325691L7 5.42709L1.8986 0.325691C1.69 0.117151 1.40711 0 1.11215 0C0.817183 0 0.534294 0.117151 0.325691 0.325691C0.117151 0.534294 0 0.817183 0 1.11215C0 1.40711 0.117151 1.69 0.325691 1.8986L5.42709 7L0.325691 12.1014C0.117151 12.31 0 12.5929 0 12.8879C0 13.1828 0.117151 13.4657 0.325691 13.6743C0.534294 13.8829 0.817183 14 1.11215 14C1.40711 14 1.69 13.8829 1.8986 13.6743L7 8.57291L12.1014 13.6743C12.31 13.8829 12.5929 14 12.8879 14C13.1828 14 13.4657 13.8829 13.6743 13.6743C13.8829 13.4657 14 13.1828 14 12.8879C14 12.5929 13.8829 12.31 13.6743 12.1014L8.57291 7L13.6743 1.8986C13.8829 1.69 14 1.40711 14 1.11215C14 0.817183 13.8829 0.534294 13.6743 0.325691Z' fill='white'/%3E%3C/svg%3E");
+}
+
+.scq-hint {
+  position: absolute;
+  bottom: 17.5px; left: 180px;
+  z-index: 12;
+  height: 39px; box-sizing: border-box;   /* Figma 1731:45026 — same 39px pill as continue */
+  min-width: 140px;
+  padding: 0 20px;
+  background: #fff; border: 1px solid var(--subject-700); border-radius: 1000px;
+  color: var(--subject-500);
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; direction: rtl;
+}
+.scq-hint-icon { width: 26px; height: 22.288px; flex-shrink: 0; color: var(--subject-500); }
+/* button=hint state=hover: the outlined bottom-bar pill's hover, as the back pill (.scq-back) — the label
+   goes SemiBold (its .nav-label reserves 600, so the footprint holds) and the outline thickens. The bulb
+   is the button's FIRST child, so in direction:rtl it renders right of the label (Hint button markup). */
+.scq-hint:hover { font-weight: 600; border-width: 1.5px; }
+.scq-hint:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+.scq-hint-overlay {
+  position: absolute; inset: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.78);
+  display: flex; align-items: center; justify-content: center;
+}
+.scq-hint-overlay.hidden { display: none !important; }
+.scq-hint-popup {
+  background: var(--subject-500); border-radius: 48px;
+  padding: 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  width: 546px; max-width: 92%;
+}
+.scq-hint-text {
+  width: 462px; max-width: 100%; direction: rtl;
+  display: flex; flex-direction: column; gap: 24px;
+  color: #fff;
+}
+/* s43, s80: wide enough that the last word ("בטווח?", "בלבד.") is not alone on its own line (producer 2026-11-02). */
+.scq-hint-popup:has(#s43-hint-body), .scq-hint-popup:has(#s80-hint-body) { width: 620px; }
+.scq-hint-popup:has(#s43-hint-body) .scq-hint-text, .scq-hint-popup:has(#s80-hint-body) .scq-hint-text { width: 536px; }
+.scq-hint-title {
+  width: 100%; text-align: right; position: relative;
+  padding-right: 56px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 700; font-size: 32px;
+  color: #fff; line-height: normal; margin: 0;
+}
+.scq-hint-title-icon {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 27.4px; display: block;
+}
+.scq-hint-body {
+  width: 100%; text-align: right;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 400; font-size: 24px;
+  color: #fff; line-height: normal;
+}
+.scq-hint-body p { margin: 0 0 12px; }
+.scq-hint-body p:last-child { margin-bottom: 0; }
+.scq-hint-close {
+  width: 196px; padding: 16px 40px;
+  border: none; border-radius: 1000px; background: #fff;
+  color: #303030;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; font-weight: 400;
+  cursor: pointer; white-space: nowrap;
+}
+.scq-hint-close:hover { font-weight: 600; }
+
+.qprog {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: flex-start;
+  direction: rtl;
+}
+.qprog-station {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  width: 96px;
+}
+.qprog-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box;
+  background: #f1f1f3; border: 2px solid #d5d6da;
+  position: relative;
+}
+.qprog-dot::after {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: #c9cad0;
+}
+.qprog-station.is-current .qprog-dot { background: #fff; border-color: var(--subject-500); }
+.qprog-station.is-current .qprog-dot::after { background: var(--subject-500); }
+.qprog-station.is-correct .qprog-dot,
+.qprog-station.is-wrong  .qprog-dot { background: var(--subject-500); border-color: var(--subject-500); }
+.qprog-station.is-correct .qprog-dot::after,
+.qprog-station.is-wrong  .qprog-dot::after { display: none; }
+.qprog-dot svg { width: 12px; height: 12px; display: none; }
+.qprog-station.is-correct .qprog-dot svg.qp-tick { display: block; }
+.qprog-station.is-wrong   .qprog-dot svg.qp-x    { display: block; }
+.qprog-label {
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 14px; color: var(--natural-800);   /* #b9bac0 was 1.9:1; the dot carries the state */
+  white-space: nowrap;
+}
+.qprog-station.is-current .qprog-label { color: #303030; font-weight: 700; }
+.qprog-station.is-correct .qprog-label,
+.qprog-station.is-wrong   .qprog-label { color: #303030; }
+.qprog-line {
+  height: 2px; width: 64px; margin: 12px -16px 0;
+  background: #d5d6da;
+}
+.qprog-line.is-done { background: var(--subject-500); }
+/* Progress Question → Behavioral rules: a visited item (resolved, or the current one) shows its label in
+   the visited colour; a visited item that is not the current screen is a button to its first screen. */
+.qprog-station.is-visited .qprog-label { color: #303030; }
+button.qprog-station {
+  margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+}
+button.qprog-station:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 2px; border-radius: 8px; }
+.qprog { top: 48px; z-index: 10; }   /* above .tc-stage (a later sibling), so its navigable items take clicks */
+
+.pq-img .zoom-img-inner {
+  position: relative; overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(174, 174, 174, 0.5);
+  border-radius: 16px;
+}
+.pq-img .zoom-img-inner img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.pq-col {
+  position: absolute; right: 0; top: 0;
+  width: 792px;
+  display: flex; flex-direction: column; gap: 24px;
+  direction: rtl;
+}
+.pq-text { display: flex; flex-direction: column; gap: 16px; }
+.pq-body {
+  margin: 0;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 22px; font-weight: 400; color: #303030;
+  text-align: right; line-height: normal;
+}
+.pq-col .scq-qtext {
+  display: block;
+  position: static; width: auto; padding-top: 0;
+}
+.pq-col .scq-answers {
+  position: static;
+  width: fit-content; max-width: var(--pq-answers-max, 604px);
+  display: grid; grid-auto-rows: 1fr; gap: 12px;   /* equal-height options, as .scq-answers */
+  align-items: stretch;
+}
+.pq-col .scq-opt { width: auto; }
+
+.hs-spot {
+  position: absolute; width: 44px; height: 44px; padding: 0; margin: 0;
+  background: none; border: none; border-radius: 50%; cursor: pointer;
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+}
+.hs-spot:disabled { cursor: default; }
+.hs-spot:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 2px; }
+.hs-dot {
+  position: relative; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%;
+  background: var(--subject-300); border: 2px solid var(--subject-700);
+  transition: width .15s ease, height .15s ease;
+}
+/* the ripple: two rings growing out of the dot until the first pick. ImageHotspotQuestion "Hotspot pulse
+   rule": exactly two pulses, then still, ending hidden (fill both, last keyframe opacity 0); delayed
+   until the layer's entrance reveal has ended (group 2: one stagger + one duration) so both pulses are
+   seen; on the last ring's animationend the dot gets .is-settled (70-screens.js), which holds it still
+   and hidden; re-entering the screen clears it, so dots still unclicked pulse twice again. */
+.hs-dot::before, .hs-dot::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  background: color-mix(in srgb, var(--subject-400) 30%, transparent); border: 2px solid var(--subject-400);
+  animation: hs-ripple 2s ease-out calc(var(--m-reveal-stagger) + var(--m-reveal-duration)) 2 both; pointer-events: none;
+}
+.hs-dot::after { animation-delay: calc(var(--m-reveal-stagger) + var(--m-reveal-duration) + 1s); }
+@keyframes hs-ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+.hs-spot.is-settled .hs-dot::before, .hs-spot.is-settled .hs-dot::after { animation: none; opacity: 0; }
+.hs-spot.answered .hs-dot::before, .hs-spot.answered .hs-dot::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .hs-dot::before, .hs-dot::after { animation: none; display: none; } }
+.hs-spot.selected .hs-dot { width: 54px; height: 54px; }
+
+/* Local fixes (2026-10-14). The 54px selected dot sits in the 44px flex button: without
+   flex-shrink: 0 its width is squeezed to 44 and the circle turns into an ellipse (Figma
+   PointSelectionHotspot State 02 = a larger circle, r27).
+   Checked dots (2026-10-18): 720-design-guidelines → "Hotspot States" — the dot itself takes the
+   verdict state, one self-contained SVG per state (circle + 2px stroke + glyph; glyph vectors exported
+   from the Figma "Hotspot States" component, 2272:20708 / 2272:20712). Colours as approved for s40:
+   correct #609e12 / #355908 + white check, incorrect #ffdbdc / #c62828 + red cross; 34px (producer).
+   Drawn as the dot's background, so the ripple pseudo-elements stay free. */
+.hs-dot { flex-shrink: 0; }
+.hs-spot.correct .hs-dot, .hs-spot.wrong .hs-dot {
+  width: 34px; height: 34px; border: none;
+  background-color: transparent; background-repeat: no-repeat; background-position: center; background-size: 34px 34px;
+}
+.hs-spot.correct .hs-dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='53 53 34 34'%3E%3Ccircle cx='70' cy='70' r='16' fill='%23609e12' stroke='%23355908' stroke-width='2'/%3E%3Cg transform='translate(70 70) scale(1.133) translate(-70 -70)'%3E%3Cpath d='M67.4161 75.8003C66.962 75.8005 66.5264 75.6286 66.2055 75.3224L62.5454 71.838C62.1515 71.4628 62.1515 70.8546 62.5454 70.4794C62.9393 70.1043 63.5779 70.1043 63.9719 70.4794L67.4161 73.7596L76.5281 65.0816C76.9221 64.7065 77.5607 64.7065 77.9546 65.0816C78.3485 65.4568 78.3485 66.065 77.9546 66.4402L68.6268 75.3224C68.3059 75.6286 67.8703 75.8005 67.4161 75.8003Z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E"); }
+.hs-spot.wrong .hs-dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='53 53 34 34'%3E%3Ccircle cx='70' cy='70' r='16' fill='%23ffdbdc' stroke='%23c62828' stroke-width='2'/%3E%3Cg transform='translate(70 70) scale(1.133) translate(-70 -70)'%3E%3Cpath d='M77.6278 62.3722C77.3894 62.1339 77.0661 62 76.729 62C76.3919 62 76.0686 62.1339 75.8302 62.3722L70 68.2024L64.1698 62.3722C63.9314 62.1339 63.6081 62 63.271 62C62.9339 62 62.6106 62.1339 62.3722 62.3722C62.1339 62.6106 62 62.9339 62 63.271C62 63.6081 62.1339 63.9314 62.3722 64.1698L68.2024 70L62.3722 75.8302C62.1339 76.0686 62 76.3919 62 76.729C62 77.0661 62.1339 77.3894 62.3722 77.6278C62.6106 77.8661 62.9339 78 63.271 78C63.6081 78 63.9314 77.8661 64.1698 77.6278L70 71.7976L75.8302 77.6278C76.0686 77.8661 76.3919 78 76.729 78C77.0661 78 77.3894 77.8661 77.6278 77.6278C77.8661 77.3894 78 77.0661 78 76.729C78 76.3919 77.8661 76.0686 77.6278 75.8302L71.7976 70L77.6278 64.1698C77.8661 63.9314 78 63.6081 78 63.271C78 62.9339 77.8661 62.6106 77.6278 62.3722Z' fill='%23c62828'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* ═══════════════════════════════════════════════════════
+   Local additions for the practice screens (35, 38–40).
+   The vendored .scq-answers is a positioned 604px column; the option groups that are not that
+   column (s35's picture row, s40's hotspot layer) restate their own box at two-class specificity.
+   ═══════════════════════════════════════════════════════ */
+.scq-answers.hs-layer { position: absolute; inset: 0; width: auto; display: block; direction: ltr; }   /* the x-axis reads left to right */
+
+/* Hint popup without a title (new-lomda rule): the Hint Card's white bulb above the body. */
+.scq-hint-bulb { display: block; width: 32px; height: 27.4px; align-self: flex-start; }
+
+/* ── Screen 39 — SingleChoiceQuestionImage with the app's table as the picture (live HTML). ── */
+.scq-question.pq-question { top: 139px; }
+.pq-img .zoom-img-inner {
+  width: 100%; height: 100%; box-sizing: border-box; padding: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+/* Table Layout, Screen24px (2026-10-18; shared by 39, 49, 53/54 and the 58/67/77 tables): header row
+   #F2F2F2 Bold 24, body Regular 24, border #C9CED8, Natural/800 — no subject tint, no tinted first column. */
+.wx-table {
+  width: 100%; border-collapse: collapse; direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; line-height: 1.2; color: var(--natural-800); text-align: center;
+}
+.wx-table th, .wx-table td { padding: 4px 10px; border: 1px solid var(--table-border); background: #fff; }
+.wx-table thead th { background: var(--table-header-fill); font-weight: 700; }
+/* Zoomed (the clone in #img-zoom-stage): a wide, large table, starting under the modal's close
+   button (top-left, 16+44) so the button never sits on the header row. */
+#img-zoom-stage .zoom-img-inner.wx-box { width: 820px; height: auto; padding: 60px 8px 8px; display: block; }
+#img-zoom-stage .wx-box .wx-table { font-size: 36px; }
+#img-zoom-stage .wx-box .wx-table th, #img-zoom-stage .wx-box .wx-table td { padding: 10px 20px; }
+
+/* ── Screen 40 — the point hotspots on a live scatter plot. The question line (Body/B-6, Natural/800 — producer 2026-11-02)
+   runs the width of the content; the 640×420 plot is centred under it. ── */
+.hs-q--wide {
+  position: absolute; top: 120px; right: 40px; width: 1200px; margin: 0;
+  font-size: 24px; font-weight: 700; color: var(--natural-800); text-align: right; line-height: normal;
+}
+.sc-figure { position: absolute; top: 166px; left: 320px; width: 640px; height: 420px; }
+.sc-svg svg { display: block; width: 100%; height: auto; font-family: Calibri, Carlito, Arial, sans-serif; overflow: visible; }
+.sc-figure .sc-svg.zoom-img-inner { height: auto; }
+.sc-figure .img-zoom-btn { top: 0; right: 0; }
+/* Zoomed (the clone in #img-zoom-stage): the plot alone, no hotspot layer. */
+#img-zoom-stage .zoom-img-inner.sc-svg { width: 860px; height: auto; }
+/* Screens 61/62 — the view-only arrow diagram zooms (the whole frame and its magnifier). */
+.ab-zoom { position: relative; width: 470px; margin: 0 auto; cursor: zoom-in; }
+.ab-zoom .img-zoom-btn { top: 0; right: 0; }   /* the frame's top-right corner, as on every image (producer 2026-11-02) */
+/* Screen 38 — the builder itself zooms from its magnifier only (a click on the board builds arrows). */
+.ab-zoom.ab-zoom--edit { cursor: default; }
+.ab-live { width: 470px; height: auto; }
+/* Zoomed LIVE (the element itself in the dialog): the whole builder — board, lamp, reset — enlarged and
+   still working; it starts under the close button. */
+#img-zoom-stage .zoom-img-inner.ab-live { width: 470px; height: auto; margin-top: 30px; zoom: 1.35; }
+#img-zoom-stage .zoom-img-inner.ab-live:has(.ab-board--heads) { zoom: 1.25; }   /* s63: the titles row makes it taller */
+#img-zoom-stage .zoom-img-inner.ab-board { width: 470px; height: 300px; margin: 44px 0 0; zoom: 1.6; }
+
+/* ── Screen 38 — the arrow-diagram builder (left) and the three answer rows (right). ── */
+.ab-col { position: absolute; left: 40px; top: 124px; width: 520px; }   /* clears the pocket icon (ends at 110) */
+.ab-instr { font-size: 20px; line-height: 1.3; color: #303030; text-align: right; }
+.ab-instr p { margin: 0; }
+.ab-board { position: relative; width: 470px; height: 300px; margin: 12px auto 0; }
+.ab-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ab-hit { stroke: transparent; stroke-width: 16; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+.ab-hit:hover { stroke: rgba(178, 0, 16, 0.18); }
+.ab-node {
+  position: absolute; width: 124px; height: 42px; box-sizing: border-box; padding: 0;
+  background: #fff; border: 2.5px solid; border-radius: 12px; cursor: pointer;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; color: var(--natural-800); line-height: 1;
+}
+/* The two sides, from palette tokens (2026-10-18; were the invented #5b3ff0/#efecfd and #0d7a5c/#e2f2ec):
+   the domain = Subject/500 outline, Subject/100 tint; the range = Natural/800 outline, Natural/200 tint.
+   The classes follow the ROLE (abPaint), so "היפוך כיוון" swaps the colours with the titles. */
+.ab-oval { fill: var(--natural-200); stroke: var(--natural-600); }
+.ab-oval.is-domain { fill: var(--subject-100); stroke: var(--subject-500); }
+.ab-node--d { border-color: var(--subject-500); }
+.ab-node--r { border-color: var(--natural-800); }
+.ab-node--r:hover { background: var(--natural-200); }
+.ab-node--d.is-picked { background: var(--subject-500); color: #fff; }
+.ab-node:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+.ab-foot { width: 470px; margin: 12px auto 0; display: flex; align-items: center; justify-content: space-between; }
+.ab-lamp { display: flex; align-items: center; gap: 12px; }
+.ab-bulb {
+  width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box;
+  background: #e6e6e6; border: 2px solid #aeaeae;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.ab-lamp.is-on .ab-bulb { background: #7ed321; border-color: #4e8d0c; box-shadow: 0 0 14px 4px rgba(126, 211, 33, 0.55); }
+/* The lit bulb carries the white ✓ of the correct-answer badges (the Figma rounded check, as
+   .saq-opt.correct .saq-radio) — producer 2026-11-02. */
+.ab-lamp.is-on .ab-bulb { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M4.52 12c-.4 0-.78-.19-1.06-.52L.26 7.68a1.05 1.05 0 0 1 0-1.48c.35-.41.9-.41 1.25 0l3.01 3.57L12.49.31c.35-.41.9-.41 1.25 0 .35.41.35 1.07 0 1.48L5.58 11.48c-.28.33-.66.52-1.06.52Z' fill='%23fff'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 18px 15px; }
+.ab-lamp-text { font-size: 22px; font-weight: 700; color: var(--natural-800); visibility: hidden; }
+.ab-lamp.is-on .ab-lamp-text { visibility: visible; }
+.ab-reset {
+  height: 40px; box-sizing: border-box; min-width: 110px; padding: 0 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid var(--subject-700); border-radius: 1000px; color: var(--subject-700);
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; cursor: pointer;
+}
+.ab-reset:hover { font-weight: 600; }
+.ab-reset:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+
+.saq-col { position: absolute; right: 40px; top: 112px; width: 640px; display: flex; flex-direction: column; gap: 28px; }
+.saq-block { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.saq-qline { margin: 0; font-size: 24px; line-height: 1.3; color: #303030; text-align: right; }
+
+/* ValueInputQuestion Variant A field (720-templates): the wrap owns the 92×48 box, LTR, the value
+   and its feedback icon centred as a pair; the surface stays white in every state. */
+.viq-field {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 92px; height: 48px; box-sizing: border-box; direction: ltr;
+  background: #fff; border: 1.5px solid rgba(174, 174, 174, 0.5); border-radius: 10px;
+}
+.viq-field:focus-within { border-color: var(--subject-500); }
+.viq-field.correct { border-color: #609e12; }
+.viq-field.wrong   { border-color: #b20010; }
+.saq-input {
+  width: 2.2ch; padding: 0; border: none; outline: none; background: transparent;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; font-weight: 700; color: #303030; text-align: center;
+}
+/* The verdict icon is Type 1 (720-design-guidelines → "Correct/incorrect icon types"): a bare 16×16
+   vector, no circle — the field's own border carries the verdict. Canonical vectors from the skill. */
+.viq-ico { width: 16px; height: 16px; flex: none; background: no-repeat center / 16px 16px; }
+.viq-ico[hidden] { display: none; }
+.viq-field.correct .viq-ico { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 14 12' fill='none'%3E%3Cpath d='M4.52036 12C4.12296 12.0002 3.74183 11.8126 3.46106 11.4787L0.258452 7.67744C-0.0861507 7.26814 -0.0861507 6.60467 0.258452 6.19536C0.603165 5.78619 1.16194 5.78619 1.50666 6.19536L4.52036 9.77374L12.4933 0.306878C12.8381 -0.102293 13.3968 -0.102293 13.7415 0.306878C14.0862 0.716179 14.0862 1.37966 13.7415 1.78896L5.57966 11.4787C5.29889 11.8126 4.91776 12.0002 4.52036 12Z' fill='%23609E12'/%3E%3C/svg%3E"); }
+.viq-field.wrong .viq-ico { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M13.6743 0.325691C13.4657 0.117151 13.1828 0 12.8879 0C12.5929 0 12.31 0.117151 12.1014 0.325691L7 5.42709L1.8986 0.325691C1.69 0.117151 1.40711 0 1.11215 0C0.817183 0 0.534294 0.117151 0.325691 0.325691C0.117151 0.534294 0 0.817183 0 1.11215C0 1.40711 0.117151 1.69 0.325691 1.8986L5.42709 7L0.325691 12.1014C0.117151 12.31 0 12.5929 0 12.8879C0 13.1828 0.117151 13.4657 0.325691 13.6743C0.534294 13.8829 0.817183 14 1.11215 14C1.40711 14 1.69 13.8829 1.8986 13.6743L7 8.57291L12.1014 13.6743C12.31 13.8829 12.5929 14 12.8879 14C13.1828 14 13.4657 13.8829 13.6743 13.6743C13.8829 13.4657 14 13.1828 14 12.8879C14 12.5929 13.8829 12.31 13.6743 12.1014L8.57291 7L13.6743 1.8986C13.8829 1.69 14 1.40711 14 1.11215C14 0.817183 13.8829 0.534294 13.6743 0.325691Z' fill='%23B20010'/%3E%3C/svg%3E"); }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 41 — TrueFalseQuestion-LongSentences (Figma 4827:28016 …) with the slide's photo.
+   The template's text block (Body/B-4 24 regular, gap 16) and its numbered question line ("א."
+   Body/B-6 bold Subject/500, the line 24 regular) over one row of the template's pills (.saq-opt,
+   128 × 46). The template is full width (919); the slide keeps a photo on the left, so the text
+   column is 650 (right 40, top 120) and the photo sits left in the image frame of screen 9 (.saq-img
+   look: 8px padding, hairline r16), 4:3 as the picture, zoomable.
+   ═══════════════════════════════════════════════════════ */
+.lq-col {
+  position: absolute; top: 120px; right: 40px; width: 650px;
+  display: flex; flex-direction: column; gap: 40px;
+  font-size: 24px; color: #303030; text-align: right;
+}
+.lq-text { font-size: 22px; display: flex; flex-direction: column; gap: 16px; }
+.lq-col p { margin: 0; }
+.lq-text strong { font-weight: 700; }
+.lq-q { display: flex; flex-direction: column; gap: 20px; }
+.lq-qline { display: flex; gap: 8px; font-weight: 700; }
+.lq-num { color: var(--natural-800); }   /* the part letter in the text colour (producer 2026-11-02) */
+.lq-q .saq-opts { padding-right: 30px; }
+.lq-img {
+  position: absolute; top: 150px; left: 40px; width: 506px; height: 383px;   /* the picture fills the outline, no frame (producer 2026-11-02) */
+  box-sizing: border-box; cursor: zoom-in;
+}
+.lq-img::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border: 1px solid rgba(174, 174, 174, 0.5); border-radius: 16px;
+}
+.lq-img .zoom-img-inner { width: 100%; height: 100%; overflow: hidden; border-radius: 16px; }
+.lq-img .zoom-img-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lq-img .img-zoom-btn { top: 14px; right: 14px; }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 42 — SingleChoiceQuestion (Figma 196:3307 …): the vendored .scq-question / .scq-qtext /
+   .scq-answers column as on the template (top 139, question 792, pills 604). No local rules.
+   ═══════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════
+   Screen 43 — ImageTopDragAndDropQuestion (Figma 5340:25539) in the probability-20 s6 shape: the
+   cards (image frame: white, 3px rgba(201,206,216,.4), r16 — the s24 card) in a row of six, the two
+   category panels below with three card-sized places each. 6 × 180 + 5 × 20 = 1180 wide, centred
+   (left/right 50). Card face: its title (16 semibold) top-right, the representation under it; sized
+   in em so the zoom clone (#img-zoom-stage) scales it by font-size alone. The magnifier is a
+   sibling of the card button (a button may not hold a button), top-left; it goes with its card.
+   ═══════════════════════════════════════════════════════ */
+.itd-text {
+  position: absolute; top: 112px; right: 50px; width: 1180px;
+  font-size: 24px; color: #303030; text-align: right;
+}
+.itd-text p { margin: 0; }
+.itd-tray {
+  position: absolute; top: 190px; right: 50px; width: 1180px;
+  display: flex; gap: 20px; direction: rtl;
+}
+.itd-slot {
+  position: relative; width: 180px; height: 176px; box-sizing: border-box;
+  border: 3px solid rgba(201, 206, 216, 0.4); border-radius: 16px; background: #fff;
+}
+.itd-slot > .ddc-pill { position: absolute; inset: -3px; }
+/* one card at a time (DDC oneAtATime): the waiting / placed cards leave the tray, the current one is centred */
+.itd-tray:has(.ddc-queued) { justify-content: center; }
+.itd-tray > .ddc-queued { display: none; }
+.ddc-pill.itd-card {
+  width: 180px; height: 176px; min-height: 0; padding: 0; box-sizing: border-box;
+  display: block; text-align: right;
+  border: 3px solid rgba(201, 206, 216, 0.4); border-radius: 16px; background: #fff;
+}
+.ddc-pill.itd-card.selected, .ddc-drag-ghost.itd-card { border-color: var(--subject-500); }
+.ddc-drag-ghost.itd-card { width: 180px; height: 176px; padding: 0; display: block; }
+.itd-slot .itd-zoom { top: 6px; right: auto; left: 6px; width: 32px; height: 32px; }
+.itd-slot .itd-zoom svg { width: 15px; height: 15px; }
+.itd-slot:has(.ddc-pill.is-placed) .itd-zoom { visibility: hidden; }
+.itd-slot:has(.ddc-pill[aria-disabled="true"]) .itd-zoom { visibility: hidden; }
+
+.itd-face {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.25em;
+  width: 100%; height: 100%; box-sizing: border-box; padding: 0.55em 0.6em 0.5em;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 15px; color: var(--natural-800); line-height: 1.2;
+  direction: rtl; pointer-events: none;
+}
+.itd-title { font-size: 1.05em; font-weight: 600; color: #303030; }
+.itd-svg { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.itd-svg svg { display: block; width: 100%; height: 100%; }
+.itd-verbal { margin: auto 0; font-size: 1.05em; line-height: 1.35; text-align: right; }
+.itd-table { margin: auto; border-collapse: collapse; font-size: 1em; direction: rtl; }
+.itd-table th, .itd-table td {
+  border: 1px solid var(--table-border); padding: 0.06em 0.85em; text-align: center; direction: ltr;
+}
+.itd-table th { background: var(--table-header-fill); font-weight: 700; }   /* Table Layout fill; size stays card-relative (em) */
+
+.itd-groups {
+  position: absolute; top: 386px; right: 38px; width: 1204px;
+  display: flex; gap: 20px; direction: rtl;
+}
+.itd-group {
+  flex: 1; box-sizing: border-box; padding: 6px 10px 10px;
+  border: 2px solid rgba(201, 206, 216, 0.8); border-radius: 20px; background: #f7f8fb;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.itd-group-title { margin: 0; font-size: 22px; font-weight: 700; color: #303030; }
+.itd-zones { display: flex; gap: 20px; direction: rtl; }
+.ddc-zone.itd-zone {
+  position: relative; width: 180px; height: 176px; padding: 0; box-sizing: border-box;
+  display: block; border-radius: 16px; overflow: hidden;
+  white-space: normal; line-height: 1.2;          /* the base box is a one-line pill target */
+}
+.ddc-drag-ghost.itd-card { white-space: normal; line-height: 1.2; }
+.ddc-zone.itd-zone.is-filled { background: #fff; border: 3px solid var(--subject-500); }
+.ddc-zone.itd-zone.is-filled.drag-over { border-style: dashed; }
+.ddc-zone.itd-zone.correct { border: 3px solid #609e12; }
+.ddc-zone.itd-zone.wrong   { border: 3px solid #b20010; }
+.itd-zone .ddc-zone-text { display: block; width: 100%; height: 100%; overflow: visible; }
+.itd-zone .ddc-icon {
+  position: absolute; top: 5px; left: 5px; z-index: 1;
+  width: 22px; height: 22px; box-shadow: 0 0 0 2px #fff;
+}
+.itd-zone .ddc-icon svg { width: 10px; }
+
+/* Zoomed card (the clone in #img-zoom-stage): three times the card, starting under the close button. */
+#img-zoom-stage .zoom-img-inner.itd-face {
+  width: 560px; height: 560px; padding: 64px 28px 24px; font-size: 40px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Component 3 (screens 45–48).
+   45 — TransitionScreen as 37. The script's still (image30) is a 16:9 picture with the character in
+   its middle third: it fills the 304 × 294 frame (cover, centred) — the slide's own crop — and the
+   off-white backdrop is lifted to the page white.
+   46 — screen 35's diagram cards (.sci-*) under the progress strip: the text block starts at the
+   template's content top (120) and the card row under it.
+   47 — the SingleChoiceQuestionImage column of screen 39 (.pq-*) with a live diagram in the image
+   frame (.dg-box: its caption above it, as image31); zoomed, the diagram is 760 wide and starts
+   under the close button.
+   48 — screen 39's column without the image; its pills fit their formulas.
+   ═══════════════════════════════════════════════════════ */
+
+.sci-text.sci-text--prog { top: 120px; width: 1000px; }
+.sci-body { margin: 0; font-size: 22px; font-weight: 400; color: #303030; line-height: normal; }
+.scq-answers.sci-answers.sci-answers--prog { top: 214px; }
+
+.dg-box { flex-direction: column; gap: 6px; }
+.dg-cap { margin: 0; font-size: 22px; font-weight: 700; color: #303030; text-align: center; line-height: 1; }
+.dg-box .sci-slot { width: 100%; }
+/* s47: the diagram frame 25% larger than the 380 template square (producer 2026-11-02), caption with it. */
+#s47 .scq-img { width: 475px; height: 475px; }
+#s47 .dg-cap { font-size: 28px; }
+#img-zoom-stage .zoom-img-inner.dg-box {
+  width: 640px; height: auto; padding: 64px 8px 8px; box-sizing: border-box;   /* fits the 88% panel at 710 */
+  display: flex; align-items: center;
+}
+#img-zoom-stage .dg-box .dg-cap { font-size: 40px; }
+
+/* ═══════════════════════════════════════════════════════
+   Fill-in-the-blank drag (DDC variant, `.fib-*`) — VERBATIM from probability-20 (screens 13–14).
+   The blank and the value chips are Figma NumberValue (1027:13669): 24px Regular #303030, radius 10,
+   height 42, min-width 120, growing with the value.
+     DropZone (empty)   #f3f4f5, 1px dashed rgba(0,0,0,.6)
+     DragOrValueInput   white, 1.5px rgba(174,174,174,.5)  · SelectedOrDragged: 1.5px Subject/500
+     Dropped            Subject/100, 1.5px Subject/500     · correct / incorrect: white, 1.5px
+                        #609e12 / #b20010 + a plain 16px glyph (no disc)
+   Every chip property lives on .fib-pill itself: the drag ghost is a clone in <body>.
+   ═══════════════════════════════════════════════════════ */
+.fib-area { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; }
+.fib-area .ddc-targets, .fib-area .ddc-events {
+  position: static; width: auto; margin: 0; padding: 0; list-style: none;
+}
+.fib-targets { order: 1; display: flex; }
+.fib-items   { order: 2; display: flex; flex-direction: row; gap: 24px; }
+.ddc-pill.fib-pill, .ddc-zone.fib-zone {
+  width: auto; min-width: 120px; height: 42px; min-height: 0; box-sizing: border-box;
+  padding: 0 16px; border-radius: 10px;
+  justify-content: center; gap: 6px; text-align: center; white-space: nowrap;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; font-weight: 400; color: #303030;
+  line-height: normal;
+}
+.ddc-pill.fib-pill { background: #fff; border: 1.5px solid rgba(174, 174, 174, 0.5); }
+.ddc-pill.fib-pill.selected { border-color: var(--subject-500); }
+.ddc-zone.fib-zone { min-width: 152px; }            /* the slide's blank: wide enough for every value */
+.ddc-zone.fib-zone:not(.is-filled) { background: #f3f4f5; border: 1px dashed rgba(0, 0, 0, 0.6); }
+.ddc-picking .ddc-zone.fib-zone:not(.is-filled):hover,
+.ddc-picking .ddc-zone.fib-zone:not(.is-filled):focus-visible,
+.ddc-zone.fib-zone.drag-over:not(.is-filled) { background: #fff; border: 1px dashed var(--subject-500); }
+.fib-zone .ddc-zone-text { overflow: visible; }
+.fib-zone .ddc-icon { flex: 0 0 16px; width: 16px; height: 16px; background: none; }   /* the glyph first in the RTL row: right of the value (producer 2026-11-02) */
+/* The value and the glyph are children of .ddc-zone-slot, not of the zone: the slot lays them out,
+   9 apart (producer 2026-11-02). */
+.fib-zone .ddc-zone-slot { display: inline-flex; align-items: center; gap: 9px; }
+.fib-zone .ddc-icon svg { width: 14px; }
+.fib-zone .ddc-icon svg [fill]:not([fill="none"]) { fill: currentColor; }
+.fib-zone .ddc-icon svg [stroke]:not([stroke="none"]) { stroke: currentColor; }
+.fib-zone .ddc-icon--ok  { color: #609e12; }
+.fib-zone .ddc-icon--bad { color: #b20010; }
+
+/* ═══════════════════════════════════════════════════════
+   Screen 49 — TextOnlyDragAndDropQuestion with the blank in a table cell. Text block (the template's
+   lead-in + bold question) right, top 120. The list = screen 39's table (.wx-table) at the slide's
+   place (x 640–995 → right 285, 355 wide); the bank = a column of NumberValue chips at the slide's
+   x (497–590), its cubes top to bottom. The marked cell holds the blank: it shows the wrong 214
+   (struck through) until a number replaces it; its empty look is the DropZone, so it reads as the
+   place to drop.
+   ═══════════════════════════════════════════════════════ */
+.pz-text {
+  position: absolute; top: 120px; right: 40px; width: 1000px;
+  display: flex; flex-direction: column; gap: 16px; text-align: right;
+}
+.pz-text p { margin: 0; }
+.pz-text .scq-qtext { position: static; width: auto; padding-top: 0; }
+.pz-table { position: absolute; top: 262px; right: 285px; width: 355px; }
+.pz-table th, .pz-table td { height: 50px; box-sizing: border-box; padding: 4px 10px; }
+.pz-table td.pz-cell { padding: 3px 6px; }
+.ddc-pill.fib-pill.pz-chip, .pz-bank .ddc-pill.fib-pill { min-width: 100px; }
+.pz-bank {
+  position: absolute; top: 300px; right: 690px; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.ddc-zone.fib-zone.pz-zone { min-width: 0; width: 100%; height: 42px; position: relative; }
+.pz-orig { color: #303030; text-decoration: line-through; text-decoration-color: #b20010; text-decoration-thickness: 2px; }
+.pz-zone.is-filled .pz-orig { display: none; }
+.ddc-zone.fib-zone.pz-zone:not(.is-filled) { border: 2px dashed var(--subject-500); background: #fff; }
+
+/* ═══════════════════════════════════════════════════════
+   Screens 50–53 (component 3).
+   50 — TransitionScreen; the slide's speech bubble left of the character, tail towards it (screen
+   12's .hc-bubble, re-placed: the character frame is centred, 304 wide, flush with the bar).
+   51–52 — screen 39's column with the portrait photo filling the frame (probability-20's
+   .pq-img--cover; --img-y keeps the boy and the open locker). The text is longer than on 39, so
+   the column starts at the content top (120) and the pills keep the 604 template width.
+   53 — screen 46's picture cards holding the loan lists (screen 39's table style).
+   ═══════════════════════════════════════════════════════ */
+.s50-bubble { right: auto; bottom: 200px; left: calc(50% - 152px - 26px - 248px); width: 248px; }
+
+.pq-img--cover .zoom-img-inner img { object-fit: cover; object-position: var(--img-x, 50%) var(--img-y, 50%); }
+.pq-img--cover .zoom-img-inner { padding: 0; }   /* a photo fills its outline, no white padding (producer 2026-11-02) */
+.scq-question.pq-question.pq-question--long { top: 120px; }
+.pq-question--long .pq-col .scq-answers { width: 604px; }
+.pq-question--long .pq-col .scq-opt { width: 100%; }
+
+.lt-slot { padding: 6px 14px 10px; }
+.lt-table { font-size: 24px; }
+.lt-table th, .lt-table td { height: 48px; box-sizing: border-box; }
+
+/* Screen 45 — the producer's clips (2026-10-15) replace the still: the template frame as on 34. */
+/* Off-white backdrops lifted to the page white (as on 3/27/34/35): screen 45's clips (the blue one
+   is a shade greyer than the white one) and screen 50's still. */
+#s45-char-video, #s50-char-video, #s56-char-video, #s75-char-video { filter: brightness(1.07); }
+#s50-char { filter: brightness(1.06); }
+#s65-char { filter: brightness(1.06); }
+/* Screen 50 holds a clip (character-1) and a still (character-2); only one is shown. */
+.s1-char-media[hidden] { display: none; }
+
+/* Screen 54 — עילאי's list in the image frame (screen 47's .dg-box with a table): the name above,
+   the table filling the frame's width; zoomed, a wide table under the close button. */
+.lt-box { padding: 16px 20px; gap: 14px; justify-content: center; }
+.pq-img .zoom-img-inner.lt-box { border: 0; border-radius: 0; }   /* no grey outline around the list (producer 2026-11-02) */
+.lt-box .lt-table { width: 100%; }
+#img-zoom-stage .zoom-img-inner.lt-box { width: 760px; gap: 20px; padding: 64px 24px 24px; }
+#img-zoom-stage .lt-box .lt-table { font-size: 36px; }
+#img-zoom-stage .lt-box .lt-table th, #img-zoom-stage .lt-box .lt-table td { height: auto; padding: 10px 20px; }
+
+/* ═══════════════════════════════════════════════════════
+   Component 4 (screens 56–63, the advanced set).
+   57 — screen 38's statement column (.saq-*) beside a dictionary page drawn as a close-up of a
+   printed page (cream paper, running head, entries English → Hebrew), zoomable.
+   58 — MultipleChoiceQuestion, text-card variant: three equal cards in one row; the card is the
+   click target, the checkbox on its top-right corner the keyboard control; the feedback badge
+   on the top-left corner (screen 35's 32px ✓/✗ icons).
+   59–60 — a full-width story, then the pills (and 59's photo on the left).
+   61–63 — the arrow-diagram builder (left) beside a question column (right); the diagram keeps
+   one place on all three (the instruction slot above it is filled on 63 only).
+   ═══════════════════════════════════════════════════════ */
+.saq-col.saq-col--dict { width: 660px; gap: 22px; }
+.saq-col--dict .saq-block + .saq-block { margin-top: 12px; }   /* the three questions 34 apart (producer 2026-11-02) */
+.saq-lead { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3; color: #303030; text-align: right; }
+.dict-frame { position: absolute; left: 40px; top: 150px; width: 480px; cursor: zoom-in; }
+.dict-page {
+  box-sizing: border-box; padding: 22px 30px 26px;
+  background: #fffdf5; border: 1px solid rgba(174, 174, 174, 0.6); border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(29, 35, 64, 0.10);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.dict-head {
+  margin: 0; padding-bottom: 8px; text-align: center;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 700; color: var(--subject-700);
+  border-bottom: 2px solid var(--subject-300);
+}
+.dict-list { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.dict-row { display: flex; align-items: baseline; gap: 18px; direction: ltr; }
+.dict-row dt { min-width: 110px; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 700; color: var(--natural-800); }
+.dict-row dd { margin: 0; direction: rtl; font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; color: #303030; }
+.dict-frame .img-zoom-btn { top: 12px; right: 12px; }
+#img-zoom-stage .zoom-img-inner.dict-page { width: 720px; height: auto; padding: 64px 48px 32px; gap: 16px; }
+#img-zoom-stage .dict-head { font-size: 38px; }
+#img-zoom-stage .dict-row dt, #img-zoom-stage .dict-row dd { font-size: 36px; }
+#img-zoom-stage .dict-row dt { min-width: 170px; }
+
+.mcq-text { position: absolute; top: 112px; right: 40px; width: 1200px; display: flex; flex-direction: column; gap: 2px; text-align: right; }
+.mcq-q, .mcq-instr { margin: 0; font-size: 24px; line-height: 1.3; color: #303030; }
+.mcq-q { font-weight: 700; }
+.mcq-answers { position: absolute; top: 200px; right: 40px; left: 40px; display: flex; gap: 32px; direction: rtl; }
+.mcq-card {
+  position: relative; flex: 1 1 0; height: 384px; box-sizing: border-box; padding: 22px 24px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: #fff; border: 3px solid #d5d8e0; border-radius: 16px; cursor: pointer;
+  text-align: right; color: #303030;
+}
+.mcq-card:not(.is-locked):hover { border-color: var(--subject-500); }
+.mcq-card.selected { background: var(--subject-100); border-color: var(--subject-500); border-radius: 24px; }
+.mcq-card.correct { border-color: #609e12; }
+.mcq-card.wrong { border-color: #b20010; }
+.mcq-card.is-locked { cursor: default; }
+.mcq-box {
+  position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; padding: 0; margin: 0;
+  box-sizing: border-box; border: 2px solid var(--subject-500); border-radius: 8px; background: #fff; cursor: inherit;
+  display: flex; align-items: center; justify-content: center;
+}
+.mcq-box:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+.mcq-card.is-checked .mcq-box { background: var(--subject-500); }
+.mcq-tick { display: none; width: 18px; height: 13px; }
+.mcq-card.is-checked .mcq-tick {
+  display: block; background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10.4133 7.51728'%3E%3Cpath fill='white' d='M3.36229 7.51715C3.06671 7.51727 2.78322 7.39978 2.57439 7.1906L0.192279 4.80937C-0.0640367 4.55298 -0.0640367 4.13736 0.192279 3.88096C0.448678 3.62464 0.864299 3.62464 1.1207 3.88096L3.36229 6.12255L9.29261 0.192237C9.54901 -0.064079 9.96463 -0.064079 10.221 0.192237C10.4773 0.448635 10.4773 0.864256 10.221 1.12065L4.1502 7.1906C3.94136 7.39978 3.65788 7.51727 3.36229 7.51715Z'/%3E%3C/svg%3E");
+}
+.mcq-title { margin: 0; padding-right: 50px; font-size: 24px; font-weight: 700; line-height: 1.3; }
+.mcq-title--regular { font-weight: 400; }
+.mcq-title--regular strong { font-weight: 700; }
+.mcq-body { flex: 1; display: flex; flex-direction: column; gap: 14px; font-size: 22px; line-height: 1.35; }
+.mcq-body p { margin: 0; }
+.mcq-body--center { flex: 1; justify-content: space-between; }
+.mcq-formula { flex: 1; display: flex; align-items: center; justify-content: center;   /* centred in the space above the match line (producer 2026-11-02) */
+  text-align: center; font-size: 40px; font-weight: 700; color: var(--natural-800); }
+.mcq-match { font-weight: 600; }
+.mcq-body .mcq-match { margin-top: auto; }   /* every card's match line on the card foot, one line across the row (producer 2026-11-02) */
+.mcq-table { font-size: 20px; }
+.mcq-table th, .mcq-table td { padding: 3px 10px; }
+.mcq-table thead th { font-size: 18px; }
+/* the card's ✓ / ✗ — screen 35's icons, on the top-left corner (the checkbox owns the right one) */
+.mcq-card.correct::after, .mcq-card.wrong::after {
+  content: ''; position: absolute; top: -16px; right: -16px;   /* the top-right corner, beside the checkbox (producer 2026-11-02) */
+  width: 32px; height: 32px; border-radius: 50%;
+  background-repeat: no-repeat; background-position: center;
+}
+.mcq-card.correct::after {
+  background-color: #609e12; background-size: 15px auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10.4133 7.51728'%3E%3Cpath fill='white' d='M3.36229 7.51715C3.06671 7.51727 2.78322 7.39978 2.57439 7.1906L0.192279 4.80937C-0.0640367 4.55298 -0.0640367 4.13736 0.192279 3.88096C0.448678 3.62464 0.864299 3.62464 1.1207 3.88096L3.36229 6.12255L9.29261 0.192237C9.54901 -0.064079 9.96463 -0.064079 10.221 0.192237C10.4773 0.448635 10.4773 0.864256 10.221 1.12065L4.1502 7.1906C3.94136 7.39978 3.65788 7.51727 3.36229 7.51715Z'/%3E%3C/svg%3E");
+}
+.mcq-card.wrong::after {
+  background-color: #b20010; background-size: 12px auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='white' d='M9.76736 0.232637C9.61836 0.0836796 9.4163 0 9.20561 0C8.99492 0 8.79286 0.0836796 8.64386 0.232637L5 3.87649L1.35615 0.232637C1.20714 0.0836796 1.00508 0 0.794391 0C0.583702 0 0.381639 0.0836796 0.232637 0.232637C0.0836796 0.381639 0 0.583702 0 0.794391C0 1.00508 0.0836796 1.20714 0.232637 1.35615L3.87649 5L0.232637 8.64386C0.0836796 8.79286 0 8.99492 0 9.20561C0 9.4163 0.0836796 9.61836 0.232637 9.76736C0.381639 9.91632 0.583702 10 0.794391 10C1.00508 10 1.20714 9.91632 1.35615 9.76736L5 6.12351L8.64386 9.76736C8.79286 9.91632 8.99492 10 9.20561 10C9.4163 10 9.61836 9.91632 9.76736 9.76736C9.91632 9.61836 10 9.4163 10 9.20561C10 8.99492 9.91632 8.79286 9.76736 8.64386L6.12351 5L9.76736 1.35615C9.91632 1.20714 10 1.00508 10 0.794391C10 0.583702 9.91632 0.381639 9.76736 0.232637Z'/%3E%3C/svg%3E");
+}
+
+.ctx-col { position: absolute; top: 112px; right: 40px; width: 1060px; display: flex; flex-direction: column; gap: 18px; }
+.ctx-text { display: flex; flex-direction: column; gap: 6px; font-size: 22px; line-height: 1.3; color: #303030; text-align: right; }
+#s67 .ctx-text { gap: 22px; }   /* lead to question as on 68 (6 + the question's 16) (producer 2026-11-02) */
+.ctx-text p { margin: 0; }
+/* Running text is 22 (producer 2026-11-08: .tc-text, .fito-text, .pq-body, .sci-body, .ctx-text, .abq-text,
+   .lq-text, .hub-body); a question line inside a running-text block keeps the question size. */
+#s67-q, #s77-q { font-size: 24px; }
+.ctx-text .scq-qtext { position: static; width: auto; padding-top: 0; margin-top: 16px; display: block; }   /* clear of the lead text (producer 2026-11-02) */
+.ctx-main { display: flex; justify-content: space-between; align-items: flex-start; }
+.scq-answers.ctx-answers { position: static; width: 520px; }
+.ctx-answers .scq-opt { width: 100%; }
+.scq-answers.ctx-answers--wide { width: fit-content; max-width: 1100px; }
+.ctx-img {
+  position: relative; width: 360px; height: 298px; box-sizing: border-box; cursor: zoom-in;   /* no padding, 20% over the 300×248 (producer 2026-11-02) */
+  margin-top: -40px;   /* up beside the question line, clear of the bottom bar */
+}
+.ctx-img::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border: 1px solid rgba(174, 174, 174, 0.5); border-radius: 16px;
+}
+.ctx-img .zoom-img-inner { width: 100%; height: 100%; overflow: hidden; border-radius: 16px; }
+.ctx-img .zoom-img-inner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.ctx-img .img-zoom-btn { top: 14px; right: 14px; }
+
+.ab-col.ab-col--q4 { top: 124px; width: 480px; }   /* clears the pocket icon, as on 38 */
+.ab-col--q4 .ab-instr { height: 78px; box-sizing: border-box; padding-top: 20px; text-align: center; }   /* centred over the board, nearer to it (producer 2026-11-02) */
+.ab-board.ab-board--heads { margin-top: 44px; }
+.ab-head {
+  position: absolute; top: -38px; width: 140px; text-align: center;
+  font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--natural-800);
+}
+.ab-head.is-domain { color: var(--subject-500); }
+span.ab-node { display: flex; align-items: center; justify-content: center; cursor: default; }
+span.ab-node.ab-node--d:hover, span.ab-node.ab-node--r:hover { background: #fff; }
+.ab-node--r.is-picked { background: var(--natural-800); color: #fff; }
+.ab-foot.ab-foot--end { justify-content: flex-start; gap: 16px; }   /* RTL: under the board's right side, as on the slides */
+.ab-flip[aria-pressed="true"] { background: var(--subject-100); }   /* the pressed state keeps the label weight (stable footprint) */
+.abq-col { position: absolute; top: 112px; right: 40px; width: 660px; display: flex; flex-direction: column; gap: 20px; }
+.abq-text { display: flex; flex-direction: column; gap: 10px; font-size: 22px; line-height: 1.3; color: #303030; text-align: right; }
+.abq-text p { margin: 0; }
+.abq-text .scq-qtext { position: static; width: auto; padding-top: 0; display: block; }
+.scq-answers.abq-answers { position: static; width: 100%; }
+.abq-answers .scq-opt { width: 100%; }
+
+/* ═══════════════════════════════════════════════════════
+   Component 5 (screens 65–73, the climax question).
+   67 — the sales list as a live table whose data cells ARE the options (each button fills its
+   cell); "תקין" is a pill beside the table, its foot aligned with the table's, as on the slide.
+   68–69 — the .ctx-* layout with רויטל's message as a live chat bubble on the left (the slide's
+   image38 is an empty green bubble: light green, rounded, a tail on the lower right, blue ticks).
+   71 — screen 41's text block, full width.
+   72 — the graph cards (right) and the explanations (left): both are SAQ rows.
+   ═══════════════════════════════════════════════════════ */
+.scq-answers.tq-answers {
+  position: static; width: auto; margin-top: 8px;
+  display: flex; flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: 56px;   /* RTL: from the right edge, under the text (producer 2026-11-02) */
+}
+.tq-table { width: 380px; }
+.tq-table td { padding: 0; height: 46px; }
+.tq-cell {
+  display: block; width: 100%; height: 46px; box-sizing: border-box; margin: 0; padding: 0 10px;
+  background: transparent; border: 0; cursor: pointer;
+  font: inherit; color: inherit;
+}
+.tq-cell:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--subject-500); }   /* no light-purple hover fill (producer 2026-10-29) */
+.tq-cell:focus-visible { outline: 3px solid var(--subject-700); outline-offset: -3px; }
+.tq-cell:disabled { cursor: default; }
+.tq-cell.selected { background: var(--subject-300); box-shadow: inset 0 0 0 3px var(--subject-700); }
+.tq-cell.correct  { background: #edf8ed; box-shadow: inset 0 0 0 3px #609e12; }
+.tq-cell.wrong    { background: #fff0f4; box-shadow: inset 0 0 0 3px #b20010; }
+.scq-opt.tq-ok { width: auto; min-width: 150px; }
+
+.scq-answers.ctx-answers.ctx-answers--msg { width: 580px; }
+.scq-answers.ctx-answers.ctx-answers--short { width: 240px; }
+.msg-bubble {
+  position: relative; width: 460px; box-sizing: border-box;
+  margin-top: -50px;   /* its top level with the question line above the answers (producer 2026-11-02) */
+  margin-left: -140px;   /* out of the 1060 column to the screen's 40px left margin, as the left-hand images */
+  padding: 18px 22px 34px;
+  background: #dcf8c6; border: 1px solid #a8d98a; border-radius: 22px 22px 22px 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 22px; line-height: 1.35; color: var(--natural-800); text-align: right;
+}
+.msg-bubble p { margin: 0; }
+.msg-bubble .nw { white-space: nowrap; }
+/* the tail on the lower left, toward the edge of the screen (producer 2026-11-02; image38 had it on the right) */
+.msg-bubble::after {
+  content: ''; position: absolute; left: -9px; bottom: -1px; width: 20px; height: 18px;
+  background: #dcf8c6; border-left: 1px solid #a8d98a; border-bottom: 1px solid #a8d98a;
+  border-bottom-left-radius: 16px 14px; transform: skewX(28deg);
+}
+.msg-ticks {
+  position: absolute; left: 18px; bottom: 10px; width: 26px; height: 15px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 15'%3E%3Cpath d='M1.5 8l4.5 4.5L15 2.5M10 12.5L20.5 2.5' fill='none' stroke='%232f8fd8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.lq-col.lq-col--wide { width: 1060px; }
+
+.ctx-col.ctx-col--gq { gap: 14px; }
+.ctx-col--gq .ctx-text { gap: 4px; }
+.ctx-col--gq .ctx-text .scq-qtext { margin-top: 18px; }   /* lead to question 22, as on 68–69 (producer 2026-11-02) */
+.ctx-col--gq .ctx-main { align-items: stretch; }
+.saq-opts.gq-graphs { display: flex; gap: 18px; }
+.gq-item { position: relative; }
+.saq-opt.gq-card {
+  width: 290px; height: auto; padding: 10px 10px 6px; border-radius: 16px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+  border: 3px solid #d5d8e0; background: #fff; white-space: normal;
+}
+.saq-opt.gq-card:not(:disabled):hover { border-color: var(--subject-500); background: #fff; }
+.saq-opt.gq-card.selected { background: var(--subject-100); border-color: var(--subject-500); }
+.saq-opt.gq-card.correct { background: #fff; border-color: #609e12; }
+.saq-opt.gq-card.wrong { background: #fff; border-color: #b20010; }
+.gq-cap { font-size: 22px; font-weight: 700; color: #303030; text-align: center; padding-left: 44px; }
+.gq-graph { display: block; background: #fff; border-radius: 10px; }
+.gq-graph svg { display: block; width: 100%; height: auto; font-family: Calibri, Carlito, Arial, sans-serif; }
+.gq-item .img-zoom-btn { top: 8px; right: auto; left: 8px; }
+/* the card's ✓ / ✗ (screen 35's icons) on its top-right corner */
+.saq-opt.gq-card.correct::after, .saq-opt.gq-card.wrong::after {
+  content: ''; position: absolute; top: -16px; right: -16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: no-repeat center;
+}
+.saq-opt.gq-card { position: relative; }
+.saq-opt.gq-card.correct::after {
+  background-color: #609e12; background-size: 15px auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10.4133 7.51728'%3E%3Cpath fill='white' d='M3.36229 7.51715C3.06671 7.51727 2.78322 7.39978 2.57439 7.1906L0.192279 4.80937C-0.0640367 4.55298 -0.0640367 4.13736 0.192279 3.88096C0.448678 3.62464 0.864299 3.62464 1.1207 3.88096L3.36229 6.12255L9.29261 0.192237C9.54901 -0.064079 9.96463 -0.064079 10.221 0.192237C10.4773 0.448635 10.4773 0.864256 10.221 1.12065L4.1502 7.1906C3.94136 7.39978 3.65788 7.51727 3.36229 7.51715Z'/%3E%3C/svg%3E");
+}
+.saq-opt.gq-card.wrong::after {
+  background-color: #b20010; background-size: 12px auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='white' d='M9.76736 0.232637C9.61836 0.0836796 9.4163 0 9.20561 0C8.99492 0 8.79286 0.0836796 8.64386 0.232637L5 3.87649L1.35615 0.232637C1.20714 0.0836796 1.00508 0 0.794391 0C0.583702 0 0.381639 0.0836796 0.232637 0.232637C0.0836796 0.381639 0 0.583702 0 0.794391C0 1.00508 0.0836796 1.20714 0.232637 1.35615L3.87649 5L0.232637 8.64386C0.0836796 8.79286 0 8.99492 0 9.20561C0 9.4163 0.0836796 9.61836 0.232637 9.76736C0.381639 9.91632 0.583702 10 0.794391 10C1.00508 10 1.20714 9.91632 1.35615 9.76736L5 6.12351L8.64386 9.76736C8.79286 9.91632 8.99492 10 9.20561 10C9.4163 10 9.61836 9.91632 9.76736 9.76736C9.91632 9.61836 10 9.4163 10 9.20561C10 8.99492 9.91632 8.79286 9.76736 8.64386L6.12351 5L9.76736 1.35615C9.91632 1.20714 10 1.00508 10 0.794391C10 0.583702 9.91632 0.381639 9.76736 0.232637Z'/%3E%3C/svg%3E");
+}
+#img-zoom-stage .zoom-img-inner.gq-graph { width: 760px; padding: 12px; }
+.saq-opts.saq-opts--why { width: 400px; display: grid; grid-auto-rows: 1fr; align-content: center; gap: 12px; }   /* equal-height options */
+.saq-opts--why .saq-opt {
+  width: 100%; height: auto; min-height: 46px; padding: 8px 18px; border-radius: 1000px;   /* fully round, two-line pills too (producer 2026-11-02) */
+  white-space: normal; text-align: right; line-height: 1.2;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Component 6 (screens 75–82, the second climax question). Screens 77/79/81 reuse 67/71/68.
+   80 — the pills (right) and the two water-tank graphs (left): display-only cards (the question is
+   the pills), each card zooms (the whole card and its magnifier), the caption above the plot.
+   ═══════════════════════════════════════════════════════ */
+.scq-answers.ctx-answers.ctx-answers--graphs { width: 520px; }
+.wg-pair { display: flex; gap: 16px; }
+.wg-item {
+  position: relative; margin: 0; width: 256px; box-sizing: border-box; padding: 10px 10px 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: #fff; border: 3px solid #d5d8e0; border-radius: 16px; cursor: zoom-in;
+}
+.wg-item:hover { border-color: var(--subject-500); }
+.wg-item .img-zoom-btn { top: 8px; right: auto; left: 8px; }
+
+/* ═══════════════════════════════════════════════════════
+   Line breaks (2026-10-18; 720-design-guidelines → rtl-visual.md "Line breaks"): the short fixed texts
+   break at a phrase boundary with <br>; these rules only size the containers to the resulting lines.
+   ═══════════════════════════════════════════════════════ */
+.hub-body { white-space: pre-line; font-size: 22px; }                       /* s8: HUB_TEXT carries the break as \n */
+#s23 .tc-bubble { left: 117px; width: 216px; }             /* "ונמשיך בייצוג אלגברי" on one line, centred on the companion as before */
+.tc-bubble.sci-bubble { width: 286px; }                     /* s35: "בטבלת הכיס לבדיקת פונקציה." on one line */
+
+/* Narration (screens 6 and 27, producer 2026-11-19 — ported from methodica-character-materials-01, screen 51): the
+   words fade in with the voice (.narr-on is set by narrStart; without it — audio unavailable — all text stays
+   visible). The pause / play / replay button is the hint pill, in the hint's slot (6 and 27 have no hint). */
+.narr-on .narr-seg { opacity: 0; transition: opacity .4s ease; }
+.narr-on .narr-seg.is-shown { opacity: 1; }
+.narr-after { transition: opacity .5s ease; }
+.narr-wait .narr-after { opacity: 0; visibility: hidden; transition: none; }
+/* The control — Figma "Mode Buttons" Type=Action (Text Reading with Audio, 6737:29146 / 6743:29266 / 6743:29318):
+   116×38 pill, Subject/500 (hover Subject/600 + SemiBold), label Body/B-7 20 white, 26px icon = white circle
+   with the glyph in the button colour; at the canvas top-right (x 1124, y 56). */
+.narr-btn {
+  position: absolute; top: 56px; right: 40px; z-index: 20;
+  width: 116px; height: 38px; padding: 6px 20px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  border: 0; border-radius: 1000px; background: var(--subject-500); color: #fff; cursor: pointer;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400; line-height: 1;
+}
+.narr-btn:hover { background: var(--subject-600); font-weight: 600; }
+.narr-label { white-space: nowrap; }
+.narr-ico { flex: 0 0 26px; width: 26px; height: 26px; display: block; }
+.narr-glyph { fill: var(--subject-500); }
+.narr-btn:hover .narr-glyph { fill: var(--subject-600); }
+.narr-glyph--pause { display: none; }
+.narr-btn.is-playing .narr-glyph--pause { display: inline; }
+.narr-btn.is-playing .narr-glyph--play { display: none; }
+.narr-btn:focus-visible { outline: 3px solid var(--subject-700); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .narr-on .narr-seg, .narr-after { transition: none; } }
+/* Screen 25: a slower, line-by-line reveal (producer 2026-11-19) — the motion tokens, for this screen only. */
+#s25 { --m-reveal-duration: 800ms; --m-reveal-stagger: 450ms; }
+
+/* ===== Arabic build (_ar-build-tools/css_extra.css) ===== */
+/* the Arabic check label ("هل إجابتي صحيحة؟", 24-245px) is wider than the Hebrew one: the hint sat at 180px over it */
+.scq-hint { left: 265px; }
+/* flag button hover label: ONE line under the icon (the Hebrew box is 80px, the Arabic text ~93px) */
+.flag-btn-label { width: auto; white-space: nowrap; }
+/* s72: Arabic "why" options wrap to 3 lines at 400px and the 4th falls under the bottom bar */
+.saq-opts.saq-opts--why { width: 470px; }
+/* orphans (one short word on the last line) in cards and pills: let the browser balance / avoid them */
+.mcq-match { text-wrap: balance; }
+.scq-opt, .saq-opt { text-wrap: pretty; }
+p, li { text-wrap: pretty; }
+.tc-bubble p, .gm-step p { text-wrap: balance; }

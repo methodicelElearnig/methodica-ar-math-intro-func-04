@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدخل إلى الدوال — الجزء 04</title>
+  <!-- The library is queued by the preload scanner before any media (BOOT-AND-RESUME-HARDENING-2026-11-03.md §2.3 C2).
+       The hrefs are byte-equal to what unit-js/50-loader.js builds: no ?v=, no crossorigin. The letter follows LIB720. -->
+  <link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapiwrapper.min.js">
+  <link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapi-720-l.js">
+  <link rel="preconnect" href="https://kata.cet.ac.il">
+  <link rel="stylesheet" href="../unit-css/styles.css?v=2026121201ar">
+  <link rel="stylesheet" href="../unit-css/motion.css?v=2026121201ar">
+</head>
+<!-- data-subject-theme activates the Math token override block in unit-css/styles.css.
+     :root holds the Science defaults; this one attribute is the entire theme switch. -->
+<body data-subject-theme="math">
+
+  <!-- Boot cover (ported from probability-20): hides the first screen until resume has decided
+       where to land. unit-js/50-loader.js removes it on every exit path; this inline net removes
+       it after 800ms if that never happens (waiting up to 11s while a restore is in flight). -->
+  <div id="boot-cover" style="position:fixed;inset:0;z-index:9999;background:#ffffff"></div>
+  <script>
+  (function () {
+    /* C1 (hardening 2026-11-03): a platform launch raises the flag here, from the markup — the loader's own
+       flag comes from the last script tag, after this net on a cold cache. */
+    if (/[?&]registration=/.test(location.search)) window.__resumeInFlight = true;
+    var t0 = Date.now();
+    function tick() {
+      var c = document.getElementById('boot-cover');
+      if (!c || !c.parentNode) return;
+      if (window.__resumeInFlight && Date.now() - t0 < 11000) { setTimeout(tick, 100); return; }
+      c.parentNode.removeChild(c);
+    }
+    setTimeout(tick, 800);
+  })();
+  </script>
+  <div id="app">
+    <!-- Page-level heading (visually hidden): the screens' headings are h2 under it. -->
+    <h1 class="sr-only">مدخل إلى الدوال — الجزء 04</h1>
+
+    <!-- Report / Issue button — global, outside all .screen divs.
+         Glyph is live inline SVG on currentColor (see the Report/Issue block in styles.css). -->
+    <button class="flag-btn" id="flag-btn" type="button" onclick="openReportModal()" aria-label="هل وجدتم مشكلة؟">
+      <span class="flag-btn-icon">
+        <span class="flag-btn-glyph" aria-hidden="true">
+          <svg class="flag-btn-glyph-pole" viewBox="0 0 0.794329 17.0005" preserveAspectRatio="none" fill="none"><path d="M0.397164 17C0.177722 17 0 16.8239 0 16.6065V0.393501C0 0.176082 0.177722 0 0.397164 0C0.616607 0 0.794329 0.176082 0.794329 0.393501V16.607C0.794329 16.8245 0.616607 17.0005 0.397164 17.0005V17Z" fill="currentColor"/></svg>
+          <svg class="flag-btn-glyph-banner" viewBox="0 0 12 9.31542" preserveAspectRatio="none" fill="none"><path d="M2.76227 9.31542C1.91972 9.31542 1.06958 9.15545 0.213483 8.71363C0.0823588 8.64599 0 8.51124 0 8.36469V0.950975C0 0.814619 0.0715221 0.687925 0.188558 0.615989C0.305594 0.54459 0.45189 0.537611 0.574886 0.598811C0.577053 0.599884 0.578679 0.600958 0.580846 0.602032C2.31309 1.49586 4.05563 1.046 5.90003 0.569821C7.80946 0.0770055 9.78336 -0.431915 11.7865 0.601495C11.9176 0.669136 12 0.803882 12 0.950438V8.36415C12 8.4946 11.9344 8.617 11.8255 8.69001C11.7166 8.76302 11.5774 8.77805 11.4555 8.72974C11.443 8.7249 11.4311 8.71954 11.4197 8.71363C9.68745 7.8198 7.94491 8.26967 6.10051 8.7453C5.00709 9.02714 3.89199 9.31489 2.76281 9.31489L2.76227 9.31542ZM0.793787 8.11935C2.45559 8.87307 4.13094 8.44038 5.90003 7.98407C7.62469 7.53903 9.40191 7.08057 11.2062 7.75806V1.19631C9.54441 0.442591 7.86906 0.875281 6.09997 1.33159C4.37531 1.77663 2.59755 2.23509 0.793787 1.5576V8.11935Z" fill="currentColor"/></svg>
+        </span>
+      </span>
+      <span class="flag-btn-label">هل وجدتم مشكلة؟</span>
+    </button>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 56 — TransitionScreen, ShortText (script slide 56; Figma 4905:25066), the opening of
+         component 4 (slide 55 is its divider). Screen 37's shape: the slide's bold first line as the
+         headline, its second line as the closing line (regular, as authored). Continue reads
+         "שנתחיל?" (all transition screens, 2026-11-02).
+         The producer's clips (2026-10-18): slide-56-white-opt.mp4 / slide-56-blue-opt.mp4, the character
+         selected on screen 3 (CHARACTER_CLIPS.advanced), as on 45.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="56" id="s56" tabindex="-1" aria-labelledby="s56-title s56-sub">
+      <div class="s1-content">
+        <div class="s1-text" data-reveal="1">
+          <h2 class="s1-title" id="s56-title">حان الوقت لـ4 أسئلة متقدمة</h2>
+          <p class="s1-subtitle s1-subtitle--regular" id="s56-sub">(هذا يعني أننا ارتقينا مستوى)</p>
+        </div>
+        <!-- Motion: the video zone fades in as group 1 with the text (animation-system → Video zones). -->
+        <div class="s1-video-wrap" data-reveal="1" data-reveal-fade>
+          <div class="s1-video-clip">
+            <video class="s1-char-media s1-char-video" id="s56-char-video" muted playsinline preload="auto"
+                   disablepictureinpicture aria-hidden="true"></video>
+          </div>
+        </div>
+      </div>
+      <button class="btn-continue" id="s56-continue" onclick="advanceScreen()"><span class="nav-label" data-label="هل نبدأ؟"><span>هل نبدأ؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 57 — the advanced set, question 1 of 4 (script slide 57). Notes: StatementAssessment-
+         Question, "את החלק מהמילון לעצב כמו זום אין למילון". The statement-assessment engine (SAQ, as
+         screen 38): the lead-in and three כן/לא rows under ONE "צדקתי?" (the slide's three questions,
+         one feedback). Left: the dictionary page as live HTML, styled as a close-up of a dictionary
+         page (running head "bag — bed", the entries in two languages), zoomable. Two attempts
+         (template default), hint from the start (shown on the slide). Row 2's question is as
+         authored (it has no "מייצגת פונקציה" — raised).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="57" id="s57" tabindex="-1" aria-label="تدريب متقدّم، السؤال 1">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <nav class="qprog" id="s57-qprog" aria-label="التنقّل بين الأسئلة"></nav>
+      <div class="tc-stage">
+        <div class="dict-frame zoom-frame" data-zoom-src="true" data-zoom-label="تكبير صفحة القاموس" data-reveal="2" data-reveal-fade>
+          <div class="zoom-img-inner dict-page">
+            <p class="dict-head" dir="ltr">bag — bed</p>
+            <dl class="dict-list" aria-label="صفحة من قاموس إنجليزي-عربي">
+              <div class="dict-row"><dt lang="en" dir="ltr">bag</dt><dd>حقيبة</dd></div>
+              <div class="dict-row"><dt lang="en" dir="ltr">bank</dt><dd>بنك؛ ضفة نهر</dd></div>
+              <div class="dict-row"><dt lang="en" dir="ltr">bar</dt><dd>قضيب؛ بار</dd></div>
+              <div class="dict-row"><dt lang="en" dir="ltr">bat</dt><dd>خفاش؛ مضرب</dd></div>
+              <div class="dict-row"><dt lang="en" dir="ltr">beach</dt><dd>شاطئ</dd></div>
+              <div class="dict-row"><dt lang="en" dir="ltr">bear</dt><dd>دب؛ يحمل</dd></div>
+              <div class="dict-row"><dt lang="en" dir="ltr">because</dt><dd>لأنّ</dd></div>
+              <div class="dict-row"><dt lang="en" dir="ltr">bed</dt><dd>سرير</dd></div>
+            </dl>
+          </div>
+          <button class="img-zoom-btn" type="button" aria-label="تكبير صفحة القاموس" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="saq-col saq-col--dict" data-reveal="1">
+          <p class="saq-lead">أمامكم صفحة من قاموس إنجليزي-عربي:</p>
+          <div class="saq-block">
+            <p class="saq-qline" id="s57-q1">هل الملائمة «كلمة بالإنجليزية ← ترجمتها إلى العربية» تمثّل دالة؟</p>
+            <div class="saq-opts" data-row="trans" role="radiogroup" aria-labelledby="s57-q1">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+          <div class="saq-block">
+            <p class="saq-qline" id="s57-q2">هل الملائمة «كلمة بالإنجليزية ← عدد الحروف فيها» تمثّل دالة؟</p>
+            <div class="saq-opts" data-row="letters" role="radiogroup" aria-labelledby="s57-q2">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+          <div class="saq-block">
+            <p class="saq-qline" id="s57-q3">لو قلبنا الترتيب، هل الملائمة:<br>«كلمة بالعربية ← الكلمة بالإنجليزية التي تترجمها» تمثّل دالة؟</p>
+            <div class="saq-opts" data-row="reverse" role="radiogroup" aria-labelledby="s57-q3">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s57-check" disabled onclick="saqCheck('s57')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s57-hint" type="button" onclick="openHint('s57')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 58 — the advanced set, question 2 of 4 (script slide 58). Notes: MultipleChoiceQuestion,
+         "2 תשובות נכונות (מסומנות בוי ירוק - ימנית ושמאלית), אמצעית שגויה", "תיבות סימון זמינות".
+         The MCQ engine (720-templates → MultipleChoiceQuestion.md), its card variant with three
+         text cards in the slide's order: the verbal description (right), the deliveries table
+         (middle), the algebraic y = -3 (left). The whole card toggles; its checkbox — on the card's
+         top-right corner, as the slide's boxes — is the keyboard control. Two attempts (template
+         default), hint from the start. "ההתאמה" lines with ← in the lomda's arrow convention; the
+         table's domain (מספר הזמנה) on the right, as on 39.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="58" id="s58" tabindex="-1" aria-label="تدريب متقدّم، السؤال 2">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <nav class="qprog" id="s58-qprog" aria-label="التنقّل بين الأسئلة"></nav>
+      <div class="tc-stage">
+        <div class="mcq-text" data-reveal="1">
+          <p class="mcq-q" id="s58-q">أيّ التمثيلات التالية تمثّل دالة؟</p>
+          <p class="mcq-instr">حدّدوا جميع الإجابات الصحيحة.</p>
+        </div>
+        <div class="mcq-answers" role="group" aria-labelledby="s58-q" data-reveal="2">
+          <div class="mcq-card" onclick="mcqToggle(this)">
+            <button class="mcq-box" type="button" role="checkbox" aria-checked="false" data-id="verbal" aria-labelledby="s58-t-verbal" aria-describedby="s58-d-verbal"><span class="mcq-tick" aria-hidden="true"></span></button>
+            <p class="mcq-title" id="s58-t-verbal">الوصف اللفظي:</p>
+            <div class="mcq-body" id="s58-d-verbal">
+              <p>شركة الكهرباء تتقاضى من كل بيت <bdi>30</bdi> شيكلًا ثابتًا شهريًا، بالإضافة إلى <bdi>2</bdi> شيكل عن كل كيلوواط يُستهلك.</p>
+              <p class="mcq-match">الملائمة: كمية الكيلوواطات ← المبلغ المستحق للدفع</p>
+            </div>
+          </div>
+          <div class="mcq-card" onclick="mcqToggle(this)">
+            <button class="mcq-box" type="button" role="checkbox" aria-checked="false" data-id="table" aria-labelledby="s58-t-table" aria-describedby="s58-d-table"><span class="mcq-tick" aria-hidden="true"></span></button>
+            <p class="mcq-title mcq-title--regular" id="s58-t-table"><strong>جدول</strong> الطلبات وأزمنة التوصيل</p>
+            <div class="mcq-body" id="s58-d-table">
+              <table class="wx-table mcq-table">
+                <thead><tr><th scope="col">رقم الطلب</th><th scope="col">زمن التوصيل</th></tr></thead>
+                <tbody>
+                  <tr><td><bdi>5012</bdi></td><td><bdi>14:00</bdi></td></tr>
+                  <tr><td><bdi>5013</bdi></td><td><bdi>16:00</bdi></td></tr>
+                  <tr><td><bdi>5014</bdi></td><td><bdi>18:00</bdi></td></tr>
+                  <tr><td><bdi>5013</bdi></td><td><bdi>17:00</bdi></td></tr>
+                  <tr><td><bdi>5015</bdi></td><td><bdi>19:00</bdi></td></tr>
+                </tbody>
+              </table>
+              <p class="mcq-match">الملائمة:<br>رقم الطلب ← زمن التوصيل</p>
+            </div>
+          </div>
+          <div class="mcq-card" onclick="mcqToggle(this)">
+            <button class="mcq-box" type="button" role="checkbox" aria-checked="false" data-id="alg" aria-labelledby="s58-t-alg" aria-describedby="s58-d-alg"><span class="mcq-tick" aria-hidden="true"></span></button>
+            <p class="mcq-title" id="s58-t-alg">التمثيل الجبري:</p>
+            <div class="mcq-body mcq-body--center" id="s58-d-alg">
+              <p class="mcq-formula"><bdi dir="ltr">y = -3</bdi></p>
+              <p class="mcq-match">الملائمة:<br><bdi>x</bdi> ← <bdi>y</bdi></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s58-check" disabled onclick="mcqCheck('s58')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s58-hint" type="button" onclick="openHint('s58')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 59 — the advanced set, question 3 part א (script slide 59). Notes: SingleChoiceQuestion,
+         "תשובה נכונה ד". The story runs across the full width (as on the slide); under it the four
+         pills on the right and the slide's classroom photo (image35) on the left, zoomable. Options
+         in the order of their radio circles on the slide (the first box sits on the wrong row there):
+         אף אחד, יונתן, לירן, תמר — ד = תמר (the green frame and the feedback). Two attempts
+         (template default), hint from the start.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="59" id="s59" tabindex="-1" aria-label="تدريب متقدّم، السؤال 3، البند أ">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <nav class="qprog" id="s59-qprog" aria-label="التنقّل بين الأسئلة"></nav>
+      <div class="tc-stage">
+        <div class="ctx-col">
+          <div class="ctx-text" data-reveal="1">
+            <p>طُلب من الطلاب في درس التكنولوجيا تصميم نظام يتعرّف على كل طالب عند دخوله المدرسة، ويعرض على الشاشة موقع صفّه.</p>
+            <p>هبة: «نتعرّف على الطلاب حسب الاسم الشخصي. هذه دالة، لأن لكل اسم شخصي صفًّا.»</p>
+            <p>يونس: «نتعرّف على الطلاب حسب رقم بطاقة الهوية. هذه أيضًا دالة، بل أكثر أمانًا.»</p>
+            <p>ليث: «لا يهمّ حسب ماذا نتعرّف عليهم، فما دام لكل طالب صفّ واحد، فهذه دائمًا دالة.»</p>
+            <p class="scq-qtext scq-qtext--part ctx-q" id="s59-q">أ. مَن من الثلاثة مخطئ؟</p>
+          </div>
+          <div class="ctx-main">
+            <div class="scq-answers ctx-answers" role="radiogroup" aria-labelledby="s59-q" data-reveal="2">
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">لا أحد</span></button>
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">يونس</span></button>
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="c" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">ليث</span></button>
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="d" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">هبة</span></button>
+            </div>
+            <div class="ctx-img zoom-frame" data-zoom-src="true" data-zoom-label="تكبير الصورة" data-reveal="3" data-reveal-fade>
+              <div class="zoom-img-inner"><img loading="lazy" src="../unit-assets/img/s59-classroom-opt.jpg" alt="ثلاثة طلاب يجلسون حول طاولة في الصف ويتحدثون." decoding="async"></div>
+              <button class="img-zoom-btn" type="button" aria-label="تكبير الصورة" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s59-check" disabled onclick="scqCheck('s59')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s59-hint" type="button" onclick="openHint('s59')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 60 — the advanced set, question 3 part ב (script slide 60). Notes: SingleChoiceQuestion,
+         "תשובה נכונה א". Screen 59's story and layout, no photo (none on the slide); the four long
+         pills span the width, in the order of their radio circles: א = "בשיוך על פי שמות…" (the green
+         frame and the feedback). The slide's bold on א marks the key and is not shown. Two attempts
+         (template default), hint from the start.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="60" id="s60" tabindex="-1" aria-label="تدريب متقدّم، السؤال 3، البند ب">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <nav class="qprog" id="s60-qprog" aria-label="التنقّل بين الأسئلة"></nav>
+      <div class="tc-stage">
+        <div class="ctx-col">
+          <div class="ctx-text" data-reveal="1">
+            <p>طُلب من الطلاب في درس التكنولوجيا تصميم نظام يتعرّف على كل طالب عند دخوله المدرسة، ويعرض على الشاشة موقع صفّه.</p>
+            <p>هبة: «نتعرّف على الطلاب حسب الاسم الشخصي. هذه دالة، لأن لكل اسم شخصي صفًّا.»</p>
+            <p>يونس: «نتعرّف على الطلاب حسب رقم بطاقة الهوية. هذه أيضًا دالة، بل أكثر أمانًا.»</p>
+            <p>ليث: «لا يهمّ حسب ماذا نتعرّف عليهم، فما دام لكل طالب صفّ واحد، فهذه دائمًا دالة.»</p>
+            <p class="scq-qtext scq-qtext--part ctx-q" id="s60-q">ب. ما المشكلة في اقتراح هبة، وأيّ تغيير يصحّحه؟</p>
+          </div>
+          <div class="scq-answers ctx-answers ctx-answers--wide" role="radiogroup" aria-labelledby="s60-q" data-reveal="2">
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">قد يلائم اسم واحد أكثر من صف واحد في التخصيص حسب الأسماء. الأفضل التعرّف حسب رقم الهوية</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">المجال المقابل هو الصفوف، ولذلك يجب أن يكون لكل صف طالب واحد فقط</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="c" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">المشكلة أن طالبين قد يكون لهما الصف نفسه. يجب إضافة صفوف أخرى</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="d" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">لا توجد مشكلة في اقتراح هبة، ما دام لكل طالب صف واحد</span></button>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s60-check" disabled onclick="scqCheck('s60')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s60-hint" type="button" onclick="openHint('s60')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 61 — the advanced set, question 4 part א (script slide 61). Notes: SingleChoiceQuestion,
+         "תשובה נכונה: ג". Left: the children → pets arrow diagram (the builder, AB.s61, as a drawing:
+         נועה → כלב, איתי → חתול, שיר → כלב, דור → אוגר — the slide's arrows), titles התחום (the
+         children) / הטווח (the pets). Right: the lead-in, the question and four pills in the order of
+         their radio circles. The diagram sits at the same place on 61–63 (the instruction slot above it
+         is used on 63 only). The slide's button reads "המשך"; the question's check is "צדקתי?" as on
+         every question screen. Two attempts (template default), hint from the start.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="61" id="s61" tabindex="-1" aria-label="تدريب متقدّم، السؤال 4، البند أ">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <nav class="qprog" id="s61-qprog" aria-label="التنقّل بين الأسئلة"></nav>
+      <div class="tc-stage">
+        <div class="ab-col ab-col--q4" data-reveal="2">
+          <div class="ab-instr"></div>
+          <!-- Zoom (QTD "Image zoom"): a view-only diagram is a learning image; the whole frame opens it. -->
+          <div class="ab-zoom zoom-frame" data-zoom-src="true" data-zoom-label="تكبير المخطط بالأسهم">
+            <div class="ab-board ab-board--heads zoom-img-inner" id="s61-board" data-builder="s61" role="img"></div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير المخطط بالأسهم" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+        <div class="abq-col" data-reveal="1">
+          <div class="abq-text">
+            <p>أمامكم ملائمة بين أطفال وبين حيواناتهم الأليفة.</p>
+            <p class="scq-qtext scq-qtext--part abq-q" id="s61-q">أ. لماذا تمثّل الملائمة دالة؟</p>
+          </div>
+          <div class="scq-answers abq-answers" role="radiogroup" aria-labelledby="s61-q">
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل حيوان أليف يلائمه طفل واحد فقط</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل الحيوانات الأليفة يلائمها طفل واحد على الأقل</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="c" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل طفل يلائمه حيوان أليف واحد فقط</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="d" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل طفل يلائمه حيوان أليف واحد على الأقل</span></button>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s61-check" disabled onclick="scqCheck('s61')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s61-hint" type="button" onclick="openHint('s61')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 62 — question 4 part ב (script slide 62). Notes: "יישומון לצד שאלה, לחיצה על כפתור
+         היפוך כיוון תשנה את הכיוון של החיצים כמו שמודגם בשקף. לחיצה נוספת … תחזיר … כמו בשקף הקודם",
+         SingleChoiceQuestion, "תשובה נכונה: ג". The diagram starts as on 61 and "היפוך כיוון" turns every
+         arrow round and swaps the titles (the slide shows the flipped state); again = back. The
+         arrows themselves cannot be edited here. Two attempts (template default), hint from the start.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="62" id="s62" tabindex="-1" aria-label="تدريب متقدّم، السؤال 4، البند ب">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <nav class="qprog" id="s62-qprog" aria-label="التنقّل بين الأسئلة"></nav>
+      <div class="tc-stage">
+        <div class="ab-col ab-col--q4" data-reveal="2">
+          <div class="ab-instr"></div>
+          <!-- Zoom (QTD "Image zoom"): a view-only diagram is a learning image; the whole frame opens it. -->
+          <div class="ab-zoom zoom-frame" data-zoom-src="true" data-zoom-label="تكبير المخطط بالأسهم">
+            <div class="ab-board ab-board--heads zoom-img-inner" id="s62-board" data-builder="s62" role="img" aria-live="polite"></div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير المخطط بالأسهم" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="ab-foot ab-foot--end">
+            <button class="ab-reset ab-flip" id="s62-flip" type="button" aria-pressed="false" onclick="abFlip('s62')"><span class="nav-label" data-label="عكس الاتجاه"><span>عكس الاتجاه</span></span></button>
+          </div>
+        </div>
+        <div class="abq-col" data-reveal="1">
+          <div class="abq-text">
+            <p>اضغطوا على زر «عكس الاتجاه».</p>
+            <p class="scq-qtext scq-qtext--part abq-q" id="s62-q">ب. لماذا لا تمثّل الملائمة دالة بعد عكس الاتجاه؟</p>
+          </div>
+          <div class="scq-answers abq-answers" role="radiogroup" aria-labelledby="s62-q">
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">هناك حيوان لا يربيه أي طفل</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">هناك حيوان يربّيه طفلان مختلفان</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="c" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">الإجابتان صحيحتان</span></button>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s62-check" disabled onclick="scqCheck('s62')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s62-hint" type="button" onclick="openHint('s62')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 63 — question 4 part ג (script slide 63), the last screen of component 4. Notes: the
+         full builder — click a box in the domain, then one in the range, to join them; click an arrow
+         to erase it; "היפוך כיוון" turns the arrows and swaps the titles (the pets become the domain);
+         "איפוס" erases every arrow. SingleChoiceQuestion, "תשובה נכונה: א". The board starts with 61's
+         arrows (as the slide). The builder is not graded. Two attempts (template default), hint from
+         the start. Its "המשך" leaves for -05.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="63" id="s63" tabindex="-1" aria-label="تدريب متقدّم، السؤال 4، البند ج">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <nav class="qprog" id="s63-qprog" aria-label="التنقّل بين الأسئلة"></nav>
+      <div class="tc-stage">
+        <div class="ab-col ab-col--q4" data-reveal="2">
+          <div class="ab-instr" id="s63-instr">
+            <p>لتغيير المعطيات، اضغطوا على عنصر واحد في المجال، ثم على العنصر في المجال المقابل الذي تريدون ربطه به. لحذف سهم، اضغطوا عليه.</p>
+          </div>
+          <!-- Zoom, LIVE as on screen 38: the board and its buttons move into the dialog and keep working. -->
+          <div class="ab-zoom ab-zoom--edit zoom-frame" data-zoom-live data-zoom-label="تكبير المخطط بالأسهم">
+            <div class="ab-live zoom-img-inner">
+              <div class="ab-board ab-board--heads" id="s63-board" data-builder="s63" role="group" aria-labelledby="s63-instr"></div>
+              <div class="ab-foot ab-foot--end">
+                <button class="ab-reset ab-flip" id="s63-flip" type="button" aria-pressed="false" onclick="abFlip('s63')"><span class="nav-label" data-label="عكس الاتجاه"><span>عكس الاتجاه</span></span></button>
+                <button class="ab-reset" type="button" onclick="abReset('s63')"><span class="nav-label" data-label="إعادة الضبط"><span>إعادة الضبط</span></span></button>
+              </div>
+            </div>
+            <button class="img-zoom-btn" type="button" aria-label="تكبير المخطط بالأسهم" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+        <div class="abq-col" data-reveal="1">
+          <div class="abq-text">
+            <p>غيّروا المعطيات في التطبيق بحيث يمثّل الاتجاهان دالة.</p>
+            <p class="scq-qtext scq-qtext--part abq-q" id="s63-q">ج. ما الشروط التي يجب أن تتحقّق لذلك؟</p>
+          </div>
+          <div class="scq-answers abq-answers" role="radiogroup" aria-labelledby="s63-q">
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل طفل يلائمه حيوان واحد فقط، وكل حيوان يلائمه طفل واحد فقط</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل طفل يلائمه حيوان واحد على الأقل، وكل حيوان يلائمه طفل واحد على الأقل</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="c" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل الأطفال يلائمهم الحيوان نفسه، وكل حيوان يلائمه طفل واحد على الأقل</span></button>
+            <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="d" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">كل طفل تلائمه عدة حيوانات، وكل حيوان يلائمه طفل واحد فقط</span></button>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s63-check" disabled onclick="scqCheck('s63')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s63-hint" type="button" onclick="openHint('s63')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- Feedback popups and hint overlays — outside every .screen, directly in #app
+         (_global-components.md → Feedback popup system → Reuse rules; SingleChoiceQuestion.md →
+         Markup contract). Ids keep the sN- prefix; resetScreenState hides them all on every navigation. -->
+    <div class="scq-popup m-popup hidden" id="s57-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's57-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s57-popup-title"></p></div><div class="scq-popup-body" id="s57-popup-body"></div><div class="scq-popup-actions" id="s57-popup-actions" hidden></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s57-hint-overlay" onclick="closeHintOnBackdrop(event, 's57')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s57-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s57-hint-body"><p>ابدأوا في كل ملائمة من العنصر الموجود في المجال واسألوا: هل تلائمه إجابة واحدة فقط؟</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s57')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s58-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's58-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s58-popup-title"></p></div><div class="scq-popup-body" id="s58-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s58-hint-overlay" onclick="closeHintOnBackdrop(event, 's58')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s58-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s58-hint-body"><p>تحقّقوا في كل تمثيل:<br>هل يلائم كل عنصر في المجال قيمة واحدة فقط؟</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s58')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s59-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's59-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s59-popup-title"></p></div><div class="scq-popup-body" id="s59-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s59-hint-overlay" onclick="closeHintOnBackdrop(event, 's59')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s59-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s59-hint-body"><p>تحقّقوا ما هو المجال في كل اقتراح، وهل يلائم كل عنصر فيه صف واحد فقط.</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s59')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s60-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's60-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s60-popup-title"></p></div><div class="scq-popup-body" id="s60-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s60-hint-overlay" onclick="closeHintOnBackdrop(event, 's60')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s60-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s60-hint-body"><p>فكّروا في ما يحدث إذا كان لطالبين مختلفين الاسم الشخصي نفسه.</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s60')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s61-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's61-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s61-popup-title"></p></div><div class="scq-popup-body" id="s61-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s61-hint-overlay" onclick="closeHintOnBackdrop(event, 's61')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s61-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s61-hint-body"><p>افحصوا الأسهم الخارجة من المجال.</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s61')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s62-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's62-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s62-popup-title"></p></div><div class="scq-popup-body" id="s62-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s62-hint-overlay" onclick="closeHintOnBackdrop(event, 's62')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s62-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s62-hint-body"><p>افحصوا الأسهم الخارجة من المجال.</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s62')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s63-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's63-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s63-popup-title"></p></div><div class="scq-popup-body" id="s63-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s63-hint-overlay" onclick="closeHintOnBackdrop(event, 's63')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s63-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s63-hint-body"><p>تحقّقوا كيف تبدو الملائمة في الاتجاه طفل ← حيوان<br>وفي الاتجاه حيوان ← طفل أيضًا.</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s63')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+
+    <!-- Standard clone-based zoom modal — enlarges images and the live staff documents -->
+    <div id="img-zoom-modal" class="img-zoom-modal hidden" aria-hidden="true">
+      <div class="img-zoom-backdrop" data-zoom-close="true"></div>
+      <div class="img-zoom-panel" role="dialog" aria-modal="true" aria-label="تكبير الصورة">
+        <button class="img-zoom-close-btn" type="button" aria-label="إغلاق" data-zoom-close="true">
+          <svg viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M1 1L14 14M14 1L1 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="img-zoom-stage" id="img-zoom-stage"></div>
+      </div>
+    </div>
+
+    <!-- "טבלת הכיס" — the pocket table (script slide 27: "כך נזהה פונקציה"). A GLOBAL dialog,
+         outside every screen, so any later screen can open it with openPocket(button). Surface =
+         Figma PopupPage - Text (275:6982): white card r48 p36, title Headings/H-6 in the subject
+         colour, the table in Table Layout Screen24px; the close control is the General Popup Close Btn. Rows in the slide's order. -->
+    <div id="pocket-modal" class="pocket-modal m-popup hidden">
+      <div class="pocket-backdrop" data-pocket-close="true"></div>
+      <div class="pocket-panel" role="dialog" aria-modal="true" aria-labelledby="pocket-title">
+        <!-- General Popup Close Btn (Figma 249:5261, property=close), 40×40 minimum footprint -->
+        <button class="gp-close-btn pocket-close-btn" type="button" aria-label="إغلاق مسار التعرّف على الدالة" data-pocket-close="true"><svg class="gp-close-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 class="pocket-title" id="pocket-title">كيف نفحص إن كانت هذه دالة؟</h2>
+        <!-- The checking process (producer 2026-11-26, replaces the pocket table): screen 7's flowchart laid
+             out right-to-left as in the producer's picture, every step already open. Coordinates are the
+             1100×440 stage's (physical px); the arrows are one SVG under the boxes. -->
+        <div class="pf-stage">
+          <svg class="pf-arrows" viewBox="0 0 1100 440" width="1100" height="440" aria-hidden="true">
+            <path d="M820 90H778M785 83L778 90L785 97"/>
+            <path d="M690 140V300M683 293L690 300L697 293"/>
+            <path d="M550 140V240H402M409 233L402 240L409 247"/>
+            <path d="M310 290V372M303 365L310 372L317 365"/>
+            <path d="M130 290V372M123 365L130 372L137 365"/>
+          </svg>
+          <div class="pf-box pf-box--1" style="right:10px; top:40px; width:270px;"><p><span class="sr-only">المرحلة 1: </span>نحدّد: ما هو المجال وما هو المجال المقابل؟</p></div>
+          <div class="pf-box pf-box--2" style="right:322px; top:40px; width:300px;"><p><span class="sr-only">المرحلة 2: </span>نفحص: هل <strong>لكل</strong> عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</p><p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، ننتقل إلى المرحلة 3.</p></div>
+          <div class="pf-box pf-box--3" style="right:700px; top:190px; width:340px;"><p><span class="sr-only">المرحلة 3: </span>نفحص: هل يلائم لكل عنصر في المجال <strong>عنصرٌ واحد فقط</strong> في المجال المقابل؟</p><p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، فهذه دالة.</p></div>
+          <span class="pf-num" style="left:935px; top:20px;" aria-hidden="true">1</span>
+          <span class="pf-num" style="left:608px; top:20px;" aria-hidden="true">2</span>
+          <span class="pf-num" style="left:210px; top:170px;" aria-hidden="true">3</span>
+          <span class="pf-pill pf-pill--no"  style="left:668px; top:196px;" aria-hidden="true">لا</span>
+          <span class="pf-pill pf-pill--yes" style="left:528px; top:176px;" aria-hidden="true">نعم</span>
+          <span class="pf-pill pf-pill--no"  style="left:288px; top:316px;" aria-hidden="true">لا</span>
+          <span class="pf-pill pf-pill--yes" style="left:108px; top:316px;" aria-hidden="true">نعم</span>
+          <div class="pf-out pf-out--no"  style="left:600px; top:300px; width:180px;" aria-hidden="true">هذه ليست دالة</div>
+          <div class="pf-out pf-out--no"  style="left:220px; top:372px; width:180px;" aria-hidden="true">هذه ليست دالة</div>
+          <div class="pf-out pf-out--yes" style="left:50px; top:372px; width:160px;" aria-hidden="true">هذه دالة</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Report modals — verbatim client chrome (matches unit-js/25-report.js). Inside #app, outside every .screen
+         (guide §7.1): the overlay is position:absolute against the scaled canvas. -->
+    <div id="report-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="report-modal-title">
+        <div class="report-modal-box">
+          <button class="report-close-btn gp-close-btn" type="button" onclick="tryCloseReportModal()" aria-label="إغلاق"><svg class="gp-close-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h2 class="report-modal-title" id="report-modal-title">التبليغ عن مشكلة</h2>
+          <p class="report-modal-body">هل هناك شيء غير واضح أو لا يعمل كما يجب؟<br>أخبرونا بما حدث كي نعالجه.</p>
+
+          <div class="report-field">
+            <label class="report-label" for="report-type"><span class="required-star">*</span> ما نوع المشكلة</label>
+            <div class="report-custom-select" id="report-type-wrapper">
+              <button class="report-select-btn is-placeholder" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="report-select-value">اختاروا نوع المشكلة</span>
+              </button>
+              <ul class="report-select-list" role="listbox" hidden>
+                <li class="report-select-option" data-value="technical" role="option">عطل تقني أو شيء ما لا يعمل</li>
+                <li class="report-select-option" data-value="unclear" role="option">هناك شيء لا أفهمه</li>
+                <li class="report-select-option" data-value="other" role="option">آخر</li>
+              </ul>
+              <input type="hidden" id="report-type" value="">
+            </div>
+            <span class="report-field-error" id="report-type-error" hidden>اختاروا نوع المشكلة</span>
+          </div>
+
+          <div class="report-field">
+            <label class="report-label" for="report-text"><span class="required-star">*</span> ماذا حدث؟</label>
+            <textarea class="report-textarea" id="report-text" maxlength="250" rows="4" placeholder="وضّحوا ما الذي حدث كي نتمكن من فهم المشكلة" onblur="reportTextBlur()"></textarea>
+            <span class="report-field-error" id="report-text-error" hidden>اكتبوا ماذا حدث</span> <span class="report-char-count" id="report-char-count">0 / 250</span>
+          </div>
+
+          <div class="report-actions">
+            <button class="report-cancel-btn" onclick="tryCloseReportModal()">إلغاء</button>
+            <button class="report-submit-btn" onclick="submitReport()" disabled>إرسال البلاغ</button>
+          </div>
+        </div>
+      </div>
+    <div id="report-confirm-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="confirm-modal-title">
+        <div class="report-modal-box report-confirm-box">
+          <h2 class="report-modal-title" id="confirm-modal-title">هل تريدون إغلاق النافذة فعلًا؟</h2>
+          <p class="report-modal-body">إذا ضغطتم على إغلاق لن يتم إرسال التبليغ</p>
+          <div class="report-actions">
+            <button class="report-cancel-btn" onclick="forceCloseReportModal()">إغلاق النافذة</button>
+            <button class="report-submit-btn" onclick="backToReportForm()">أريد التبليغ</button>
+          </div>
+        </div>
+      </div>
+    <div id="report-thanks-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="thanks-modal-title">
+        <div class="report-modal-box report-confirm-box">
+          <h2 class="report-modal-title" id="thanks-modal-title">تم إرسال البلاغ، شكرًا لك!</h2>
+          <p class="report-modal-body">تلقّينا بلاغكم وسنعالجه في أقرب وقت.</p>
+          <div class="report-actions">
+            <button class="report-submit-btn" onclick="closeReportThanks()">إغلاق</button>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <div id="a11y-announcer" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"></div>
+
+  <script src="../unit-js/10-identity.js?v=2026121201ar"></script>
+  <script src="../unit-js/15-ui.js?v=2026121201ar"></script>
+  <script src="../unit-js/20-xapi.js?v=2026121201ar"></script>
+  <script src="../unit-js/22-scoring.js?v=2026121201ar"></script>
+  <script src="../unit-js/25-report.js?v=2026121201ar"></script>
+  <script src="../unit-js/motion.js?v=2026121201ar"></script>
+  <script src="../unit-js/30-nav.js?v=2026121201ar"></script>
+  <script src="../unit-js/40-resume.js?v=2026121201ar"></script>
+  <script src="../unit-js/50-loader.js?v=2026121201ar"></script>
+  <script src="../unit-js/60-devbridge.js?v=2026121201ar"></script>
+  <script src="script.js?v=2026121201ar"></script>
+  <script src="../unit-js/70-screens.js?v=2026121201ar"></script>
+  <script src="../unit-js/90-boot.js?v=2026121201ar"></script>
+</body>
+</html>

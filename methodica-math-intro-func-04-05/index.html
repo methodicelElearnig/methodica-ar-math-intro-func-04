@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدخل إلى الدوال — الجزء 05</title>
+  <!-- The library is queued by the preload scanner before any media (BOOT-AND-RESUME-HARDENING-2026-11-03.md §2.3 C2).
+       The hrefs are byte-equal to what unit-js/50-loader.js builds: no ?v=, no crossorigin. The letter follows LIB720. -->
+  <link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapiwrapper.min.js">
+  <link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapi-720-l.js">
+  <link rel="preconnect" href="https://kata.cet.ac.il">
+  <link rel="stylesheet" href="../unit-css/styles.css?v=2026121201ar">
+  <link rel="stylesheet" href="../unit-css/motion.css?v=2026121201ar">
+</head>
+<!-- data-subject-theme activates the Math token override block in unit-css/styles.css.
+     :root holds the Science defaults; this one attribute is the entire theme switch. -->
+<body data-subject-theme="math">
+
+  <!-- Boot cover (ported from probability-20): hides the first screen until resume has decided
+       where to land. unit-js/50-loader.js removes it on every exit path; this inline net removes
+       it after 800ms if that never happens (waiting up to 11s while a restore is in flight). -->
+  <div id="boot-cover" style="position:fixed;inset:0;z-index:9999;background:#ffffff"></div>
+  <script>
+  (function () {
+    /* C1 (hardening 2026-11-03): a platform launch raises the flag here, from the markup — the loader's own
+       flag comes from the last script tag, after this net on a cold cache. */
+    if (/[?&]registration=/.test(location.search)) window.__resumeInFlight = true;
+    var t0 = Date.now();
+    function tick() {
+      var c = document.getElementById('boot-cover');
+      if (!c || !c.parentNode) return;
+      if (window.__resumeInFlight && Date.now() - t0 < 11000) { setTimeout(tick, 100); return; }
+      c.parentNode.removeChild(c);
+    }
+    setTimeout(tick, 800);
+  })();
+  </script>
+  <div id="app">
+    <!-- Page-level heading (visually hidden): the screens' headings are h2 under it. -->
+    <h1 class="sr-only">مدخل إلى الدوال — الجزء 05</h1>
+
+    <!-- Report / Issue button — global, outside all .screen divs.
+         Glyph is live inline SVG on currentColor (see the Report/Issue block in styles.css). -->
+    <button class="flag-btn" id="flag-btn" type="button" onclick="openReportModal()" aria-label="هل وجدتم مشكلة؟">
+      <span class="flag-btn-icon">
+        <span class="flag-btn-glyph" aria-hidden="true">
+          <svg class="flag-btn-glyph-pole" viewBox="0 0 0.794329 17.0005" preserveAspectRatio="none" fill="none"><path d="M0.397164 17C0.177722 17 0 16.8239 0 16.6065V0.393501C0 0.176082 0.177722 0 0.397164 0C0.616607 0 0.794329 0.176082 0.794329 0.393501V16.607C0.794329 16.8245 0.616607 17.0005 0.397164 17.0005V17Z" fill="currentColor"/></svg>
+          <svg class="flag-btn-glyph-banner" viewBox="0 0 12 9.31542" preserveAspectRatio="none" fill="none"><path d="M2.76227 9.31542C1.91972 9.31542 1.06958 9.15545 0.213483 8.71363C0.0823588 8.64599 0 8.51124 0 8.36469V0.950975C0 0.814619 0.0715221 0.687925 0.188558 0.615989C0.305594 0.54459 0.45189 0.537611 0.574886 0.598811C0.577053 0.599884 0.578679 0.600958 0.580846 0.602032C2.31309 1.49586 4.05563 1.046 5.90003 0.569821C7.80946 0.0770055 9.78336 -0.431915 11.7865 0.601495C11.9176 0.669136 12 0.803882 12 0.950438V8.36415C12 8.4946 11.9344 8.617 11.8255 8.69001C11.7166 8.76302 11.5774 8.77805 11.4555 8.72974C11.443 8.7249 11.4311 8.71954 11.4197 8.71363C9.68745 7.8198 7.94491 8.26967 6.10051 8.7453C5.00709 9.02714 3.89199 9.31489 2.76281 9.31489L2.76227 9.31542ZM0.793787 8.11935C2.45559 8.87307 4.13094 8.44038 5.90003 7.98407C7.62469 7.53903 9.40191 7.08057 11.2062 7.75806V1.19631C9.54441 0.442591 7.86906 0.875281 6.09997 1.33159C4.37531 1.77663 2.59755 2.23509 0.793787 1.5576V8.11935Z" fill="currentColor"/></svg>
+        </span>
+      </span>
+      <span class="flag-btn-label">هل وجدتم مشكلة؟</span>
+    </button>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 65 — TransitionScreen, ShortText (script slide 65, "מסך הזנקה שאלת שיא"; Figma
+         4905:25066), the opening of component 5 (slide 64 is its divider). Headline "כל הכבוד!", the
+         lead-in regular, the two closing lines in bold, as authored. Continue reads "שנתחיל?"
+         (all transition screens, 2026-11-02).
+         ⚠️ MEDIA PENDING: the producer will supply this screen's clips (2026-10-18). Until then
+         character-1 shows the slide's still (image36, holding a "שאלת שיא" sign — CHARACTER_ASSETS
+         'climax') and character-2 its placeholder; mountCompanionMedia switches to the <video> once
+         CHARACTER_CLIPS has a 'climax' pose.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="65" id="s65" tabindex="-1" aria-labelledby="s65-title s65-sub">
+      <div class="s1-content">
+        <div class="s1-text" data-reveal="1">
+          <h2 class="s1-title" id="s65-title">أحسنتم!</h2>
+          <p class="s1-subtitle s1-subtitle--regular">إذا لم تنجحوا في الإجابة بشكل صحيح عن بعض الأسئلة، فمن المهم أن تفهموا ما الذي لم يتّضح بعد.</p>
+          <p class="s1-subtitle s1-subtitle--strong" id="s65-sub">الآن يأتي سؤال التحدّي<br>فيه <bdi>5</bdi> بنود. عليكم أن تنجحوا في <bdi>4</bdi> منها على الأقل.</p>
+        </div>
+        <!-- Motion: the video zone fades in as group 1 with the text (animation-system → Video zones). -->
+        <div class="s1-video-wrap" data-reveal="1" data-reveal-fade>
+          <div class="s1-video-clip">
+            <video class="s1-char-media s1-char-video" id="s65-char-video" muted playsinline preload="auto"
+                   disablepictureinpicture aria-hidden="true" hidden></video>
+            <img class="s1-char-media" id="s65-char" alt="" decoding="async" hidden>
+          </div>
+        </div>
+      </div>
+      <button class="btn-continue" id="s65-continue" onclick="advanceScreen()"><span class="nav-label" data-label="هل نبدأ؟"><span>هل نبدأ؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 66 — FullImageWithTextOverlay (script slide 66): the concert night, the control room
+         (image37 → s66-control-room.jpg, FITO_IMAGES). The card in the template's place (lower
+         right, producer 2026-10-11) — the slide puts it along the top. First line bold, as authored.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen fito-screen" data-screen="66" id="s66" tabindex="-1" aria-labelledby="s66-title">
+      <!-- Motion: band fades (a full-bleed band must not translate), then the card. -->
+      <div class="fito-img" data-reveal="1" data-reveal-fade><img loading="lazy" id="s66-img" alt="" decoding="async"></div>
+      <div class="fito-text" data-reveal="2">
+        <p id="s66-title"><strong>لنعد إلى الحفل من بداية الوحدة، إنه يُقام الليلة!</strong></p>
+        <p>عند الساعة <bdi>18:00</bdi> ستُفتح بوابات المجمّع.</p>
+        <p>تذكير: لكل تذكرة باركود، وعند مسحه يظهر الصف المخصَّص لها.</p>
+        <p>أنتم في فريق مراقبة الدخول، وعليكم أن توافقوا فقط على قوائم جلوس سليمة قبل أن تنتقل إلى المنظّمين.</p>
+      </div>
+      <button class="btn-continue" id="s66-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 67 — the climax question, part א (script slide 67). Notes: PointSelectionHotspot —
+         "איזורים לחיצים: כל התאים בטבלה + הכפתור 'תקין'", a hover cue on each, "תשובה נכונה: 4417 …
+         יש שני תאים עם המספר 4417 – לחיצה על כל אחד מהם תוביל לתשובה נכונה", "ללא רמז". The SCQ
+         engine with correctIds (either 4417 cell): every data cell of the live table is an option
+         filling its whole cell, and so is "תקין"; pick, then "צדקתי?" (as on 40). Two attempts
+         (template default — the notes give none). The table's domain (מספר כרטיס) on the right.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="67" id="s67" tabindex="-1" aria-label="سؤال التحدّي، البند أ">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <div class="tc-stage">
+        <div class="ctx-col">
+          <div class="ctx-text" data-reveal="1">
+            <p>وصلت القائمة الأولى من شبّاك التذاكر. لكل رقم تذكرة صفّ مخصَّص في القاعة.</p>
+            <p id="s67-q"><strong>أ. تحقّقوا هل القائمة سليمة.</strong> إذا كانت سليمة، فاضغطوا على «سليمة»، وإذا لم تكن، فاضغطوا على رقم التذكرة الذي يسبّب الخلل.</p>
+          </div>
+          <div class="scq-answers tq-answers" role="radiogroup" aria-labelledby="s67-q" data-reveal="2">
+            <table class="wx-table tq-table">
+              <caption class="sr-only">القائمة من شبّاك التذاكر</caption>
+              <thead><tr><th scope="col">رقم التذكرة</th><th scope="col">الصف في القاعة</th></tr></thead>
+              <tbody>
+                <tr><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="c1" onclick="scqSelect(this)"><bdi>4415</bdi></button></td><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="r1" aria-label="الصف 3 (التذكرة 4415)" onclick="scqSelect(this)"><bdi>3</bdi></button></td></tr>
+                <tr><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="c2" onclick="scqSelect(this)"><bdi>4416</bdi></button></td><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="r2" aria-label="الصف 12 (التذكرة 4416)" onclick="scqSelect(this)"><bdi>12</bdi></button></td></tr>
+                <tr><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="c3" onclick="scqSelect(this)"><bdi>4417</bdi></button></td><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="r3" aria-label="الصف 8 (التذكرة 4417)" onclick="scqSelect(this)"><bdi>8</bdi></button></td></tr>
+                <tr><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="c4" onclick="scqSelect(this)"><bdi>4418</bdi></button></td><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="r4" aria-label="الصف 12 (التذكرة 4418)" onclick="scqSelect(this)"><bdi>12</bdi></button></td></tr>
+                <tr><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="c5" onclick="scqSelect(this)"><bdi>4417</bdi></button></td><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="r5" aria-label="الصف 21 (التذكرة 4417)" onclick="scqSelect(this)"><bdi>21</bdi></button></td></tr>
+                <tr><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="c6" onclick="scqSelect(this)"><bdi>4419</bdi></button></td><td><button class="tq-cell" type="button" role="radio" aria-checked="false" data-id="r6" aria-label="الصف 5 (التذكرة 4419)" onclick="scqSelect(this)"><bdi>5</bdi></button></td></tr>
+              </tbody>
+            </table>
+            <button class="scq-opt tq-ok" type="button" role="radio" aria-checked="false" data-id="ok" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">سليمة</span></button>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s67-check" disabled onclick="scqCheck('s67')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 68 — part ב (script slide 68). Notes: SingleChoiceQuestion, "תשובה נכונה: ב". The story
+         across the top; below, the four pills (right, in the order of their radio circles) and רויטל's
+         message as a live chat bubble (the slide's image38 is an empty green bubble with the text laid
+         over it). Two attempts (template default), hint from the start.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="68" id="s68" tabindex="-1" aria-label="سؤال التحدّي، البند ب">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <div class="tc-stage">
+        <div class="ctx-col">
+          <div class="ctx-text" data-reveal="1">
+            <p>رولا، مديرة منطقة الـVIP، أرسلت إليكم في رسالة قائمة المواقع لتذاكر الـVIP كي توافقوا عليها.</p>
+            <p class="scq-qtext scq-qtext--part ctx-q" id="s68-q">ب. ما الصحيح بالنسبة إلى المواقع في رسالة رولا؟</p>
+          </div>
+          <div class="ctx-main">
+            <!-- Motion — RULE OVERRIDE (animation-system → Rule precedence #4, documented per #5): the
+                 message bubble (left) reveals BEFORE the answers (right), against right-before-left,
+                 because the answers quote and judge the message — the learner reads it first. -->
+            <div class="scq-answers ctx-answers ctx-answers--msg" role="radiogroup" aria-labelledby="s68-q" data-reveal="3">
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">المواقع غير سليمة، لأن هناك تذاكر أكثر في الصف <bdi>2</bdi></span></button>
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">المواقع غير سليمة، لأن هناك تذاكر مخصَّصة لصفّين</span></button>
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="c" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">المواقع سليمة، لأن كل تذكرة مخصَّصة لصف واحد على الأقل</span></button>
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="d" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text">المواقع سليمة، فمن الممكن أن يكون لعدة تذاكر الصف نفسه</span></button>
+            </div>
+            <div class="msg-bubble" data-reveal="2" role="group" aria-label="رسالة رولا">
+              <p>تذاكر الـVIP من <bdi>7,001</bdi> حتى <bdi>7,010</bdi> مقاعدها <span class="nw">في الصف <bdi>1</bdi>.</span></p>
+              <p>تذاكر الـVIP من <bdi>7,008</bdi> حتى <bdi>7,020</bdi> مقاعدها <span class="nw">في الصف <bdi>2</bdi>.</span></p>
+              <span class="msg-ticks" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s68-check" disabled onclick="scqCheck('s68')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s68-hint" type="button" onclick="openHint('s68')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 69 — part ג (script slide 69). Notes: SingleChoiceQuestion, "תשובה נכונה: ב". Screen 68's
+         layout with רויטל's corrected message; two pills, x = 1 and y = 1 (the green frame). Two
+         attempts (template default), hint from the start.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="69" id="s69" tabindex="-1" aria-label="سؤال التحدّي، البند ج">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <div class="tc-stage">
+        <div class="ctx-col">
+          <div class="ctx-text" data-reveal="1">
+            <p>أرسلت رولا رسالة جديدة فيها قائمة المواقع المصحَّحة.</p>
+            <p>البرنامج الذي تعملون به يمثّل دالة المواقع بواسطة معادلات مستقيمات.</p>
+            <p class="scq-qtext scq-qtext--part ctx-q" id="s69-q">ج. أيّ معادلة تمثّل دالة المواقع للصف <bdi>1</bdi>؟</p>
+          </div>
+          <div class="ctx-main">
+            <!-- Motion — RULE OVERRIDE (animation-system → Rule precedence #4, documented per #5): the
+                 message bubble (left) reveals BEFORE the answers (right), against right-before-left,
+                 because the answers quote and judge the message — the learner reads it first. -->
+            <div class="scq-answers ctx-answers ctx-answers--short" role="radiogroup" aria-labelledby="s69-q" data-reveal="3">
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="a" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text"><bdi dir="ltr">x = 1</bdi></span></button>
+              <button class="scq-opt" type="button" role="radio" aria-checked="false" data-id="b" onclick="scqSelect(this)"><span class="scq-radio" aria-hidden="true"></span><span class="scq-opt-text"><bdi dir="ltr">y = 1</bdi></span></button>
+            </div>
+            <div class="msg-bubble" data-reveal="2" role="group" aria-label="رسالة رولا الجديدة">
+              <p>صححتُ القائمة:</p>
+              <p>تذاكر الـVIP من <bdi>7,001</bdi> حتى <bdi>7,010</bdi> مقاعدها <span class="nw">في الصف <bdi>1</bdi>.</span></p>
+              <p>تذاكر الـVIP من <bdi>7,011</bdi> حتى <bdi>7,020</bdi> مقاعدها <span class="nw">في الصف <bdi>2</bdi>.</span></p>
+              <span class="msg-ticks" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s69-check" disabled onclick="scqCheck('s69')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s69-hint" type="button" onclick="openHint('s69')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 70 — FullImageWithTextOverlay (script slide 70): five minutes to the gates (image39 →
+         s70-staff-stage.jpg). The card in the template's place (lower right).
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen fito-screen" data-screen="70" id="s70" tabindex="-1" aria-labelledby="s70-title">
+      <!-- Motion: band fades (a full-bleed band must not translate), then the card. -->
+      <div class="fito-img" data-reveal="1" data-reveal-fade><img loading="lazy" id="s70-img" alt="" decoding="async"></div>
+      <div class="fito-text" data-reveal="2">
+        <p><span id="s70-title">بقيت <bdi>5</bdi> دقائق على فتح البوابات.</span><br>تمّ فحص جميع القوائم، وقبل أن يفتح الفريق البوابات يجب ملء نموذج موافقة نهائية.</p>
+      </div>
+      <button class="btn-continue" id="s70-continue" onclick="advanceScreen()"><span class="nav-label" data-label="متابعة"><span>متابعة</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 71 — part ד (script slide 71). Notes: StatementAssessmentQuestion, "תשובה נכונה: לא".
+         Screen 41's text block and numbered question line ("ד." in Subject/500) with one כן/לא row
+         (the SAQ engine), full width — the slide has no picture. Two attempts (template default),
+         hint from the start.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="71" id="s71" tabindex="-1" aria-label="سؤال التحدّي، البند د">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <div class="tc-stage">
+        <div class="lq-col lq-col--wide" data-reveal="1">
+          <div class="lq-text">
+            <p>حتى الآن فحصتم الملائمة «تذكرة ← صف».<br>اكتشفتم أن الاتجاه انقلب في نموذج الموافقة النهائية، والملائمة الآن هي «صف ← تذكرة».</p>
+          </div>
+          <div class="lq-q">
+            <p class="lq-qline"><span class="lq-num" aria-hidden="true">د.</span><span id="s71-q">هل ما زلنا أمام دالة؟</span></p>
+            <div class="saq-opts" data-row="still" role="radiogroup" aria-labelledby="s71-q">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="yes" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>نعم</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="no" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>لا</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s71-check" disabled onclick="saqCheck('s71')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s71-hint" type="button" onclick="openHint('s71')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 72 — part ה (script slide 72). Notes: "SingleChoiceQuestion - ImageOptions", "אפשרות
+         להגדלה של כל אחד מהגרפים", "כפתור צדקתי יהיה זמין ללחיצה רק אחרי בחירה של גרף + תשובה",
+         "תשובה נכונה: גרף ב' + מסיח ימני". Two choices under one check → the statement engine (SAQ)
+         with two rows: the graph cards (live SVG from image40, each zoomable — the magnifier is the
+         card's sibling, so it never selects) and the four explanations (in the slide's right-to-left
+         order, stacked). Two attempts (template default), hint from the start. The slide's text
+         starts with a stray "ה." (the part letter of the question below) — dropped; "אינו"
+         underlined as authored.
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" data-screen="72" id="s72" tabindex="-1" aria-label="سؤال التحدّي، البند هـ">
+      <!-- The pocket-table icon is anchored to the canvas edge (with the report flag), outside the centred stage. -->
+      <button class="pocket-btn pocket-btn--corner" type="button" data-blink onclick="openPocket(this)" aria-haspopup="dialog" aria-label="فتح عملية التعرّف على الدالة">
+        <img src="../unit-assets/img/icon-flowchart.svg" alt="" aria-hidden="true">
+      </button>
+      <div class="tc-stage">
+        <div class="ctx-col ctx-col--gq">
+          <div class="ctx-text" data-reveal="1">
+            <p>الحفل يقترب من نهايته. فجأة تصل رسالة من فريق الأمن:<br>نظام العدّ عند المدخل يعرض عدد الأشخاص الموجودين في مجمّع الحفل في كل لحظة، وهناك شيء لا يبدو منطقيًا بالنسبة إليهم...</p>
+            <p class="scq-qtext scq-qtext--part ctx-q" id="s72-q">هـ. وصلكم من الفريق رسمان بيانيان. أيّهما <em>لا</em> يمكن أن يصف عدد الأشخاص في المجمّع؟</p>
+            <p id="s72-instr">اضغطوا على الرسم البياني والشرح الملائمَين.</p>
+          </div>
+          <div class="ctx-main">
+            <div class="saq-opts gq-graphs" data-row="graph" role="radiogroup" aria-labelledby="s72-q" data-reveal="2" data-reveal-fade>
+              <div class="gq-item zoom-frame" data-zoom-label="تكبير الرسم البياني أ">
+                <button class="saq-opt gq-card" type="button" role="radio" aria-checked="false" data-opt="a" aria-label="الرسم البياني أ" aria-describedby="s72-desc-a" onclick="saqPick(this)">
+                  <span class="gq-cap" aria-hidden="true">الرسم البياني أ</span>
+                  <span class="zoom-img-inner gq-graph" data-timegraph="a"></span>
+                </button>
+                <span class="sr-only" id="s72-desc-a" data-timegraph-desc="a"></span>
+                <button class="img-zoom-btn" type="button" aria-label="تكبير الرسم البياني أ" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="gq-item zoom-frame" data-zoom-label="تكبير الرسم البياني ب">
+                <button class="saq-opt gq-card" type="button" role="radio" aria-checked="false" data-opt="b" aria-label="الرسم البياني ب" aria-describedby="s72-desc-b" onclick="saqPick(this)">
+                  <span class="gq-cap" aria-hidden="true">الرسم البياني ب</span>
+                  <span class="zoom-img-inner gq-graph" data-timegraph="b"></span>
+                </button>
+                <span class="sr-only" id="s72-desc-b" data-timegraph-desc="b"></span>
+                <button class="img-zoom-btn" type="button" aria-label="تكبير الرسم البياني ب" data-zoom-src="true"><svg class="img-zoom-btn__icon" viewBox="0 0 21 21" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="13.5" y1="13.5" x2="19" y2="19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+            <div class="saq-opts saq-opts--why" data-row="why" role="radiogroup" aria-label="الشرح" data-reveal="3">
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="two" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>هناك ساعة سُجّل فيها في المجمّع عددان مختلفان من الأشخاص</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="down" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>الرسم البياني ينخفض في جزء من الوقت، وعدد الأشخاص في المجمّع يمكن أن يزداد فقط</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="origin" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>الرسم البياني لا يبدأ من نقطة أصل المحاور</span></button>
+              <button class="saq-opt" type="button" role="radio" aria-checked="false" data-opt="peak" onclick="saqPick(this)"><span class="saq-radio" aria-hidden="true"></span><span>عدد الأشخاص يصل إلى ذروة ثم ينخفض</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <button class="btn-continue" id="s72-check" disabled onclick="saqCheck('s72')"><span class="nav-label" data-label="هل إجابتي صحيحة؟"><span>هل إجابتي صحيحة؟</span></span></button>
+      <button class="scq-hint" id="s72-hint" type="button" onclick="openHint('s72')" style="visibility:hidden"><svg class="scq-hint-icon" viewBox="0 0 25.9999 22.2883" fill="none" aria-hidden="true"><path d="M17.7925 2.76345C16.3676 1.37911 14.5057 0.68776 12.5488 0.815545C9.07995 1.04163 6.27286 3.9168 6.01796 7.50134C5.85646 9.77363 6.7035 11.9443 8.34374 13.4548C9.23036 14.2723 9.74016 15.465 9.74016 16.7265H11.2284H14.7733H16.2615C16.2615 15.4847 16.7919 14.2707 17.7181 13.3959C19.17 12.0263 20.0012 10.0751 20.0012 8.04361C20.0012 6.01215 19.1953 4.12486 17.7909 2.76018L17.7925 2.76345ZM13.0001 5.54524C11.6701 5.54524 10.5856 6.66582 10.5856 8.04525C10.5856 8.46956 10.2515 8.81524 9.84149 8.81524C9.43143 8.81524 9.09736 8.46956 9.09736 8.04525C9.09736 5.8172 10.8484 4.00527 13.0001 4.00527C13.4133 4.00527 13.7473 4.35094 13.7473 4.77525C13.7473 5.19957 13.4133 5.54524 13.0001 5.54524Z" fill="currentColor"/><path d="M9.73858 19.6245C9.73858 20.3289 9.99823 20.9908 10.478 21.4904L10.4938 21.5068C10.9783 22.0098 11.6242 22.2883 12.3114 22.2883H13.6888C14.3775 22.2883 15.025 22.0114 15.5111 21.5052C15.9956 21.0039 16.2631 20.3355 16.2631 19.6277V17.9895H9.73858V19.6245ZM11.2268 19.5294H14.7717V19.6277C14.7717 19.9243 14.6609 20.2077 14.4566 20.419C14.254 20.6254 13.9753 20.7483 13.6888 20.7483H12.3114C12.028 20.7483 11.7588 20.6336 11.5561 20.4305L11.5451 20.4174C11.3424 20.211 11.2268 19.9226 11.2268 19.6261V19.5311V19.5294Z" fill="currentColor"/><path d="M25.2558 7.27531H22.607C22.1954 7.27531 21.8629 7.62099 21.8629 8.0453C21.8629 8.46961 22.197 8.81529 22.607 8.81529H25.2558C25.6674 8.81529 25.9999 8.46961 25.9999 8.0453C25.9999 7.62099 25.6658 7.27531 25.2558 7.27531Z" fill="currentColor"/><path d="M4.1386 8.0453C4.1386 7.61935 3.80453 7.27531 3.39447 7.27531H0.744124C0.332481 7.27531 0 7.62099 0 8.0453C0 8.46961 0.334064 8.81529 0.744124 8.81529H3.39289C3.80453 8.81529 4.13701 8.46961 4.13701 8.0453H4.1386Z" fill="currentColor"/><path d="M20.8702 3.11398C21.0175 3.11398 21.1663 3.06811 21.2961 2.97472L23.4667 1.40198C23.804 1.15788 23.8847 0.677863 23.6488 0.328911C23.4129 -0.0200418 22.949 -0.105232 22.6118 0.140509L20.4412 1.71325C20.1039 1.95736 20.0232 2.43737 20.2591 2.78632C20.4032 3.00094 20.6343 3.11562 20.8702 3.11562V3.11398Z" fill="currentColor"/><path d="M4.70372 13.1172L2.53309 14.69C2.19586 14.9341 2.11512 15.4141 2.35102 15.763C2.49509 15.9777 2.72625 16.0923 2.96215 16.0923C3.10939 16.0923 3.25822 16.0465 3.38804 15.9531L5.55867 14.3803C5.8959 14.1362 5.97665 13.6562 5.74074 13.3073C5.50484 12.9583 5.04095 12.8731 4.70372 13.1189V13.1172Z" fill="currentColor"/><path d="M23.4668 14.6884L21.2961 13.1157C20.9589 12.8716 20.495 12.9567 20.2591 13.3041C20.0232 13.653 20.1055 14.133 20.4412 14.3771L22.6118 15.9499C22.7416 16.0449 22.8904 16.0891 23.0377 16.0891C23.272 16.0891 23.5032 15.9744 23.6488 15.7598C23.8847 15.4109 23.8024 14.9309 23.4668 14.6868V14.6884Z" fill="currentColor"/><path d="M5.55869 1.71322L3.38806 0.140478C3.05083 -0.103625 2.58694 -0.0184349 2.35104 0.328879C2.11513 0.677832 2.19746 1.15785 2.53311 1.40195L4.70374 2.97469C4.83356 3.06971 4.98239 3.11395 5.12963 3.11395C5.36395 3.11395 5.5951 2.99927 5.74076 2.78465C5.97666 2.4357 5.89434 1.95569 5.55869 1.71158V1.71322Z" fill="currentColor"/></svg><span class="nav-label" data-label="هل يمكنني الحصول على تلميح؟"><span>هل يمكنني الحصول على تلميح؟</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         Screen 73 — FullImageWithTextOverlay (script slide 73): the ending (image41 → s73-arena.jpg),
+         the last screen of component 5. The card in the template's place (lower right); "כל הכבוד!"
+         bold, as authored. The button reads "סיימתי" (ends the unit) when the climax question passed, else "המשך" (on to -06) — climax1Passed().
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="screen fito-screen" data-screen="73" id="s73" tabindex="-1" aria-labelledby="s73-title">
+      <!-- Motion: band fades (a full-bleed band must not translate), then the card. -->
+      <div class="fito-img" data-reveal="1" data-reveal-fade><img loading="lazy" id="s73-img" alt="" decoding="async"></div>
+      <div class="fito-text" data-reveal="2">
+        <p id="s73-title"><strong>أحسنتم!</strong></p>
+        <p>انتهى الحفل، ودخل <bdi>8,000</bdi> متفرّج ومتفرّجة دون أي خلل:<br>لم يُرسَل أحد إلى مكانين، ولم يبقَ أحد دون مكان. شكرًا على المساعدة!</p>
+      </div>
+      <button class="btn-continue" id="s73-continue" onclick="advanceScreen()"><span class="nav-label" data-label="انتهيت"><span>انتهيت</span></span></button>
+      <button class="scq-back" type="button" onclick="goBack()"><span class="nav-label" data-label="رجوع"><span>رجوع</span></span></button>
+    </section>
+
+
+    <!-- Feedback popups and hint overlays — outside every .screen, directly in #app
+         (_global-components.md → Feedback popup system → Reuse rules; SingleChoiceQuestion.md →
+         Markup contract). Ids keep the sN- prefix; resetScreenState hides them all on every navigation. -->
+    <div class="scq-popup m-popup hidden" id="s67-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's67-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s67-popup-title"></p></div><div class="scq-popup-body" id="s67-popup-body"></div></div>
+    <div class="scq-popup m-popup hidden" id="s68-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's68-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s68-popup-title"></p></div><div class="scq-popup-body" id="s68-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s68-hint-overlay" onclick="closeHintOnBackdrop(event, 's68')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s68-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s68-hint-body"><p>لاحظوا أرقام التذاكر في الرسالة.</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s68')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s69-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's69-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s69-popup-title"></p></div><div class="scq-popup-body" id="s69-popup-body"></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s69-hint-overlay" onclick="closeHintOnBackdrop(event, 's69')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s69-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s69-hint-body"><p>تحقّقوا ما هو المجال، ثم اسألوا: هل يلائم كل عنصر في المجال عنصرٌ واحد فقط؟</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s69')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s71-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's71-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s71-popup-title"></p></div><div class="scq-popup-body" id="s71-popup-body"></div><div class="scq-popup-actions" id="s71-popup-actions" hidden></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s71-hint-overlay" onclick="closeHintOnBackdrop(event, 's71')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s71-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s71-hint-body"><p>تحقّقوا ما هو المجال، ثم اسألوا: هل يلائم كل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل؟</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s71')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+    <div class="scq-popup m-popup hidden" id="s72-popup" data-anchor="low" onpointerdown="mcqPopupPointerDown(event, 's72-popup')"><div class="scq-popup-header"><p class="scq-popup-title" id="s72-popup-title"></p></div><div class="scq-popup-body" id="s72-popup-body"></div><div class="scq-popup-actions" id="s72-popup-actions" hidden></div></div>
+    <div class="scq-hint-overlay m-popup hidden" id="s72-hint-overlay" onclick="closeHintOnBackdrop(event, 's72')"><div class="scq-hint-popup" role="dialog" aria-modal="true" aria-label="تلميح" aria-describedby="s72-hint-body"><div class="scq-hint-text"><svg class="scq-hint-bulb" viewBox="0 0 20.997 27.9988" fill="none" aria-hidden="true"><path d="M17.4818 2.65764C15.2512 0.668476 12.2563 -0.275357 9.25683 0.0699765C4.59833 0.60431 0.748334 4.35748 0.103168 8.99148C-0.387999 12.5078 0.894168 16.0031 3.532 18.34C4.99267 19.6338 5.83033 21.5191 5.83033 23.5095V23.9155C5.83033 26.1671 7.662 27.9988 9.91367 27.9988H11.0803C13.332 27.9988 15.1637 26.1671 15.1637 23.9155V23.5036C15.1637 21.5366 16.041 19.6431 17.6347 18.1708C19.7708 16.1945 20.997 13.398 20.997 10.4988C20.997 7.50864 19.716 4.65031 17.4818 2.65764ZM13.997 23.9143C13.997 25.522 12.6892 26.831 11.0803 26.831H9.91367C8.30483 26.831 6.997 25.522 6.997 23.9143V23.5083C6.997 23.0545 6.9585 22.6041 6.88617 22.1643H14.1137C14.0367 22.6041 13.997 23.051 13.997 23.5025V23.9143ZM16.8425 17.3133C15.691 18.3773 14.865 19.6385 14.4077 20.9976H11.0792V12.1986C12.7323 11.9198 13.9958 10.479 13.9958 8.74764C13.9958 8.42564 13.7345 8.16431 13.4125 8.16431C13.0905 8.16431 12.8292 8.42564 12.8292 8.74764C12.8292 10.0345 11.7827 11.081 10.4958 11.081C9.209 11.081 8.1625 10.0345 8.1625 8.74764C8.1625 8.42564 7.90117 8.16431 7.57917 8.16431C7.25717 8.16431 6.99583 8.42564 6.99583 8.74764C6.99583 10.479 8.25933 11.9198 9.9125 12.1986V20.9976H6.60267C6.16633 19.6431 5.38 18.4193 4.3055 17.4661C1.9605 15.3895 0.821834 12.2815 1.25817 9.15248C1.831 5.03648 5.2505 1.70448 9.38867 1.22848C9.7655 1.18531 10.14 1.16431 10.511 1.16431C12.807 1.16431 14.9735 1.98448 16.7072 3.52914C18.6917 5.30014 19.8315 7.83998 19.8315 10.4976C19.8315 13.111 18.771 15.5318 16.8437 17.3133H16.8425Z" fill="white"/></svg><div class="scq-hint-body" id="s72-hint-body"><p>تحقّقوا ممّا يحدث في الرسمين البيانيين بين الساعة<br>19:30 والساعة 21:00.</p></div></div><button class="scq-hint-close" type="button" onclick="closeHint('s72')"><span class="nav-label" data-label="العودة إلى السؤال"><span>العودة إلى السؤال</span></span></button></div></div>
+
+    <!-- Standard clone-based zoom modal — enlarges images and the live staff documents -->
+    <div id="img-zoom-modal" class="img-zoom-modal hidden" aria-hidden="true">
+      <div class="img-zoom-backdrop" data-zoom-close="true"></div>
+      <div class="img-zoom-panel" role="dialog" aria-modal="true" aria-label="تكبير الصورة">
+        <button class="img-zoom-close-btn" type="button" aria-label="إغلاق" data-zoom-close="true">
+          <svg viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M1 1L14 14M14 1L1 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="img-zoom-stage" id="img-zoom-stage"></div>
+      </div>
+    </div>
+
+    <!-- "טבלת הכיס" — the pocket table (script slide 27: "כך נזהה פונקציה"). A GLOBAL dialog,
+         outside every screen, so any later screen can open it with openPocket(button). Surface =
+         Figma PopupPage - Text (275:6982): white card r48 p36, title Headings/H-6 in the subject
+         colour, the table in Table Layout Screen24px; the close control is the General Popup Close Btn. Rows in the slide's order. -->
+    <div id="pocket-modal" class="pocket-modal m-popup hidden">
+      <div class="pocket-backdrop" data-pocket-close="true"></div>
+      <div class="pocket-panel" role="dialog" aria-modal="true" aria-labelledby="pocket-title">
+        <!-- General Popup Close Btn (Figma 249:5261, property=close), 40×40 minimum footprint -->
+        <button class="gp-close-btn pocket-close-btn" type="button" aria-label="إغلاق مسار التعرّف على الدالة" data-pocket-close="true"><svg class="gp-close-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 class="pocket-title" id="pocket-title">كيف نفحص إن كانت هذه دالة؟</h2>
+        <!-- The checking process (producer 2026-11-26, replaces the pocket table): screen 7's flowchart laid
+             out right-to-left as in the producer's picture, every step already open. Coordinates are the
+             1100×440 stage's (physical px); the arrows are one SVG under the boxes. -->
+        <div class="pf-stage">
+          <svg class="pf-arrows" viewBox="0 0 1100 440" width="1100" height="440" aria-hidden="true">
+            <path d="M820 90H778M785 83L778 90L785 97"/>
+            <path d="M690 140V300M683 293L690 300L697 293"/>
+            <path d="M550 140V240H402M409 233L402 240L409 247"/>
+            <path d="M310 290V372M303 365L310 372L317 365"/>
+            <path d="M130 290V372M123 365L130 372L137 365"/>
+          </svg>
+          <div class="pf-box pf-box--1" style="right:10px; top:40px; width:270px;"><p><span class="sr-only">المرحلة 1: </span>نحدّد: ما هو المجال وما هو المجال المقابل؟</p></div>
+          <div class="pf-box pf-box--2" style="right:322px; top:40px; width:300px;"><p><span class="sr-only">المرحلة 2: </span>نفحص: هل <strong>لكل</strong> عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</p><p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، ننتقل إلى المرحلة 3.</p></div>
+          <div class="pf-box pf-box--3" style="right:700px; top:190px; width:340px;"><p><span class="sr-only">المرحلة 3: </span>نفحص: هل يلائم لكل عنصر في المجال <strong>عنصرٌ واحد فقط</strong> في المجال المقابل؟</p><p class="sr-only">إذا لم يكن كذلك، فهذه ليست دالة. إذا كان كذلك، فهذه دالة.</p></div>
+          <span class="pf-num" style="left:935px; top:20px;" aria-hidden="true">1</span>
+          <span class="pf-num" style="left:608px; top:20px;" aria-hidden="true">2</span>
+          <span class="pf-num" style="left:210px; top:170px;" aria-hidden="true">3</span>
+          <span class="pf-pill pf-pill--no"  style="left:668px; top:196px;" aria-hidden="true">لا</span>
+          <span class="pf-pill pf-pill--yes" style="left:528px; top:176px;" aria-hidden="true">نعم</span>
+          <span class="pf-pill pf-pill--no"  style="left:288px; top:316px;" aria-hidden="true">لا</span>
+          <span class="pf-pill pf-pill--yes" style="left:108px; top:316px;" aria-hidden="true">نعم</span>
+          <div class="pf-out pf-out--no"  style="left:600px; top:300px; width:180px;" aria-hidden="true">هذه ليست دالة</div>
+          <div class="pf-out pf-out--no"  style="left:220px; top:372px; width:180px;" aria-hidden="true">هذه ليست دالة</div>
+          <div class="pf-out pf-out--yes" style="left:50px; top:372px; width:160px;" aria-hidden="true">هذه دالة</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Report modals — verbatim client chrome (matches unit-js/25-report.js). Inside #app, outside every .screen
+         (guide §7.1): the overlay is position:absolute against the scaled canvas. -->
+    <div id="report-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="report-modal-title">
+        <div class="report-modal-box">
+          <button class="report-close-btn gp-close-btn" type="button" onclick="tryCloseReportModal()" aria-label="إغلاق"><svg class="gp-close-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h2 class="report-modal-title" id="report-modal-title">التبليغ عن مشكلة</h2>
+          <p class="report-modal-body">هل هناك شيء غير واضح أو لا يعمل كما يجب؟<br>أخبرونا بما حدث كي نعالجه.</p>
+
+          <div class="report-field">
+            <label class="report-label" for="report-type"><span class="required-star">*</span> ما نوع المشكلة</label>
+            <div class="report-custom-select" id="report-type-wrapper">
+              <button class="report-select-btn is-placeholder" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="report-select-value">اختاروا نوع المشكلة</span>
+              </button>
+              <ul class="report-select-list" role="listbox" hidden>
+                <li class="report-select-option" data-value="technical" role="option">عطل تقني أو شيء ما لا يعمل</li>
+                <li class="report-select-option" data-value="unclear" role="option">هناك شيء لا أفهمه</li>
+                <li class="report-select-option" data-value="other" role="option">آخر</li>
+              </ul>
+              <input type="hidden" id="report-type" value="">
+            </div>
+            <span class="report-field-error" id="report-type-error" hidden>اختاروا نوع المشكلة</span>
+          </div>
+
+          <div class="report-field">
+            <label class="report-label" for="report-text"><span class="required-star">*</span> ماذا حدث؟</label>
+            <textarea class="report-textarea" id="report-text" maxlength="250" rows="4" placeholder="وضّحوا ما الذي حدث كي نتمكن من فهم المشكلة" onblur="reportTextBlur()"></textarea>
+            <span class="report-field-error" id="report-text-error" hidden>اكتبوا ماذا حدث</span> <span class="report-char-count" id="report-char-count">0 / 250</span>
+          </div>
+
+          <div class="report-actions">
+            <button class="report-cancel-btn" onclick="tryCloseReportModal()">إلغاء</button>
+            <button class="report-submit-btn" onclick="submitReport()" disabled>إرسال البلاغ</button>
+          </div>
+        </div>
+      </div>
+    <div id="report-confirm-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="confirm-modal-title">
+        <div class="report-modal-box report-confirm-box">
+          <h2 class="report-modal-title" id="confirm-modal-title">هل تريدون إغلاق النافذة فعلًا؟</h2>
+          <p class="report-modal-body">إذا ضغطتم على إغلاق لن يتم إرسال التبليغ</p>
+          <div class="report-actions">
+            <button class="report-cancel-btn" onclick="forceCloseReportModal()">إغلاق النافذة</button>
+            <button class="report-submit-btn" onclick="backToReportForm()">أريد التبليغ</button>
+          </div>
+        </div>
+      </div>
+    <div id="report-thanks-modal"
+           class="report-modal-overlay"
+           hidden
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="thanks-modal-title">
+        <div class="report-modal-box report-confirm-box">
+          <h2 class="report-modal-title" id="thanks-modal-title">تم إرسال البلاغ، شكرًا لك!</h2>
+          <p class="report-modal-body">تلقّينا بلاغكم وسنعالجه في أقرب وقت.</p>
+          <div class="report-actions">
+            <button class="report-submit-btn" onclick="closeReportThanks()">إغلاق</button>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <div id="a11y-announcer" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"></div>
+
+  <script src="../unit-js/10-identity.js?v=2026121201ar"></script>
+  <script src="../unit-js/15-ui.js?v=2026121201ar"></script>
+  <script src="../unit-js/20-xapi.js?v=2026121201ar"></script>
+  <script src="../unit-js/22-scoring.js?v=2026121201ar"></script>
+  <script src="../unit-js/25-report.js?v=2026121201ar"></script>
+  <script src="../unit-js/motion.js?v=2026121201ar"></script>
+  <script src="../unit-js/30-nav.js?v=2026121201ar"></script>
+  <script src="../unit-js/40-resume.js?v=2026121201ar"></script>
+  <script src="../unit-js/50-loader.js?v=2026121201ar"></script>
+  <script src="../unit-js/60-devbridge.js?v=2026121201ar"></script>
+  <script src="script.js?v=2026121201ar"></script>
+  <script src="../unit-js/70-screens.js?v=2026121201ar"></script>
+  <script src="../unit-js/90-boot.js?v=2026121201ar"></script>
+</body>
+</html>

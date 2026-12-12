@@ -1,0 +1,17 @@
+# Line endings, pinned so every clone agrees (same policy as methodica-math-intro-func-02).
+# Every text blob in the index is already LF, so this renormalises nothing; it pins the
+# working tree to LF on Windows (core.autocrlf=true), so packages copied from any machine
+# are byte-identical.
+
+* text=auto eol=lf
+
+*.woff2 binary
+*.ttf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.mp4   binary
+*.mp3   binary
+
+*.svg   text eol=lf
