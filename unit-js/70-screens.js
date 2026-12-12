@@ -193,7 +193,7 @@ function playScreenClips(scr) {
    each .narr-seg word appears as the voice reaches its data-t; the hint-slot pill pauses / resumes / replays. Continue
    stays disabled until the narration has been heard to the end once (producer 2026-11-26); a return finds it open. A file that cannot load shows the text whole. Word times: each phrase pinned
    to its stretch of speech between the recording's pauses, words inside it spaced by letter count — fine-tune by ear. */
-const NARR_RATE = 1.1;   // narration speed, 1 = as recorded (as the reference)
+const NARR_RATE = 1;   // narration speed, 1 = as recorded (as the reference)
 const narrHeard = new Set();
 function narrAudio(sid) { return sid ? document.getElementById(sid + '-audio') : null; }
 function narrDone(sid) { return !narrAudio(sid) || narrHeard.has(sid); }
