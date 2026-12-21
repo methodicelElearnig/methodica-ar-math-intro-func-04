@@ -54,12 +54,12 @@ var XAPI_FORWARD_EDGES = { 12: 8, 16: 8, 21: 8 };
 /* Screen -> how its Check becomes the catalogue's answers (22-scoring.js xapiReportScreen). Every string is
    the catalogue's, from metadata/methodica-math-intro-func-04-01.json. */
 var XAPI_SCREEN_Q = {
-  9: { t: 'saq', qs: [{ q: 'q1', pairs: { domain: 'ما هو المجال؟', range: 'ما هو المجال المقابل؟' }, opt: { tickets: 'أرقام التذاكر', rows: 'أرقام الصفوف' } }] },
+  9: { t: 'saq', qs: [{ q: 'q1', pairs: { domain: 'ما هو المجال؟', range: 'ما هو المدى؟' }, opt: { tickets: 'أرقام التذاكر', rows: 'أرقام الصفوف' } }] },
   10: { t: 'saq', qs: [{ q: 'q2', yn: 'all' }] },
   11: { t: 'saq', qs: [{ q: 'q3', yn: 'one' }] },
-  14: { t: 'saq', qs: [{ q: 'q1', pairs: { domain: 'ما هو المجال؟', range: 'ما هو المجال المقابل؟' }, opt: { tickets: 'أرقام التذاكر', rows: 'أرقام الصفوف' } }] },
+  14: { t: 'saq', qs: [{ q: 'q1', pairs: { domain: 'ما هو المجال؟', range: 'ما هو المدى؟' }, opt: { tickets: 'أرقام التذاكر', rows: 'أرقام الصفوف' } }] },
   15: { t: 'saq', qs: [{ q: 'q2', yn: 'all' }] },
-  18: { t: 'saq', qs: [{ q: 'q1', pairs: { domain: 'ما هو المجال؟', range: 'ما هو المجال المقابل؟' }, opt: { tickets: 'أرقام التذاكر', rows: 'أرقام الصفوف' } }] },
+  18: { t: 'saq', qs: [{ q: 'q1', pairs: { domain: 'ما هو المجال؟', range: 'ما هو المدى؟' }, opt: { tickets: 'أرقام التذاكر', rows: 'أرقام الصفوف' } }] },
   19: { t: 'saq', qs: [{ q: 'q2', yn: 'all' }] },
   20: { t: 'saq', qs: [{ q: 'q3', yn: 'one' }] },
   24: { t: 'ddc', q: 'q1', items: { blue: 'الرسم البياني الأزرق', orange: 'الرسم البياني البرتقالي' }, zones: { yes: 'هذه دالة', no: 'هذه ليست دالة' } },

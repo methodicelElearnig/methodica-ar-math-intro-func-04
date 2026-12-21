@@ -37,17 +37,17 @@
         </trans-unit>
         <trans-unit id="s04-002">
           <source xml:lang="he">לכל כרטיס יש ברקוד, ובסריקה שלו מופיעה <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>השורה שאליה הוא משויך.<ept id="1">&lt;/strong&gt;</ept></source>
-          <target>لكل تذكرة باركود، وعند مسحه يظهر <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>الصفّ المرتبط به.<ept id="1">&lt;/strong&gt;</ept></target>
+          <target>توجد على كل تذكرة باركود، وعند مسحه يظهر <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>رقم الصف الذي يجلس فيه.<ept id="1">&lt;/strong&gt;</ept></target>
           <note from="location">At methodica-intro-func-04-01/index.html:105 (screen s4) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s04-003">
           <source xml:lang="he">ערב לפני ההופעה התגלתה תקלה: יש ברקודים שמובילים לשתי שורות שונות.</source>
-          <target>عشيّة الحفل اكتُشف عطل: توجد باركودات تؤدي إلى صفّين مختلفين.</target>
+          <target>اكتشفوا عشية الحفل أنه يوجد خلل وهو: توجد باركودات تؤدي إلى صفّين مختلفين.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:106 (screen s4) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s04-004">
           <source xml:lang="he">כדי לפתור את הבעיה לפני פתיחת השערים, מנהל האירוע ביקש מהסדרנים לשלוח את נתוני הברקודים והשורות שאליהן הם משויכים.</source>
-          <target>طلب مدير الفعالية من المنظّمين إرسال بيانات الباركودات والصفوف المرتبطة بها، كي يحلّ المشكلة قبل فتح البوابات.</target>
+          <target>طلب مدير الحفل من المنظّمين إرسال بيانات الباركودات والصفوف المرتبطة بها، كي يحلّ المشكلة قبل فتح البوابات.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:107 (screen s4) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s04-005">
@@ -100,7 +100,7 @@
         </trans-unit>
         <trans-unit id="s05-007">
           <source xml:lang="he">המסמך של צוות 3 — תיאור מילולי</source>
-          <target>مستند الفريق 3: وصف لفظي</target>
+          <target>مستند الفريق 3: وصف كلامي</target>
           <note from="developer">Screen-reader label of an image-zoom button / dialog</note>
           <note from="location">Used 5 times: methodica-intro-func-04-01/index.html:139 (screen s5) [data-zoom-label of &lt;div.sdoc-frame.zoom-frame&gt;]; methodica-intro-func-04-01/index.html:608 (screen s18) [data-zoom-label of &lt;div.saq-img.zoom-frame&gt;]; methodica-intro-func-04-01/index.html:642 (screen s19) [data-zoom-label of &lt;div.saq-img.zoom-frame&gt;]; methodica-intro-func-04-01/index.html:676 (screen s20) [data-zoom-label of &lt;div.saq-img.zoom-frame&gt;]; methodica-intro-func-04-01/index.html:710 (screen s21) [data-zoom-label of &lt;div.saq-img.zoom-frame&gt;]</note>
         </trans-unit>
@@ -112,19 +112,19 @@
         </trans-unit>
         <trans-unit id="s05-009">
           <source xml:lang="he">יש פה עניין של פונקציות! כל כרטיס (תחום) צריך להיות מקושר לשורה אחת בלבד (טווח).</source>
-          <target>هنا الأمر يتعلق بالدوال! يجب أن ترتبط كل تذكرة (المجال) بصف واحد فقط (المجال المقابل).</target>
+          <target>توجد هنا حالة تتعلق بالدوال! يجب أن تلائم كل تذكرة (المجال) رقم صف واحد (المدى).</target>
           <note from="location">At methodica-intro-func-04-01/index.html:145 (screen s5) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s05-010">
           <source xml:lang="he">אז האם זה אכן המצב בכל הכרטיסים? איך נזהה האם מדובר בפונקציה או לא? בואו נלמד על זה!</source>
-          <target>إذن هل هذا هو الوضع فعلًا في كل التذاكر؟ كيف نعرف إن كانت هذه دالة أم لا؟ هيا نتعلّم ذلك!</target>
+          <target>إذًا، هل هذا هو الوضع بالنسبة لكل التذاكر؟ كيف يمكن أن نحدد هل الحديث عن دالة أم لا؟ هيا نتعلّم ذلك!</target>
           <note from="location">At methodica-intro-func-04-01/index.html:146 (screen s5) &lt;p&gt;</note>
         </trans-unit>
       </group>
       <group id="s06" resname="Screen 6 — למדנו">
         <trans-unit id="s06-001">
           <source xml:lang="he">למדנו מהי פונקציה: לכל איבר בתחום מתאים איבר אחד ויחיד בטווח.</source>
-          <target>تعلّمنا ما هي الدالة: يلائم لكل عنصر في المجال عنصرٌ واحد ووحيد في المجال المقابل.</target>
+          <target>تعلّمنا ما هي الدالة: يلائم لكل عنصر في المجال عنصرٌ واحد ووحيد في المدى.</target>
           <note from="developer">NARRATED — read aloud in unit-assets/sounds/slide4.mp3. The translation needs a new recording; the word timings (narr-seg) are rebuilt from it.</note>
           <note from="location">At methodica-intro-func-04-01/index.html:163 (screen s6) &lt;p#s6-title&gt;</note>
         </trans-unit>
@@ -136,7 +136,7 @@
         </trans-unit>
         <trans-unit id="s06-003">
           <source xml:lang="he">היום נבין איך אפשר לזהות פונקציה בכל אחד מהייצוגים — כדי שלא משנה באיזו צורה המידע יגיע אלינו, נדע להכריע אם מדובר בפונקציה או לא.</source>
-          <target>اليوم نفهم كيف يمكن التعرّف على الدالة في كل واحد من التمثيلات، كي نحسم إن كانت هذه دالة أم لا، مهما كان الشكل الذي تصلنا به المعلومات.</target>
+          <target>اليوم نفهم كيف يمكن التعرّف على الدالة في كل واحد من التمثيلات، كي نحدد إن كانت هذه دالة أم لا، مهما كان الشكل الذي تصلنا به المعلومات.</target>
           <note from="developer">NARRATED — read aloud in unit-assets/sounds/slide4.mp3. The translation needs a new recording; the word timings (narr-seg) are rebuilt from it.</note>
           <note from="location">At methodica-intro-func-04-01/index.html:165 (screen s6) &lt;p&gt;</note>
         </trans-unit>
@@ -148,7 +148,7 @@
         </trans-unit>
         <trans-unit id="s06-005">
           <source xml:lang="he">בואו נבדוק היכן התקלה עם כרטיסי המופע!</source>
-          <target>هيا نفحص أين العطل في تذاكر الحفل!</target>
+          <target>هيا نفحص أين الخلل في تذاكر الحفل!</target>
           <note from="developer">NARRATED — read aloud in unit-assets/sounds/slide4.mp3. The translation needs a new recording; the word timings (narr-seg) are rebuilt from it.</note>
           <note from="location">At methodica-intro-func-04-01/index.html:167 (screen s6) &lt;p&gt;</note>
         </trans-unit>
@@ -190,7 +190,7 @@
         </trans-unit>
         <trans-unit id="s07-005">
           <source xml:lang="he"><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>שלב 1: <ept id="1">&lt;/span&gt;</ept>נזהה: מהו התחום ומהו הטווח?</source>
-          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 1: <ept id="1">&lt;/span&gt;</ept>نحدّد: ما هو المجال وما هو المجال المقابل؟</target>
+          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 1: <ept id="1">&lt;/span&gt;</ept>نحدّد: ما هو المجال وما هو المدى؟</target>
           <note from="developer">Contains screen-reader-only text (the sr-only part is not shown on screen)</note>
           <note from="location">Used 10 times: methodica-intro-func-04-01/index.html:224 (screen s7) &lt;p&gt;; methodica-intro-func-04-01/index.html:322 (screen s9) &lt;p&gt;; methodica-intro-func-04-01/index.html:478 (screen s14) &lt;p&gt;; methodica-intro-func-04-01/index.html:592 (screen s18) &lt;p&gt;; methodica-intro-func-04-01/index.html:1195 &lt;p&gt;; methodica-intro-func-04-02/index.html:436 &lt;p&gt;; methodica-intro-func-04-03/index.html:510 &lt;p&gt;; methodica-intro-func-04-04/index.html:473 &lt;p&gt;; … +2 more</note>
         </trans-unit>
@@ -201,7 +201,7 @@
         </trans-unit>
         <trans-unit id="s07-007">
           <source xml:lang="he"><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>שלב 2: <ept id="1">&lt;/span&gt;</ept>נבדוק: האם <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>לכל<ept id="2">&lt;/strong&gt;</ept> איבר בתחום יש איבר מתאים בטווח?</source>
-          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 2: <ept id="1">&lt;/span&gt;</ept>نفحص: هل <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>لكل<ept id="2">&lt;/strong&gt;</ept> عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</target>
+          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 2: <ept id="1">&lt;/span&gt;</ept>نفحص: هل <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>لكل<ept id="2">&lt;/strong&gt;</ept> عنصر في المجال يوجد عنصر ملائم في المدى؟</target>
           <note from="developer">Contains screen-reader-only text (the sr-only part is not shown on screen)</note>
           <note from="location">Used 8 times: methodica-intro-func-04-01/index.html:228 (screen s7) &lt;p&gt;; methodica-intro-func-04-01/index.html:366 (screen s10) &lt;p&gt;; methodica-intro-func-04-01/index.html:1196 &lt;p&gt;; methodica-intro-func-04-02/index.html:437 &lt;p&gt;; methodica-intro-func-04-03/index.html:511 &lt;p&gt;; methodica-intro-func-04-04/index.html:474 &lt;p&gt;; methodica-intro-func-04-05/index.html:387 &lt;p&gt;; methodica-intro-func-04-06/index.html:339 &lt;p&gt;</note>
         </trans-unit>
@@ -212,7 +212,7 @@
         </trans-unit>
         <trans-unit id="s07-009">
           <source xml:lang="he"><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>שלב 3: <ept id="1">&lt;/span&gt;</ept>נבדוק: האם לכל איבר בתחום מתאים <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>רק איבר אחד<ept id="2">&lt;/strong&gt;</ept> בטווח?</source>
-          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 3: <ept id="1">&lt;/span&gt;</ept>نفحص: هل يلائم لكل عنصر في المجال <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>عنصرٌ واحد فقط<ept id="2">&lt;/strong&gt;</ept> في المجال المقابل؟</target>
+          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 3: <ept id="1">&lt;/span&gt;</ept>نفحص: هل يلائم لكل عنصر في المجال <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>عنصرٌ واحد فقط<ept id="2">&lt;/strong&gt;</ept> في المدى؟</target>
           <note from="developer">Contains screen-reader-only text (the sr-only part is not shown on screen)</note>
           <note from="location">Used 8 times: methodica-intro-func-04-01/index.html:232 (screen s7) &lt;p&gt;; methodica-intro-func-04-01/index.html:400 (screen s11) &lt;p&gt;; methodica-intro-func-04-01/index.html:1197 &lt;p&gt;; methodica-intro-func-04-02/index.html:438 &lt;p&gt;; methodica-intro-func-04-03/index.html:512 &lt;p&gt;; methodica-intro-func-04-04/index.html:475 &lt;p&gt;; methodica-intro-func-04-05/index.html:388 &lt;p&gt;; methodica-intro-func-04-06/index.html:340 &lt;p&gt;</note>
         </trans-unit>
@@ -277,7 +277,7 @@
         </trans-unit>
         <trans-unit id="s09-005">
           <source xml:lang="he">מהו הטווח?</source>
-          <target>ما هو المجال المقابل؟</target>
+          <target>ما هو المدى؟</target>
           <note from="location">Used 3 times: methodica-intro-func-04-01/index.html:331 (screen s9) &lt;p#s9-q-range.saq-stmt&gt;; methodica-intro-func-04-01/index.html:487 (screen s14) &lt;p#s14-q-range.saq-stmt&gt;; methodica-intro-func-04-01/index.html:601 (screen s18) &lt;p#s18-q-range.saq-stmt&gt;</note>
         </trans-unit>
         <trans-unit id="s09-006">
@@ -314,7 +314,7 @@
       <group id="s15" resname="Screen 15 — שלב 2:">
         <trans-unit id="s15-001">
           <source xml:lang="he"><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>שלב 2: <ept id="1">&lt;/span&gt;</ept>נבדוק: האם לכל איבר בתחום יש איבר מתאים בטווח?</source>
-          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 2: <ept id="1">&lt;/span&gt;</ept>نفحص: هل لكل عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</target>
+          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 2: <ept id="1">&lt;/span&gt;</ept>نفحص: هل لكل عنصر في المجال يوجد عنصر ملائم في المدى؟</target>
           <note from="developer">Contains screen-reader-only text (the sr-only part is not shown on screen)</note>
           <note from="location">Used 2 times: methodica-intro-func-04-01/index.html:520 (screen s15) &lt;p&gt;; methodica-intro-func-04-01/index.html:632 (screen s19) &lt;p&gt;</note>
         </trans-unit>
@@ -327,7 +327,7 @@
         </trans-unit>
         <trans-unit id="s16-002">
           <source xml:lang="he">איתרנו תקלה והתרענו עליה בזמן!</source>
-          <target>اكتشفنا عطلًا ونبّهنا إليه في الوقت المناسب!</target>
+          <target>اكتشفنا خللًا ونبّهنا إليه في الوقت المناسب!</target>
           <note from="location">At methodica-intro-func-04-01/index.html:559 (screen s16) &lt;p.hc-sub&gt;</note>
         </trans-unit>
         <trans-unit id="s16-003">
@@ -349,7 +349,7 @@
       <group id="s20" resname="Screen 20 — שלב 3:">
         <trans-unit id="s20-001">
           <source xml:lang="he"><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>שלב 3: <ept id="1">&lt;/span&gt;</ept>נבדוק: האם לכל איבר בתחום מתאים <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>רק<ept id="2">&lt;/strong&gt;</ept> איבר אחד בטווח?</source>
-          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 3: <ept id="1">&lt;/span&gt;</ept>نفحص: هل يلائم لكل عنصر في المجال عنصرٌ واحد <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>فقط<ept id="2">&lt;/strong&gt;</ept> في المجال المقابل؟</target>
+          <target><bpt id="1" ctype="x-span">&lt;span class="sr-only"&gt;</bpt>المرحلة 3: <ept id="1">&lt;/span&gt;</ept>نفحص: هل يلائم لكل عنصر في المجال عنصرٌ واحد <bpt id="2" ctype="bold">&lt;strong&gt;</bpt>فقط<ept id="2">&lt;/strong&gt;</ept> في المدى؟</target>
           <note from="developer">Contains screen-reader-only text (the sr-only part is not shown on screen)</note>
           <note from="location">At methodica-intro-func-04-01/index.html:666 (screen s20) &lt;p&gt;</note>
         </trans-unit>
@@ -364,7 +364,7 @@
       <group id="s23" resname="Screen 23 — בדקנו טבלה, דיאגרמת חיצים ותיאור מילולי.">
         <trans-unit id="s23-001">
           <source xml:lang="he">בדקנו טבלה, דיאגרמת חיצים ותיאור מילולי.</source>
-          <target>فحصنا جدولًا ومخططًا بالأسهم ووصفًا لفظيًا.</target>
+          <target>فحصنا جدولًا ومخططًا بالأسهم ووصفًا كلاميًا.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:742 (screen s23) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s23-002">
@@ -379,7 +379,7 @@
         </trans-unit>
         <trans-unit id="s23-004">
           <source xml:lang="he">האם לכל איבר בתחום מתאים איבר אחד בלבד בטווח?</source>
-          <target>هل يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل؟</target>
+          <target>هل يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المدى؟</target>
           <note from="location">At methodica-intro-func-04-01/index.html:745 (screen s23) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s23-005">
@@ -407,7 +407,7 @@
         </trans-unit>
         <trans-unit id="s24-002">
           <source xml:lang="he">בגרף יש לנו דרך מהירה לבדוק אם לכל <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>X<ept id="1">&lt;/bdi&gt;</ept> מתאים <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept> אחד בלבד: <bpt id="3" ctype="bold">&lt;strong&gt;</bpt>מבחן הישר האנכי<ept id="3">&lt;/strong&gt;</ept>.</source>
-          <target>لدينا في الرسم البياني طريقة سريعة لفحص ما إذا كان يلائم لكل <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>X<ept id="1">&lt;/bdi&gt;</ept> <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept> واحد فقط: <bpt id="3" ctype="bold">&lt;strong&gt;</bpt>اختبار المستقيم العمودي<ept id="3">&lt;/strong&gt;</ept>.</target>
+          <target>لدينا طريقة سريعة لفحص هل يلائم الرسم البياني لكل قيمة <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="1">&lt;/bdi&gt;</ept> قيمة واحدة فقط لـ <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept>: الفاحص هو <bpt id="3" ctype="bold">&lt;strong&gt;</bpt>المستقيم العمودي<ept id="3">&lt;/strong&gt;</ept>.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:782 (screen s24) &lt;p.iod-body&gt;</note>
         </trans-unit>
         <trans-unit id="s24-003">
@@ -470,7 +470,7 @@
       <group id="s25" resname="Screen 25 — ייצוג אלגברי">
         <trans-unit id="s25-001">
           <source xml:lang="he">בייצוג אלגברי מהצורה <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>ƒ(x) =<ept id="1">&lt;/bdi&gt;</ept> לכל ערך של <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="2">&lt;/bdi&gt;</ept> מתקבלת תוצאה אחת ויחידה.</source>
-          <target>نحصل في تمثيل جبري من الشكل <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>ƒ(x) =<ept id="1">&lt;/bdi&gt;</ept> لكل قيمة لـ<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="2">&lt;/bdi&gt;</ept> على نتيجة واحدة ووحيدة.</target>
+          <target>ينتج في التمثيل الجبري بالصورة <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>ƒ(x) =<ept id="1">&lt;/bdi&gt;</ept> لكل قيمة لـ <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="2">&lt;/bdi&gt;</ept> نتيجة واحدة ووحيدة.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:832 (screen s25) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s25-002">
@@ -490,7 +490,7 @@
         </trans-unit>
         <trans-unit id="s25-005">
           <source xml:lang="he">אבל האם כל קשר אלגברי בין <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="1">&lt;/bdi&gt;</ept> ל-<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept> מייצג פונקציה של <bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept>?</source>
-          <target>لكن هل كل علاقة جبرية بين <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="1">&lt;/bdi&gt;</ept> و<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept> تمثل دالة لـ<bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept>؟</target>
+          <target>لكن هل كل علاقة جبرية بين <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="1">&lt;/bdi&gt;</ept> و<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept> تمثل دالة لـ <bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept>؟</target>
           <note from="location">At methodica-intro-func-04-01/index.html:840 (screen s25) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s25-006">
@@ -507,34 +507,34 @@
         </trans-unit>
         <trans-unit id="s26-002">
           <source xml:lang="he">כאשר מדובר בישר <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x = 5<ept id="1">&lt;/bdi&gt;</ept>, לערך זה של איבר בתחום מתאימים אינסוף ערכים בטווח,<ph id="2" ctype="lb">&lt;br&gt;</ph>ולכן זוהי <bpt id="3" ctype="bold">&lt;strong&gt;</bpt>איננה פונקציה.<ept id="3">&lt;/strong&gt;</ept></source>
-          <target>عندما يكون المستقيم <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x = 5<ept id="1">&lt;/bdi&gt;</ept>، يلائم لهذه القيمة من المجال عددٌ لا نهائي من القيم في المجال المقابل،<ph id="2" ctype="lb">&lt;br&gt;</ph>ولذلك <bpt id="3" ctype="bold">&lt;strong&gt;</bpt>هذه ليست دالة.<ept id="3">&lt;/strong&gt;</ept></target>
+          <target>عندما يكون المستقيم <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x = 5<ept id="1">&lt;/bdi&gt;</ept>، يلائم لهذه القيمة من المجال عددٌ لا نهائي من القيم في المدى،<ph id="2" ctype="lb">&lt;br&gt;</ph>ولذلك <bpt id="3" ctype="bold">&lt;strong&gt;</bpt>هذه ليست دالة.<ept id="3">&lt;/strong&gt;</ept></target>
           <note from="location">At methodica-intro-func-04-01/index.html:864 (screen s26) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s26-003">
           <source xml:lang="he">הגדלת הגרף של x = 5</source>
-          <target>تكبير الرسم البياني لـx = 5</target>
+          <target>تكبير الرسم البياني لـ x = 5</target>
           <note from="developer">Screen-reader label of an image-zoom button / dialog · Screen-reader label (not shown on screen)</note>
           <note from="location">Used 2 times: methodica-intro-func-04-01/index.html:866 (screen s26) [data-zoom-label of &lt;figure.tc-graph-fig.zoom-frame&gt;]; methodica-intro-func-04-01/index.html:869 (screen s26) [aria-label of &lt;button.img-zoom-btn&gt;]</note>
         </trans-unit>
         <trans-unit id="s26-004">
           <source xml:lang="he">הגרף של <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x = 5<ept id="1">&lt;/bdi&gt;</ept></source>
-          <target>الرسم البياني لـ<bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x = 5<ept id="1">&lt;/bdi&gt;</ept></target>
+          <target>الرسم البياني لـ <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x = 5<ept id="1">&lt;/bdi&gt;</ept></target>
           <note from="location">At methodica-intro-func-04-01/index.html:867 (screen s26) &lt;figcaption&gt;</note>
         </trans-unit>
         <trans-unit id="s26-005">
           <source xml:lang="he">בישר <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>אופקי<ept id="1">&lt;/strong&gt;</ept> לעומת זאת, למשל <bpt id="2" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>y = 5<ept id="2">&lt;/bdi&gt;</ept>, יש ערך אחד לכל ערך של <bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept> ולכן הוא <bpt id="4" ctype="bold">&lt;strong&gt;</bpt>כן פונקציה<ept id="4">&lt;/strong&gt;</ept>.</source>
-          <target>أما المستقيم <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>الأفقي<ept id="1">&lt;/strong&gt;</ept>، مثلًا <bpt id="2" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>y = 5<ept id="2">&lt;/bdi&gt;</ept>، فتوجد قيمة واحدة لكل قيمة لـ<bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept> ولذلك <bpt id="4" ctype="bold">&lt;strong&gt;</bpt>هو دالة<ept id="4">&lt;/strong&gt;</ept>.</target>
+          <target>أما المستقيم <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>الأفقي<ept id="1">&lt;/strong&gt;</ept>، مثلًا <bpt id="2" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>y = 5<ept id="2">&lt;/bdi&gt;</ept>، فتوجد قيمة واحدة لكل قيمة لـ <bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept> ولذلك <bpt id="4" ctype="bold">&lt;strong&gt;</bpt>هو دالة<ept id="4">&lt;/strong&gt;</ept>.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:874 (screen s26) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s26-006">
           <source xml:lang="he">הגדלת הגרף של y = 5</source>
-          <target>تكبير الرسم البياني لـy = 5</target>
+          <target>تكبير الرسم البياني لـ y = 5</target>
           <note from="developer">Screen-reader label of an image-zoom button / dialog · Screen-reader label (not shown on screen)</note>
           <note from="location">Used 2 times: methodica-intro-func-04-01/index.html:876 (screen s26) [data-zoom-label of &lt;figure.tc-graph-fig.zoom-frame&gt;]; methodica-intro-func-04-01/index.html:879 (screen s26) [aria-label of &lt;button.img-zoom-btn&gt;]</note>
         </trans-unit>
         <trans-unit id="s26-007">
           <source xml:lang="he">הגרף של <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>y = 5<ept id="1">&lt;/bdi&gt;</ept></source>
-          <target>الرسم البياني لـ<bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>y = 5<ept id="1">&lt;/bdi&gt;</ept></target>
+          <target>الرسم البياني لـ <bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>y = 5<ept id="1">&lt;/bdi&gt;</ept></target>
           <note from="location">At methodica-intro-func-04-01/index.html:877 (screen s26) &lt;figcaption&gt;</note>
         </trans-unit>
       </group>
@@ -546,19 +546,19 @@
         </trans-unit>
         <trans-unit id="s27-002">
           <source xml:lang="he">פונקציה יכולה להופיע בטבלה, בדיאגרמת חיצים, בגרף, בתיאור מילולי או בייצוג אלגברי.</source>
-          <target>يمكن أن تظهر الدالة في جدول، في مخطط بالأسهم، في رسم بياني، في وصف لفظي أو في تمثيل جبري.</target>
+          <target>يمكن أن تظهر الدالة في جدول، في مخطط بالأسهم، في رسم بياني، في تمثيل كلامي أو في تمثيل جبري.</target>
           <note from="developer">NARRATED — read aloud in unit-assets/sounds/slide27.mp3. The translation needs a new recording; the word timings (narr-seg) are rebuilt from it.</note>
           <note from="location">At methodica-intro-func-04-01/index.html:902 (screen s27) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s27-003">
           <source xml:lang="he">בכל ייצוג בודקים אותו עיקרון: <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>לכל איבר בתחום מתאים איבר אחד בלבד בטווח.<ept id="1">&lt;/strong&gt;</ept></source>
-          <target>نفحص المبدأ نفسه في كل تمثيل: <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل.<ept id="1">&lt;/strong&gt;</ept></target>
+          <target>نفحص المبدأ نفسه في كل تمثيل: <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المدى.<ept id="1">&lt;/strong&gt;</ept></target>
           <note from="developer">NARRATED — read aloud in unit-assets/sounds/slide27.mp3. The translation needs a new recording; the word timings (narr-seg) are rebuilt from it.</note>
           <note from="location">At methodica-intro-func-04-01/index.html:903 (screen s27) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s27-004">
           <source xml:lang="he">לחצו על האייקון כדי לפתוח את "טבלת הכיס" שלכם.</source>
-          <target>اضغطوا على الأيقونة لفتح «جدول الجيب» الخاص بكم.</target>
+          <target>اضغطوا على الشكل لفتح «جدول الجيب» الخاص بكم.</target>
           <note from="developer">NARRATED — read aloud in unit-assets/sounds/slide27.mp3. The translation needs a new recording; the word timings (narr-seg) are rebuilt from it.</note>
           <note from="location">At methodica-intro-func-04-01/index.html:904 (screen s27) &lt;p.tc-gap&gt;</note>
         </trans-unit>
@@ -613,7 +613,7 @@
         </trans-unit>
         <trans-unit id="s30-002">
           <source xml:lang="he">שלב 1: נזהה מהו התחום ומהו הטווח.</source>
-          <target>المرحلة 1: نحدّد ما هو المجال وما هو المجال المقابل.</target>
+          <target>المرحلة 1: نحدّد ما هو المجال وما هو المدى.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:992 (screen s30) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s30-003">
@@ -637,12 +637,12 @@
       <group id="s31" resname="Screen 31 — התחום הוא שם התלמיד">
         <trans-unit id="s31-001">
           <source xml:lang="he">התחום הוא שם התלמיד<ph id="1" ctype="lb">&lt;br&gt;</ph>והטווח הוא מספר האוטובוס.</source>
-          <target>المجال هو اسم الطالب والمجال المقابل هو رقم الحافلة.</target>
+          <target>المجال هو اسم الطالب والمدى هو رقم الحافلة.</target>
           <note from="location">At methodica-intro-func-04-01/index.html:1010 (screen s31) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s31-002">
           <source xml:lang="he">נתקדם לשלב 2: האם לכל איבר בתחום יש איבר מתאים בטווח?</source>
-          <target>ننتقل إلى المرحلة 2: هل لكل عنصر في المجال يوجد عنصر ملائم في المجال المقابل؟</target>
+          <target>ننتقل إلى المرحلة 2: هل لكل عنصر في المجال يوجد عنصر ملائم في المدى؟</target>
           <note from="location">At methodica-intro-func-04-01/index.html:1011 (screen s31) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s31-003">
@@ -654,7 +654,7 @@
       <group id="s32" resname="Screen 32 — לכל תלמיד יש מספר אוטובוס, ולכן נתקדם">
         <trans-unit id="s32-001">
           <source xml:lang="he">לכל תלמיד יש מספר אוטובוס, ולכן נתקדם <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>לשלב 3: האם לכל איבר בתחום מתאים איבר אחד בלבד בטווח?<ept id="1">&lt;/strong&gt;</ept></source>
-          <target>لكل طالب يوجد رقم حافلة، ولذلك ننتقل <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>إلى المرحلة 3: هل يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل؟<ept id="1">&lt;/strong&gt;</ept></target>
+          <target>لكل طالب يوجد رقم حافلة، ولذلك ننتقل <bpt id="1" ctype="bold">&lt;strong&gt;</bpt>إلى المرحلة 3: هل يلائم لكل عنصر في المجال عنصرٌ واحد فقط في المدى؟<ept id="1">&lt;/strong&gt;</ept></target>
           <note from="location">At methodica-intro-func-04-01/index.html:1028 (screen s32) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s32-002">
@@ -751,7 +751,7 @@
         </trans-unit>
         <trans-unit id="s38-003">
           <source xml:lang="he">לחצו על איבר בתחום (שמות הילדים) ואח״כ על איבר בטווח (שמות החוגים) כדי ליצור חץ.</source>
-          <target>اضغطوا على عنصر في المجال (أسماء الأولاد) ثم على عنصر في المجال المقابل (أسماء النوادي) لإنشاء سهم.</target>
+          <target>اضغطوا على عنصر في المجال (أسماء الأولاد) ثم على عنصر في المدى (أسماء النوادي) لإنشاء سهم.</target>
           <note from="location">At methodica-intro-func-04-02/index.html:93 (screen s38) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s38-004">
@@ -823,7 +823,7 @@
         </trans-unit>
         <trans-unit id="s39-006">
           <source xml:lang="he">אפליקציית מזג אוויר תיעדה את הטמפרטורות שנמדדו במהלך היום בעיר.<ph id="1" ctype="lb">&lt;br&gt;</ph>לפניכם הטבלה שהאפליקציה הפיקה.</source>
-          <target>سجّل تطبيق طقس درجات الحرارة التي قيست خلال اليوم في المدينة.<ph id="1" ctype="lb">&lt;br&gt;</ph>أمامكم الجدول الذي أنتجه التطبيق.</target>
+          <target>سجّل التطبيق المحوسب لدرجات الحرارة التي قيست خلال اليوم في المدينة.<ph id="1" ctype="lb">&lt;br&gt;</ph>أمامكم الجدول الذي أنتجه التطبيق.</target>
           <note from="location">At methodica-intro-func-04-02/index.html:179 (screen s39) &lt;p.pq-body&gt;</note>
         </trans-unit>
         <trans-unit id="s39-007">
@@ -839,7 +839,7 @@
         </trans-unit>
         <trans-unit id="s39-009">
           <source xml:lang="he">כן, אפשר שטמפרטורה אחת תופיע בשעות שונות</source>
-          <target>نعم، من الممكن أن تظهر درجة حرارة واحدة في ساعات مختلفة</target>
+          <target>نعم، يمكن أن تظهر درجة حرارة واحدة في ساعات مختلفة</target>
           <note from="developer">Button label — keep it short</note>
           <note from="location">At methodica-intro-func-04-02/index.html:184 (screen s39) &lt;button.scq-opt&gt;</note>
         </trans-unit>
@@ -1005,19 +1005,19 @@
         </trans-unit>
         <trans-unit id="s43-006">
           <source xml:lang="he">הגדלת הכרטיסייה: תיאור מילולי</source>
-          <target>تكبير البطاقة: وصف لفظي</target>
+          <target>تكبير البطاقة: وصف كلامي</target>
           <note from="developer">Screen-reader label of an image-zoom button / dialog · Screen-reader label (not shown on screen)</note>
           <note from="location">Used 2 times: methodica-intro-func-04-02/index.html:330 (screen s43) [data-zoom-label of &lt;li.itd-slot.zoom-frame&gt;]; methodica-intro-func-04-02/index.html:333 (screen s43) [aria-label of &lt;button.img-zoom-btn.itd-zoom&gt;]</note>
         </trans-unit>
         <trans-unit id="s43-007">
           <source xml:lang="he">תיאור מילולי: לכל תלמיד בבית הספר מתאימים את מידת הנעליים שלו.</source>
-          <target>وصف لفظي: نلائم لكل طالب في المدرسة مقاس حذائه.</target>
+          <target>وصف كلامي: نلائم لكل طالب في المدرسة مقاس حذائه.</target>
           <note from="developer">Spoken description of a card or graph for screen readers</note>
           <note from="location">At methodica-intro-func-04-02/index.html:331 (screen s43) [data-say of &lt;button.ddc-pill.itd-card&gt;]</note>
         </trans-unit>
         <trans-unit id="s43-008">
           <source xml:lang="he">תיאור מילולי</source>
-          <target>وصف لفظي</target>
+          <target>وصف كلامي</target>
           <note from="developer">Button label — keep it short</note>
           <note from="location">At methodica-intro-func-04-02/index.html:332 (screen s43) &lt;span.zoom-img-inner.itd-face&gt;</note>
         </trans-unit>
@@ -1587,12 +1587,12 @@
         </trans-unit>
         <trans-unit id="s58-004">
           <source xml:lang="he">תיאור מילולי:</source>
-          <target>الوصف اللفظي:</target>
+          <target>الوصف الكلامي:</target>
           <note from="location">At methodica-intro-func-04-04/index.html:160 (screen s58) &lt;p#s58-t-verbal.mcq-title&gt;</note>
         </trans-unit>
         <trans-unit id="s58-005">
           <source xml:lang="he">חברת החשמל גובה מכל בית<ph id="1" ctype="lb">&lt;br&gt;</ph><bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>30<ept id="2">&lt;/bdi&gt;</ept> ₪ קבועים בחודש,<ph id="3" ctype="lb">&lt;br&gt;</ph>ועוד <bpt id="4" ctype="x-bdi">&lt;bdi&gt;</bpt>2<ept id="4">&lt;/bdi&gt;</ept> ₪ על כל קילוואט שנצרך.</source>
-          <target>شركة الكهرباء تتقاضى من كل بيت <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>30<ept id="2">&lt;/bdi&gt;</ept> شيكلًا ثابتًا شهريًا، بالإضافة إلى <bpt id="4" ctype="x-bdi">&lt;bdi&gt;</bpt>2<ept id="4">&lt;/bdi&gt;</ept> شيكل عن كل كيلوواط يُستهلك.</target>
+          <target>تجبي شركة الكهرباء من كل بيت مبلغًا نقديًا ثابتًا مقداره <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>30<ept id="2">&lt;/bdi&gt;</ept> شيكلًا، و<bpt id="4" ctype="x-bdi">&lt;bdi&gt;</bpt>2<ept id="4">&lt;/bdi&gt;</ept> شيكل مقابل استهلاك كل كيلوواط.</target>
           <note from="location">At methodica-intro-func-04-04/index.html:162 (screen s58) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s58-006">
@@ -1709,7 +1709,7 @@
         </trans-unit>
         <trans-unit id="s60-004">
           <source xml:lang="he">הטווח הוא הכיתות, ולכן צריך שלכל כיתה יהיה תלמיד אחד בלבד</source>
-          <target>المجال المقابل هو الصفوف، ولذلك يجب أن يكون لكل صف طالب واحد فقط</target>
+          <target>المدى هو الصفوف، ولذلك يجب أن يكون لكل صف طالب واحد فقط</target>
           <note from="developer">Button label — keep it short</note>
           <note from="location">At methodica-intro-func-04-04/index.html:268 (screen s60) &lt;button.scq-opt&gt;</note>
         </trans-unit>
@@ -1819,7 +1819,7 @@
         </trans-unit>
         <trans-unit id="s63-002">
           <source xml:lang="he">כדי לשנות נתונים, לחצו על איבר אחד בתחום ואח״כ על האיבר בטווח שאליו תרצו לחבר אותו. כדי למחוק חץ, לחצו עליו.</source>
-          <target>لتغيير المعطيات، اضغطوا على عنصر واحد في المجال، ثم على العنصر في المجال المقابل الذي تريدون ربطه به. لحذف سهم، اضغطوا عليه.</target>
+          <target>لتغيير المعطيات، اضغطوا على عنصر واحد في المجال، ثم على العنصر في المدى الذي تريدون ربطه به. لحذف سهم، اضغطوا عليه.</target>
           <note from="location">At methodica-intro-func-04-04/index.html:386 (screen s63) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s63-003">
@@ -1882,7 +1882,7 @@
         </trans-unit>
         <trans-unit id="s66-003">
           <source xml:lang="he">נזכיר: לכל כרטיס יש ברקוד, ובסריקה שלו מופיעה השורה שאליה הוא משויך.</source>
-          <target>تذكير: لكل تذكرة باركود، وعند مسحه يظهر الصف المخصَّص لها.</target>
+          <target>تذكير: لكل تذكرة باركود، وعند مسحه يظهر رقم الصف الذي يجلس فيه.</target>
           <note from="location">At methodica-intro-func-04-05/index.html:87 (screen s66) &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="s66-004">
@@ -2604,7 +2604,7 @@
         </trans-unit>
         <trans-unit id="ui2-007">
           <source xml:lang="he">שאלו בכל ייצוג:<ph id="1" ctype="lb">&lt;br&gt;</ph>האם לכל איבר בתחום מתאים איבר אחד בלבד בטווח?</source>
-          <target>اسألوا في كل تمثيل:<ph id="1" ctype="lb">&lt;br&gt;</ph>هل يلائم كل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل؟</target>
+          <target>اسألوا في كل تمثيل:<ph id="1" ctype="lb">&lt;br&gt;</ph>هل يلائم كل عنصر في المجال عنصرٌ واحد فقط في المدى؟</target>
           <note from="location">At methodica-intro-func-04-02/index.html:400 &lt;p&gt;</note>
         </trans-unit>
       </group>
@@ -2642,7 +2642,7 @@
         </trans-unit>
         <trans-unit id="ui3-007">
           <source xml:lang="he">התחילו בזיהוי התחום והטווח בכל רשימה,<ph id="1" ctype="lb">&lt;br&gt;</ph>ואז הפעילו את בדיקת הפונקציה.</source>
-          <target>ابدأوا بتحديد المجال والمجال المقابل في كل قائمة،<ph id="1" ctype="lb">&lt;br&gt;</ph>ثم طبّقوا فحص الدالة.</target>
+          <target>ابدأوا بتحديد المجال والمدى في كل قائمة،<ph id="1" ctype="lb">&lt;br&gt;</ph>ثم طبّقوا فحص الدالة.</target>
           <note from="location">At methodica-intro-func-04-03/index.html:473 &lt;p&gt;</note>
         </trans-unit>
       </group>
@@ -2703,7 +2703,7 @@
         </trans-unit>
         <trans-unit id="ui5-004">
           <source xml:lang="he">בדקו מהו התחום, ואז שאלו: האם לכל איבר בתחום מתאים איבר אחד בלבד בטווח?</source>
-          <target>تحقّقوا ما هو المجال، ثم اسألوا: هل يلائم كل عنصر في المجال عنصرٌ واحد فقط في المجال المقابل؟</target>
+          <target>تحقّقوا ما هو المجال، ثم اسألوا: هل يلائم كل عنصر في المجال عنصرٌ واحد فقط في المدى؟</target>
           <note from="location">Used 2 times: methodica-intro-func-04-05/index.html:348 &lt;p&gt;; methodica-intro-func-04-06/index.html:298 &lt;p&gt;</note>
         </trans-unit>
         <trans-unit id="ui5-005">
@@ -2733,7 +2733,7 @@
       <group id="images" resname="Text inside images (needs new images)">
         <trans-unit id="img-001">
           <source xml:lang="he">הופעה חיה</source>
-          <target>حفل مباشر</target>
+          <target>حفل حيّ</target>
           <note from="developer">Text INSIDE AN IMAGE — translating it here does not change the picture; the image has to be re-made with the translation.</note>
           <note from="location">At unit-assets/img/s4-ticket.png (screen 4, the concert ticket — twice: the main part and the stub)</note>
         </trans-unit>
@@ -2851,7 +2851,7 @@
         </trans-unit>
         <trans-unit id="js70screens-016">
           <source xml:lang="he">צוות 3 - תיאור מילולי</source>
-          <target>الفريق 3: وصف لفظي</target>
+          <target>الفريق 3: وصف كلامي</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:346 — code: title: 'צוות 3 - תיאור מילולי',</note>
         </trans-unit>
@@ -3175,14 +3175,14 @@
         </trans-unit>
         <trans-unit id="js70screens-070">
           <source xml:lang="he">צוות 3 – תיאור מילולי</source>
-          <target>الفريق 3: وصف لفظي</target>
+          <target>الفريق 3: وصف كلامي</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:833 — code: verbal: { name: 'צוות 3 – תיאור מילולי', entry: 18, closing: 21, isFunction: false },</note>
         </trans-unit>
         <trans-unit id="js70screens-071">
           <source xml:lang="he">מנהל האירוע ביקש מכם לבחון את המסמכים ששלחו הסדרנים,
 ולזהות האם מדובר בפונקציות.</source>
-          <target>طلب منكم مدير الحدث فحص المستندات التي أرسلها المنظّمون، وتحديد هل هي دوال.</target>
+          <target>طلب منكم مدير الحفل فحص التقارير التي أرسلها المنظّمون، وتحديد هل الحديث هو عن دوال.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:838 — code: ['מנהל האירוע ביקש מכם לבחון את המסמכים ששלחו הסדרנים,\nולזהות האם מדובר בפונקציות.',</note>
         </trans-unit>
@@ -3266,7 +3266,7 @@
         </trans-unit>
         <trans-unit id="js70screens-085">
           <source xml:lang="he">התחום הוא קבוצת הערכים שאפשר להציב כקלט – במקרה הזה מספרי הכרטיסים. הטווח הוא קבוצת הערכים שמתקבלים כפלט – במקרה הזה מספרי השורות שאליהם שובצו הכרטיסים.</source>
-          <target>المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المجال المقابل هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر.</target>
+          <target>المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المدى هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1070 — code: body: ['התחום הוא קבוצת הערכים שאפשר להציב כקלט – במקרה הזה מספרי הכרטיסים. הטווח הוא קבוצת הערכים שמתקבלים כפלט – במקרה הזה מספרי השורות שאליהם שובצו הכרטיסים.'] },</note>
         </trans-unit>
@@ -3278,7 +3278,7 @@
         </trans-unit>
         <trans-unit id="js70screens-087">
           <source xml:lang="he">לכל מספר כרטיס בתחום מותאמת שורה אחת בטווח. נמשיך בבדיקה.</source>
-          <target>كل رقم تذكرة في المجال يلائمه صف واحد في المجال المقابل. لنتابع الفحص.</target>
+          <target>كل رقم تذكرة في المجال يلائمه صف واحد في المدى. لنتابع الفحص.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1076 — code: body: ['לכל מספר כרטיס בתחום מותאמת שורה אחת בטווח. נמשיך בבדיקה.'] },</note>
         </trans-unit>
@@ -3290,13 +3290,13 @@
         </trans-unit>
         <trans-unit id="js70screens-089">
           <source xml:lang="he">התחום הוא קבוצת הערכים שאפשר להציב כקלט – במקרה הזה מספרי הכרטיסים. הטווח הוא קבוצת הערכים שמתקבלים כפלט – במקרה הזה מספרי השורות שאליהם שובצו הכרטיסים. נמשיך לשלב הבא.</source>
-          <target>المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المجال المقابل هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر. لننتقل إلى المرحلة التالية.</target>
+          <target>المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المدى هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر. لننتقل إلى المرحلة التالية.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">Used 2 times: unit-js/70-screens.js:1087 — code: body: ['התחום הוא קבוצת הערכים שאפשר להציב כקלט – במקרה הזה מספרי הכרטיסים. הטווח הוא קבוצת הערכים שמתקבלים כפלט – במקרה הזה מספרי השורות שאליהם שובצו הכרטיסים. נמשיך לשל…; unit-js/70-screens.js:1099 — code: body: ['התחום הוא קבוצת הערכים שאפשר להציב כקלט – במקרה הזה מספרי הכרטיסים. הטווח הוא קבוצת הערכים שמתקבלים כפלט – במקרה הזה מספרי השורות שאליהם שובצו הכרטיסים. נמשיך לשל…</note>
         </trans-unit>
         <trans-unit id="js70screens-090">
           <source xml:lang="he">לכרטיסים <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>204<ept id="1">&lt;/bdi&gt;</ept> ו-<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>206<ept id="2">&lt;/bdi&gt;</ept> אין שורות מתאימות. מאחר ולא לכל איבר בתחום יש איבר בטווח,</source>
-          <target>التذكرتان <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>204<ept id="1">&lt;/bdi&gt;</ept> و<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>206<ept id="2">&lt;/bdi&gt;</ept> لا يلائمهما أي صف. وبما أنه ليس لكل عنصر في المجال عنصر في المجال المقابل،</target>
+          <target>التذكرتان <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>204<ept id="1">&lt;/bdi&gt;</ept> و<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>206<ept id="2">&lt;/bdi&gt;</ept> لا يلائمهما أي صف. وبما أنه ليس لكل عنصر في المجال عنصر في المدى،</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1093 — code: body: ['לכרטיסים &lt;bdi&gt;204&lt;/bdi&gt; ו-&lt;bdi&gt;206&lt;/bdi&gt; אין שורות מתאימות. מאחר ולא לכל איבר בתחום יש איבר בטווח,',</note>
         </trans-unit>
@@ -3350,7 +3350,7 @@
         </trans-unit>
         <trans-unit id="js70screens-099">
           <source xml:lang="he">מאיה צודקת: התלמידים הם התחום והמצלמות הן הטווח. <ph id="1" ctype="lb">&lt;br&gt;</ph>לכל תלמיד יש מצלמה אחת, ולכן מדובר בפונקציה.</source>
-          <target>ريم محقّة: الطلاب هم المجال والكاميرات هي المجال المقابل. <ph id="1" ctype="lb">&lt;br&gt;</ph>لكل طالب كاميرا واحدة، ولذلك هذه دالة.</target>
+          <target>ريم محقّة: الطلاب هم المجال والكاميرات هي المدى. <ph id="1" ctype="lb">&lt;br&gt;</ph>لكل طالب كاميرا واحدة، ولذلك هذه دالة.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1126 — code: body: ['מאיה צודקת: התלמידים הם התחום והמצלמות הן הטווח. &lt;br&gt;לכל תלמיד יש מצלמה אחת, ולכן מדובר בפונקציה.',</note>
         </trans-unit>
@@ -3428,13 +3428,13 @@
         </trans-unit>
         <trans-unit id="js70screens-112">
           <source xml:lang="he">דיאגרמה ב׳ מייצגת פונקציה: מכל שם יוצא חץ אחד. שני שמות יכולים להגיע לאותו צבע, ואפשר שצבע בטווח יישאר ללא חץ.</source>
-          <target>المخطط ب يمثّل دالة: من كل اسم يخرج سهم واحد. يمكن أن يصل اسمان إلى اللون نفسه، ومن الممكن أن يبقى لون في المجال المقابل دون سهم.</target>
+          <target>المخطط ب يمثّل دالة: من كل اسم يخرج سهم واحد. يمكن أن يصل اسمان إلى اللون نفسه، ومن الممكن أن يبقى لون في المدى دون سهم.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1374 — code: body: ['דיאגרמה ב׳ מייצגת פונקציה: מכל שם יוצא חץ אחד. שני שמות יכולים להגיע לאותו צבע, ואפשר שצבע בטווח יישאר ללא חץ.'] },</note>
         </trans-unit>
         <trans-unit id="js70screens-113">
           <source xml:lang="he">בשעה <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>15:00<ept id="1">&lt;/bdi&gt;</ept> מופיעים שני ערכים שונים, ולכן הטבלה אינה מייצגת פונקציה.</source>
-          <target>عند الساعة <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>15:00<ept id="1">&lt;/bdi&gt;</ept> تظهر قيمتان مختلفتان، ولذلك الجدول لا يمثّل دالة.</target>
+          <target>تظهر في الساعة <bpt id="1" ctype="x-bdi">&lt;bdi&gt;</bpt>15:00<ept id="1">&lt;/bdi&gt;</ept> درجتا حرارة مختلفتان، ولذلك الجدول لا يمثّل دالة.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1471 — code: body: ['בשעה &lt;bdi&gt;15:00&lt;/bdi&gt; מופיעים שני ערכים שונים, ולכן הטבלה אינה מייצגת פונקציה.',</note>
         </trans-unit>
@@ -3470,7 +3470,7 @@
         </trans-unit>
         <trans-unit id="js70screens-119">
           <source xml:lang="he">לתלמיד אחד (תחום) מתאימות שתי מצלמות (טווח), ולכן זו אינה פונקציה.</source>
-          <target>طالب واحد (المجال) تلائمه كاميرتان (المجال المقابل)، ولذلك هذه ليست دالة.</target>
+          <target>طالب واحد (المجال) تلائمه كاميرتان (المدى)، ولذلك هذه ليست دالة.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1485 — code: body: ['לתלמיד אחד (תחום) מתאימות שתי מצלמות (טווח), ולכן זו אינה פונקציה.'] };</note>
         </trans-unit>
@@ -3488,13 +3488,13 @@
         </trans-unit>
         <trans-unit id="js70screens-122">
           <source xml:lang="he">ליעל לא משוייך אף חוג, ולכן לא לכל איבר בתחום יש התאמה בטווח, וזו אינה פונקציה. אפשר שיישארו חוגים ללא תלמידים שמשוייכים אליהם.</source>
-          <target>سلمى غير مرتبطة بأي نادٍ، ولذلك ليس لكل عنصر في المجال ملائمة في المجال المقابل، وهذه ليست دالة. من الممكن أن تبقى نوادٍ دون طلاب مرتبطين بها.</target>
+          <target>سلمى غير مرتبطة بأي نادٍ، ولذلك ليس لكل عنصر في المجال ملائمة في المدى، وهذه ليست دالة. من الممكن أن تبقى نوادٍ دون طلاب مرتبطين بها.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1498 — code: body: ['ליעל לא משוייך אף חוג, ולכן לא לכל איבר בתחום יש התאמה בטווח, וזו אינה פונקציה. אפשר שיישארו חוגים ללא תלמידים שמשוייכים אליהם.'] };</note>
         </trans-unit>
         <trans-unit id="js70screens-123">
           <source xml:lang="he"><bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x = 4<ept id="1">&lt;/bdi&gt;</ept> הוא ישר אנכי שפוגש ערכים רבים של ציר ה-<bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept>. מאחר ולכל <bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept> (תחום) יש יותר מערך אחד של <bpt id="4" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="4">&lt;/bdi&gt;</ept> (טווח), לא מדובר בפונקציה.</source>
-          <target><bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x ＝ 4<ept id="1">&lt;/bdi&gt;</ept> هو مستقيم عمودي يلتقي بقيم كثيرة على المحور <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept>. بما أن لكل <bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept> (المجال) أكثر من قيمة واحدة لـ <bpt id="4" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="4">&lt;/bdi&gt;</ept> (المجال المقابل)، فهذه ليست دالة.</target>
+          <target><bpt id="1" ctype="x-bdi">&lt;bdi dir="ltr"&gt;</bpt>x ＝ 4<ept id="1">&lt;/bdi&gt;</ept> هو مستقيم عمودي يلتقي بقيم كثيرة على المحور <bpt id="2" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="2">&lt;/bdi&gt;</ept>. بما أن لكل <bpt id="3" ctype="x-bdi">&lt;bdi&gt;</bpt>x<ept id="3">&lt;/bdi&gt;</ept> (المجال) أكثر من قيمة واحدة لـ <bpt id="4" ctype="x-bdi">&lt;bdi&gt;</bpt>y<ept id="4">&lt;/bdi&gt;</ept> (المدى)، فهذه ليست دالة.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1503 — code: body: ['&lt;bdi dir="ltr"&gt;x = 4&lt;/bdi&gt; הוא ישר אנכי שפוגש ערכים רבים של ציר ה-&lt;bdi&gt;y&lt;/bdi&gt;. מאחר ולכל &lt;bdi&gt;x&lt;/bdi&gt; (תחום) יש יותר מערך אחד של &lt;bdi&gt;y&lt;/bdi&gt; (טווח), לא מדובר בפ…</note>
         </trans-unit>
@@ -3548,7 +3548,7 @@
         </trans-unit>
         <trans-unit id="js70screens-132">
           <source xml:lang="he">לכל איבר בתחום יש איבר אחד מתאים בטווח, ולכן ההתאמה מייצגת פונקציה.</source>
-          <target>لكل عنصر في المجال عنصر واحد ملائم في المجال المقابل، ولذلك الملائمة تمثّل دالة.</target>
+          <target>لكل عنصر في المجال عنصر واحد ملائم في المدى، ولذلك الملائمة تمثّل دالة.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1538 — code: body: ['לכל איבר בתחום יש איבר אחד מתאים בטווח, ולכן ההתאמה מייצגת פונקציה.'] };</note>
         </trans-unit>
@@ -3620,7 +3620,7 @@
         </trans-unit>
         <trans-unit id="js70screens-144">
           <source xml:lang="he">בתיאור המילולי, לכל כמות קילוואט מתקבל סכום אחד לתשלום, ולכן זוהי פונקציה.</source>
-          <target>نحصل في الوصف اللفظي، لكل كمية كيلوواط، على مبلغ واحد للدفع، ولذلك هذه دالة.</target>
+          <target>نحصل في الوصف الكلامي، لكل كمية كيلوواط، على مبلغ واحد للدفع، ولذلك هذه دالة.</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1692 — code: body: ['בתיאור המילולי, לכל כמות קילוואט מתקבל סכום אחד לתשלום, ולכן זוהי פונקציה.',</note>
         </trans-unit>
@@ -3764,7 +3764,7 @@
         </trans-unit>
         <trans-unit id="js70screens-168">
           <source xml:lang="he">הטווח</source>
-          <target>المجال المقابل</target>
+          <target>المدى</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:1943 — code: h.textContent = isDom ? 'התחום' : 'הטווח';</note>
         </trans-unit>
@@ -3800,7 +3800,7 @@
         </trans-unit>
         <trans-unit id="js70screens-174" xml:space="preserve">
           <source xml:lang="he">, הטווח: </source>
-          <target>، المجال المقابل: </target>
+          <target>، المدى: </target>
           <note from="developer">Text built by the script — a FRAGMENT joined at run time with other text/values; keep its spaces at the edges · screen-reader text</note>
           <note from="location">Used 2 times: unit-js/70-screens.js:1980 — code: host.setAttribute('aria-label', 'דיאגרמת חיצים. התחום: ' + cfg.sideNames[dom] + ', הטווח: ' + cfg.sideNames[rng] + '. ' + lines.join('. ') + '.');; unit-js/70-screens.js:2034 — code: if (cfg.sideNames) announce('הכיוון התהפך. התחום: ' + cfg.sideNames[dom] + ', הטווח: ' + cfg.sideNames[dom === 'd' ? 'r' : 'd'] + '.');</note>
         </trans-unit>
@@ -3818,7 +3818,7 @@
         </trans-unit>
         <trans-unit id="js70screens-177">
           <source xml:lang="he">איבר בטווח</source>
-          <target>عنصرًا في المجال المقابل</target>
+          <target>عنصرًا في المدى</target>
           <note from="developer">Text built by the script · screen-reader text</note>
           <note from="location">Used 2 times: unit-js/70-screens.js:1995 — code: if (!same) announce('נבחר ' + abList(sid, side)[i] + '. בחרו ' + (cfg.rangeNoun || 'איבר בטווח') + '.');; unit-js/70-screens.js:1999 — code: if (!from) { announce('בחרו קודם ' + (cfg.domainNoun || 'איבר בתחום') + ', ואחר כך ' + (cfg.rangeNoun || 'איבר בטווח') + '.'); return; }</note>
         </trans-unit>
@@ -3908,7 +3908,7 @@
         </trans-unit>
         <trans-unit id="js70screens-192">
           <source xml:lang="he">בכל ייצוג נבדוק את התחום: האם לכל איבר בתחום יש רק איבר אחד מתאים בטווח?</source>
-          <target>نفحص المجال في كل تمثيل: هل لكل عنصر في المجال عنصر واحد فقط ملائم في المجال المقابل؟</target>
+          <target>نفحص المجال في كل تمثيل: هل لكل عنصر في المجال عنصر واحد فقط ملائم في المدى؟</target>
           <note from="developer">Text built by the script</note>
           <note from="location">At unit-js/70-screens.js:2115 — code: const S43_WHY = ['בכל ייצוג נבדוק את התחום: האם לכל איבר בתחום יש רק איבר אחד מתאים בטווח?'];</note>
         </trans-unit>

@@ -343,7 +343,7 @@ const STAFF_DOCS = {
             [203, 6, '#f01e1e'], [205, 7, '#f7941d'], [207, 12, '#f01ec8']],
   },
   verbal: {
-    title: 'الفريق 3: وصف لفظي',
+    title: 'الفريق 3: وصف كلامي',
     items: [['300–310', 1], ['310–320', 2], ['320–330', 3], ['330–340', 4],
             ['340–350', 5], ['350–360', 6], ['360–370', 7], ['370–380', 8]],
   },
@@ -830,12 +830,12 @@ RESUME_PLAIN_VARS.push('s8Done');
 const HUB = {
   table:  { name: 'الفريق 1: جدول',          entry: 9,  closing: 12, isFunction: true  },
   arrows: { name: 'الفريق 2: مخطط بالأسهم',  entry: 14, closing: 16, isFunction: false },
-  verbal: { name: 'الفريق 3: وصف لفظي',    entry: 18, closing: 21, isFunction: false },
+  verbal: { name: 'الفريق 3: وصف كلامي',    entry: 18, closing: 21, isFunction: false },
 };
 /* [body, instruction] per number of checked documents — the script's own copy, slide by slide.
    ⚠️ Slide 17 reads "הגיעה הזמן" (sic) — kept as authored; raised with the producer. */
 const HUB_TEXT = [
-  ['طلب منكم مدير الحدث فحص المستندات التي أرسلها المنظّمون، وتحديد هل هي دوال.',
+  ['طلب منكم مدير الحفل فحص التقارير التي أرسلها المنظّمون، وتحديد هل الحديث هو عن دوال.',
    'اضغطوا على المستند الذي تريدون البدء به:'],                                  // slide 8
   ['', 'اضغطوا على المستند التالي الذي تريدون فحصه:'],                            // slide 13
   ['', 'حان وقت الفحص الأخير، اضغطوا على المستند الذي لم تفحصوه بعد:'],         // slide 17
@@ -1067,13 +1067,13 @@ const SAQ = {
   s9: { correct: { domain: 'tickets', range: 'rows' },
         correctTitle: 'صحيح!',
         wrongTitle: 'هذا خطأ، وهذا أمر طبيعي تمامًا، فهكذا بالضبط نتعلّم.',
-        body: ['المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المجال المقابل هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر.'] },
+        body: ['المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المدى هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر.'] },
   /* s10 — table branch, step 2 (script slide 10). The notes' "חיווי כמו הבהוב או מעבר עכבר" is
      met by the pills' hover fill only — no blinking (producer 2026-10-11). */
   s10: { correct: { all: 'yes' },
          correctTitle: 'صحيح!',
          wrongTitle: 'هذا خطأ، وهذا أمر طبيعي تمامًا، فهكذا بالضبط نتعلّم.',
-         body: ['كل رقم تذكرة في المجال يلائمه صف واحد في المجال المقابل. لنتابع الفحص.'] },
+         body: ['كل رقم تذكرة في المجال يلائمه صف واحد في المدى. لنتابع الفحص.'] },
   /* s11 — table branch, step 3 (script slide 11). Bold as in the slide. */
   s11: { correct: { one: 'yes' },
          correctTitle: 'صحيح!',
@@ -1084,19 +1084,19 @@ const SAQ = {
   s14: { correct: { domain: 'tickets', range: 'rows' },
          correctTitle: 'صحيح!',
          wrongTitle: 'هذا خطأ، وهذا أمر طبيعي تمامًا، فهكذا بالضبط نتعلّم.',
-         body: ['المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المجال المقابل هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر. لننتقل إلى المرحلة التالية.'] },
+         body: ['المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المدى هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر. لننتقل إلى المرحلة التالية.'] },
   /* s15 — arrows branch, step 2 (script slide 15). Correct = NO (the feedback and the slide's
      green "לא"; the notes' "כן" is stale — raised). Bold as in the slide. */
   s15: { correct: { all: 'no' },
          correctTitle: 'صحيح!',
          wrongTitle: 'هذا خطأ، وهذا أمر طبيعي تمامًا، فهكذا بالضبط نتعلّم.',
-         body: ['التذكرتان <bdi>204</bdi> و<bdi>206</bdi> لا يلائمهما أي صف. وبما أنه ليس لكل عنصر في المجال عنصر في المجال المقابل،',
+         body: ['التذكرتان <bdi>204</bdi> و<bdi>206</bdi> لا يلائمهما أي صف. وبما أنه ليس لكل عنصر في المجال عنصر في المدى،',
                 '<strong>الملائمة ليست دالة.</strong>'] },
   /* s18 — verbal branch, step 1 (script slide 18): slide 14's question and feedback. */
   s18: { correct: { domain: 'tickets', range: 'rows' },
          correctTitle: 'صحيح!',
          wrongTitle: 'هذا خطأ، وهذا أمر طبيعي تمامًا، فهكذا بالضبط نتعلّم.',
-         body: ['المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المجال المقابل هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر. لننتقل إلى المرحلة التالية.'] },
+         body: ['المجال هو مجموعة القيم التي يمكن تعويضها كمُدخل، وفي هذه الحالة هي أرقام التذاكر. المدى هو مجموعة القيم التي نحصل عليها كمُخرج، وفي هذه الحالة هي أرقام الصفوف التي خُصّصت لها التذاكر. لننتقل إلى المرحلة التالية.'] },
   /* s19 — verbal branch, step 2 (script slide 19). */
   s19: { correct: { all: 'yes' },
          correctTitle: 'صحيح!',
@@ -1123,7 +1123,7 @@ SAQ.s38 = { correct: { count: '4', two: 'yes', claim: 'yes' }, inputs: ['count']
 SAQ.s41 = { correct: { who: 'maya' }, maxAttempts: 1,
             correctTitle: 'صحيح!',
             wrongTitle: 'هذا خطأ، لنتعلم منه:',
-            body: ['ريم محقّة: الطلاب هم المجال والكاميرات هي المجال المقابل. <br>لكل طالب كاميرا واحدة، ولذلك هذه دالة.',
+            body: ['ريم محقّة: الطلاب هم المجال والكاميرات هي المدى. <br>لكل طالب كاميرا واحدة، ولذلك هذه دالة.',
                    'لا معنى للكاميرات التي بقيت في الخزانة.'] };
 
 /* s57 — component 4, question 1 (script slide 57): the dictionary page, three כן/לא rows. The
@@ -1364,7 +1364,7 @@ const SCQ = {
   s35: { correctId: 'b', maxAttempts: 1,
          correctTitle: 'صحيح!',
          wrongTitle: 'هذا خطأ، وهو أيضًا جزء طبيعي من عملية التعلّم.',
-         body: ['المخطط ب يمثّل دالة: من كل اسم يخرج سهم واحد. يمكن أن يصل اسمان إلى اللون نفسه، ومن الممكن أن يبقى لون في المجال المقابل دون سهم.'] },
+         body: ['المخطط ب يمثّل دالة: من كل اسم يخرج سهم واحد. يمكن أن يصل اسمان إلى اللون نفسه، ومن الممكن أن يبقى لون في المدى دون سهم.'] },
 };
 /* Learner state per screen: { selected, attempts, done, ok, lastWrong }. Resume-persisted. */
 var scqState = {};
@@ -1457,7 +1457,7 @@ function scqCheck(sid) {
 SCQ.s39 = { correctId: 'c', maxAttempts: 2,
             correctTitle: 'صحيح!',
             wrongTitle: 'هذا خطأ، وهو أيضًا جزء طبيعي من عملية التعلّم.',
-            body: ['عند الساعة <bdi>15:00</bdi> تظهر قيمتان مختلفتان، ولذلك الجدول لا يمثّل دالة.',
+            body: ['تظهر في الساعة <bdi>15:00</bdi> درجتا حرارة مختلفتان، ولذلك الجدول لا يمثّل دالة.',
                    'قيمة درجة الحرارة نفسها يمكن أن تظهر في ساعات مختلفة، لكن لا يمكن أن تُقاس في الساعة نفسها درجتا حرارة.'] };
 /* s40 — practice question 3 (script slide 40): the dot at x = 4, two attempts, hint after the first wrong answer. */
 SCQ.s40 = { correctId: '4', maxAttempts: 2,
@@ -1471,7 +1471,7 @@ SCQ.s40 = { correctId: '4', maxAttempts: 2,
 SCQ.s42 = { correctId: 'd', maxAttempts: 2,
             correctTitle: 'صحيح!',
             wrongTitle: 'هذا خطأ، ولا بأس، فكل محاولة تقرّبكم من الفهم.',
-            body: ['طالب واحد (المجال) تلائمه كاميرتان (المجال المقابل)، ولذلك هذه ليست دالة.'] };
+            body: ['طالب واحد (المجال) تلائمه كاميرتان (المدى)، ولذلك هذه ليست دالة.'] };
 
 /* Component 3, practice set B (slides 46–49, "3 שאלות"). */
 /* s46 — question 1, part א (script slide 46): diagram א׳, ONE attempt, no hint (the notes). The two
@@ -1484,12 +1484,12 @@ SCQ.s46 = { correctId: 'a', maxAttempts: 1,
 SCQ.s47 = { correctId: 'c', maxAttempts: 2,
             correctTitle: 'صحيح!',
             wrongTitle: 'هذا خطأ، وهو جزء طبيعي من عملية التعلّم.',
-            body: ['سلمى غير مرتبطة بأي نادٍ، ولذلك ليس لكل عنصر في المجال ملائمة في المجال المقابل، وهذه ليست دالة. من الممكن أن تبقى نوادٍ دون طلاب مرتبطين بها.'] };
+            body: ['سلمى غير مرتبطة بأي نادٍ، ولذلك ليس لكل عنصر في المجال ملائمة في المدى، وهذه ليست دالة. من الممكن أن تبقى نوادٍ دون طلاب مرتبطين بها.'] };
 /* s48 — question 2 (script slide 48): x = 4, two attempts (template default), hint after the first wrong answer. */
 SCQ.s48 = { correctId: 'b', maxAttempts: 2,
             correctTitle: 'صحيح!',
             wrongTitle: 'هذا خطأ، وهذا أمر طبيعي تمامًا، فهكذا بالضبط نتعلّم.',
-            body: ['<bdi dir="ltr">x ＝ 4</bdi> هو مستقيم عمودي يلتقي بقيم كثيرة على المحور <bdi>y</bdi>. بما أن لكل <bdi>x</bdi> (المجال) أكثر من قيمة واحدة لـ <bdi>y</bdi> (المجال المقابل)، فهذه ليست دالة.'] };
+            body: ['<bdi dir="ltr">x ＝ 4</bdi> هو مستقيم عمودي يلتقي بقيم كثيرة على المحور <bdi>y</bdi>. بما أن لكل <bdi>x</bdi> (المجال) أكثر من قيمة واحدة لـ <bdi>y</bdi> (المدى)، فهذه ليست دالة.'] };
 
 /* Component 3, practice set C (slides 51–54, "2 תרגילים ברמת קושי גבוהה יותר"). Two attempts
    throughout (template default — the notes give none), the hints shown on the slides. */
@@ -1524,7 +1524,7 @@ SCQ.s60 = { correctId: 'a', maxAttempts: 2, correctTitle: 'صحيح!', wrongTitl
             body: ['الاسم الشخصي لا يعرّف الطالب بشكل قاطع، لأنه قد يكون هناك أكثر من طالب يحمل اسمًا معيّنًا. لذلك الاسم نفسه يمكن أن يلائم أكثر من صف واحد. التعرّف حسب رقم الهوية يحلّ المشكلة.'] };
 /* s61–s63 — question 4, parts א/ב/ג, beside the children ↔ pets diagram (AB.s61–s63). */
 SCQ.s61 = { correctId: 'c', maxAttempts: 2, correctTitle: 'صحيح!', wrongTitle: SCQ_C4_WRONG,
-            body: ['لكل عنصر في المجال عنصر واحد ملائم في المجال المقابل، ولذلك الملائمة تمثّل دالة.'] };
+            body: ['لكل عنصر في المجال عنصر واحد ملائم في المدى، ولذلك الملائمة تمثّل دالة.'] };
 SCQ.s62 = { correctId: 'c', maxAttempts: 1,   /* producer 2026-11-26: one attempt */ correctTitle: 'صحيح!', wrongTitle: SCQ_C4_WRONG,
             body: ['للكلب صاحبان، والببغاء ليس له صاحب إطلاقًا، ولذلك الملائمة لا تمثّل دالة.'] };
 SCQ.s63 = { correctId: 'a', maxAttempts: 2, correctTitle: 'صحيح!', wrongTitle: SCQ_C4_WRONG,
@@ -1672,7 +1672,7 @@ function mcqCheck(sid) {
 MCQ.s58 = { correct: ['alg', 'verbal'], maxAttempts: 1,   // producer 2026-11-26: one attempt
             correctTitle: 'صحيح!',
             wrongTitle: 'هذا خطأ، وهذا أمر طبيعي تمامًا، فهكذا بالضبط نتعلّم.',
-            body: ['نحصل في الوصف اللفظي، لكل كمية كيلوواط، على مبلغ واحد للدفع، ولذلك هذه دالة.',
+            body: ['نحصل في الوصف الكلامي، لكل كمية كيلوواط، على مبلغ واحد للدفع، ولذلك هذه دالة.',
                    'نحصل في التمثيل الجبري، لكل <bdi>x</bdi>، على قيمة <bdi>y</bdi> واحدة، ولذلك هذه دالة.',
                    'يوجد في الجدول للطلب <bdi>5013</bdi> زمنا توصيل مختلفان، ولذلك هذه ليست دالة.'] };
 
@@ -1923,7 +1923,7 @@ function abPaint(sid) {
   host.querySelectorAll('.ab-oval').forEach(o => o.classList.toggle('is-domain', o.dataset.side === dom));
   host.querySelectorAll('.ab-head').forEach(h => {
     const isDom = h.dataset.side === dom;
-    h.textContent = isDom ? 'المجال' : 'المجال المقابل';
+    h.textContent = isDom ? 'المجال' : 'المدى';
     h.classList.toggle('is-domain', isDom);
   });
   const layer = host.querySelector('.ab-arrows');
@@ -1960,7 +1960,7 @@ function abPaint(sid) {
       const to = targets(dom, i);
       return t + (to.length ? ' ← ' + to.join(' و') : ' — لا يوجد سهم');
     });
-    host.setAttribute('aria-label', 'مخطط بالأسهم. المجال: ' + cfg.sideNames[dom] + '، المجال المقابل: ' + cfg.sideNames[rng] + '. ' + lines.join('. ') + '.');
+    host.setAttribute('aria-label', 'مخطط بالأسهم. المجال: ' + cfg.sideNames[dom] + '، المدى: ' + cfg.sideNames[rng] + '. ' + lines.join('. ') + '.');
   }
   const flipBtn = document.getElementById(sid + '-flip');
   if (flipBtn) flipBtn.setAttribute('aria-pressed', st.flipped ? 'true' : 'false');
@@ -1975,11 +1975,11 @@ function abPick(sid, side, i) {
     const same = abFrom[sid] && abFrom[sid].i === i;
     abFrom[sid] = same ? undefined : { side, i };
     abPaint(sid);
-    if (!same) announce('تمّ اختيار ' + abList(sid, side)[i] + '. اختاروا ' + (cfg.rangeNoun || 'عنصرًا في المجال المقابل') + '.');
+    if (!same) announce('تمّ اختيار ' + abList(sid, side)[i] + '. اختاروا ' + (cfg.rangeNoun || 'عنصرًا في المدى') + '.');
     return;
   }
   const from = abFrom[sid];
-  if (!from) { announce('اختاروا أولًا ' + (cfg.domainNoun || 'عنصرًا في المجال') + '، وبعد ذلك ' + (cfg.rangeNoun || 'عنصرًا في المجال المقابل') + '.'); return; }
+  if (!from) { announce('اختاروا أولًا ' + (cfg.domainNoun || 'عنصرًا في المجال') + '، وبعد ذلك ' + (cfg.rangeNoun || 'عنصرًا في المدى') + '.'); return; }
   const pair = side === 'r' ? [from.i, i] : [i, from.i];          // always [right, left]
   const k = st.arrows.findIndex(a => a[0] === pair[0] && a[1] === pair[1]);
   if (k === -1) st.arrows.push(pair); else st.arrows.splice(k, 1);
@@ -2014,7 +2014,7 @@ function abFlip(sid) {
   abFrom[sid] = undefined;
   abPaint(sid);
   const dom = abDomainSide(sid);
-  if (cfg.sideNames) announce('انعكس الاتجاه. المجال: ' + cfg.sideNames[dom] + '، المجال المقابل: ' + cfg.sideNames[dom === 'd' ? 'r' : 'd'] + '.');
+  if (cfg.sideNames) announce('انعكس الاتجاه. المجال: ' + cfg.sideNames[dom] + '، المدى: ' + cfg.sideNames[dom === 'd' ? 'r' : 'd'] + '.');
   try { scheduleResumeSave(); } catch (e) {}
 }
 
@@ -2095,7 +2095,7 @@ const S24_WHY = ['تلائم كل قيمة لـ <bdi>x</bdi> في الرسم ا�
                  'هناك في الرسم البياني البرتقالي قيم لـ <bdi>x</bdi> تلائمها قيمتان لـ <bdi>y</bdi>، ولذلك هو لا يمثّل دالة.'];
 const S43_YES = ['verbal', 'arrowsOk', 'graphZig'], S43_NO = ['arrowsBad', 'graphV', 'table'];
 const S49_WHY = ['رقم الطلب <bdi>214</bdi> ظهر مرتين مع زمنَي توصيل. استبدال رقم الطلب الخاطئ بـ <bdi>219</bdi> يُبقي لكل رقم طلب زمن توصيل واحدًا فقط، وبذلك تمثّل القائمة دالة.'];
-const S43_WHY = ['نفحص المجال في كل تمثيل: هل لكل عنصر في المجال عنصر واحد فقط ملائم في المجال المقابل؟'];
+const S43_WHY = ['نفحص المجال في كل تمثيل: هل لكل عنصر في المجال عنصر واحد فقط ملائم في المدى؟'];
 const DDC = {
   s24: {
     items: ['blue', 'orange'],
