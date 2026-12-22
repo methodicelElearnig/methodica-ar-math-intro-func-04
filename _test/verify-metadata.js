@@ -304,7 +304,11 @@ for (const part of PARTS) {
   eq('R6', Object.keys(SQ).map(Number).sort((a, b) => a - b), Object.keys(M.Q).map(Number).sort((a, b) => a - b), `${part}: XAPI_SCREEN_Q has exactly the question screens`);
   const G = cfg.XAPI_PART_GATE;
   ok('R6', G && (G.by === 'items' || G.by === 'questions') && G.of > 0 && G.need >= 0 && G.need <= G.of, `${part}: XAPI_PART_GATE is well-formed`);
-  if (G) eq('R6', G.of, G.by === 'items' ? evalItems.length : Object.keys(declared).length, `${part}: the gate counts every ${G.by === 'items' ? 'item' : 'question'}`);
+  /* G.items (21.12.26): the gate counts only the required items (03: 001–003; the harder extras are not scored) */
+  if (G && G.items) {
+    ok('R6', G.by === 'items' && G.items.length === G.of && G.items.every(it => evalItems.includes(it)), `${part}: the gate's required items are evaluated items, as many as it counts`);
+  } else if (G) eq('R6', G.of, G.by === 'items' ? evalItems.length : Object.keys(declared).length, `${part}: the gate counts every ${G.by === 'items' ? 'item' : 'question'}`);
+  if (cfg.XAPI_STOP) ok('R6', G && G.items && smap[cfg.XAPI_STOP.at] && smap[cfg.XAPI_STOP.at][0] === G.items[G.items.length - 1] && !Object.keys(smap).some(n => +n > cfg.XAPI_STOP.at && smap[n][0] === G.items[G.items.length - 1]), `${part}: XAPI_STOP is on the last required item's screen`);
   for (const n of Object.keys(M.Q)) {
     const spec = SQ[n], tag = `${part} S${n}`;
     if (!spec) continue;

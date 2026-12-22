@@ -39,7 +39,14 @@ var XAPI_EVAL_ITEMS = { '001': 1, '002': 1, '003': 1, '004': 1, '005': 1 };
 /* Items that are ONE progress question on screen: right only if every part is (its progress dot). */
 var XAPI_ITEM_ALL_CORRECT = { '001': 1, '004': 1, '005': 1 };
 /* The component result (unit owner, 29.11.26): see 22-scoring.js partGateResult(). */
-var XAPI_PART_GATE = { by: 'items', need: 3, of: 5 };   // nothing promised on screen: 60% of the five progress items
+/* Screen 45: "3 שאלות … ענו נכון על 2 שאלות ומעלה כדי להתקדם" — 2 of the 3 required items 001–003 (Monday
+   13819214880, 21.12.26; was 3 of all 5, "nothing promised on screen"). 004–005, the harder two after screen 50,
+   are reported and never scored (rule of 17.12: required questions only in score). Score = required items right ÷ 3. */
+var XAPI_PART_GATE = { by: 'items', need: 2, of: 3, items: ['001', '002', '003'] };
+/* Below 2 of 3, the forward move off screen 49 (the third required question) ends the component there:
+   'completed' success:false, and screens 50–54 are not shown (22-scoring.js XAPI_STOP). */
+var XAPI_STOP = { at: 49 };
+var PART_END_SCREENS = [49, PART_LAST];   // restoreEndedButton (20-xapi.js): 49 ends the part for a learner below the bar
 
 /* Screen -> how its Check becomes the catalogue's answers (22-scoring.js xapiReportScreen). Every string is
    the catalogue's, from metadata/methodica-math-intro-func-04-03.json. */
