@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =====================================================================
-   methodica-math-intro-func-04 — asset contract (guide §15.2 / §15.4 step 6).
+   methodica-ar-math-intro-func-04 — asset contract (guide §15.2 / §15.4 step 6).
    Static, no dependencies:   node _test/verify-assets.js [repoRoot]
    Exit code 1 on any failure. Every group was negative-tested by planting a fault (see README.md).
 
@@ -23,7 +23,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
-const UNIT = 'methodica-math-intro-func-04';
+const UNIT = 'methodica-ar-math-intro-func-04';
 const PARTS = [1, 2, 3, 4, 5, 6].map(n => `${UNIT}-0${n}`);
 
 let fails = 0, checks = 0;

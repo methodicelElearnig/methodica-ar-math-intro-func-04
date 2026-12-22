@@ -34,7 +34,7 @@ import { freePort, killOnExit } from './cdp.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BASE = resolve(process.argv[2] || join(HERE, '..'));
-const UNIT = 'methodica-math-intro-func-04';
+const UNIT = 'methodica-ar-math-intro-func-04';
 const PARTS = ['01', '02', '03', '04', '05', '06'];
 const CDN = 'https://lomdot.education.gov.il/metodica/720active/common/';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -79,7 +79,7 @@ const killEdge = await killOnExit(PORT);
 const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); let evs = [];
 ws.onmessage = m => { const x = JSON.parse(m.data); if (x.id && pend.has(x.id)) { const p = pend.get(x.id); pend.delete(x.id); x.error ? p.rej(new Error(JSON.stringify(x.error))) : p.res(x.result); } else if (x.method) evs.push(x); };
-const send = (m, p = {}) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method: m, params: p })); setTimeout(() => { if (pend.has(i)) { pend.delete(i); rej(new Error('timeout ' + m)); } }, 30000); });
+const send = (m, p = {}) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method: m, params: p })); setTimeout(() => { if (pend.has(i)) { pend.delete(i); rej(new Error('timeout ' + m)); } }, 30000).unref(); });
 const val = e => send('Runtime.evaluate', { expression: `(function(){ try { return (${e}); } catch (e) { return '__THREW__ ' + e.message; } })()`, returnByValue: true })
   .then(r => r.exceptionDetails ? '__THREW__ ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text) : r.result.value);
 const run = e => send('Runtime.evaluate', { expression: e, returnByValue: true }).then(r => { if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); });
@@ -207,6 +207,10 @@ for (const c of PARTS) {
   const net = nets[0] || '';
   ok(c, 'm: the net raises __resumeInFlight itself on a registration', /if \(\/\[\?&\]registration=\/\.test\(location\.search\)\) window\.__resumeInFlight = true;/.test(net));
   ok(c, 'm: the net keeps 800 ms and the 11000 ceiling', /setTimeout\(tick, 800\)/.test(net) && /< 11000\b/.test(net));
+  /* guide §9: the metadata file is fetched by script, so its address must carry the page's own ?v= */
+  const pv = (html.match(/script\.js\?v=(\w+)/) || [])[1];
+  const mf = (read(`${s}/script.js`).match(/XAPI_METADATA_FILE = '([^']+)'/) || [])[1];
+  ok(c, "q: XAPI_METADATA_FILE carries the page's ?v=", !!pv && mf === `../metadata/${s}.json?v=${pv}`, `${mf} vs v=${pv}`);
   for (const q of ['?slxapi=1&registration=abc', '']) {
     await nav(`${ORIGIN}raw/${s}/index.html${q}`);
     const on = await val('window.__resumeInFlight === true');

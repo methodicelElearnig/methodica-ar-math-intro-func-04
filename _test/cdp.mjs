@@ -2,7 +2,7 @@
 // headless Edge through the DevTools protocol. No npm dependencies (Node >= 22).
 // Ported from methodica-math-intro-func-02 _test/cdp.mjs (29.11.26), itself from methodica-math-ratio-03.
 // partPrefix(root) finds the part folders, so the same harness drives a tree from before the 1a rename
-// (methodica-intro-func-04-0N) and after it (methodica-math-intro-func-04-0N).
+// (methodica-intro-func-04-0N) and after it (methodica-ar-math-intro-func-04-0N).
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -12,12 +12,12 @@ import { tmpdir } from 'node:os';
 import { inflateSync } from 'node:zlib';
 
 export function partPrefix(root) {
-  for (const p of ['methodica-math-intro-func-04-', 'methodica-intro-func-04-']) if (existsSync(join(root, p + '01'))) return p;
+  for (const p of ['methodica-ar-math-intro-func-04-', 'methodica-intro-func-04-']) if (existsSync(join(root, p + '01'))) return p;
   throw new Error('no part folders under ' + root);
 }
 export const ALL_PARTS = ['01', '02', '03', '04', '05', '06'];
 // Both spellings of the key (before / after the 1a rename); the page reads the one its code names.
-export const CHARACTER_KEYS = ['methodica_math_intro_func_04_selectedCharacter', 'methodica_intro_func_04_selectedCharacter'];
+export const CHARACTER_KEYS = ['methodica_ar_math_intro_func_04_selectedCharacter', 'methodica_intro_func_04_selectedCharacter'];
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
@@ -74,7 +74,7 @@ export async function browser() {
   const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0; const pend = new Map(); const b = { evs: [] };
   ws.onmessage = m => { const x = JSON.parse(m.data); if (x.id && pend.has(x.id)) { const p = pend.get(x.id); pend.delete(x.id); x.error ? p.rej(new Error(JSON.stringify(x.error))) : p.res(x.result); } else if (x.method) b.evs.push(x); };
-  b.send = (m, p = {}) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method: m, params: p })); setTimeout(() => { if (pend.has(i)) { pend.delete(i); rej(new Error('timeout ' + m)); } }, 30000); });
+  b.send = (m, p = {}) => new Promise((res, rej) => { const i = ++id; pend.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method: m, params: p })); setTimeout(() => { if (pend.has(i)) { pend.delete(i); rej(new Error('timeout ' + m)); } }, 30000).unref(); });
   // ev throws on a page exception; evSafe returns {__err}.
   b.ev = e => b.send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true }).then(r => { if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || 'eval'); return r.result.value; });
   b.evSafe = e => b.send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true }).then(r => r.exceptionDetails ? { __err: r.exceptionDetails.exception?.description || r.exceptionDetails.text } : r.result.value);

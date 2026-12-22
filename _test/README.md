@@ -1,4 +1,4 @@
-# _test — checks for methodica-math-intro-func-04 (never shipped)
+# _test — checks for methodica-ar-math-intro-func-04 (never shipped)
 
 Node ≥ 22, no npm dependencies. The browser scripts drive headless Microsoft Edge at
 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe` over the DevTools protocol and serve the tree under

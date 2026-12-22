@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =====================================================================
-   methodica-math-intro-func-04 — the catalogue contract
+   methodica-ar-math-intro-func-04 — the catalogue contract
    NOT DEPLOYED. Dev tooling only. Static, no dependencies:
 
        node _test/verify-metadata.js          (exit 1 on any failure)
@@ -33,8 +33,8 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
-const UNIT = 'methodica-math-intro-func-04';
-const PREFIX = 'https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/';
+const UNIT = 'methodica-ar-math-intro-func-04';
+const PREFIX = 'https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/';
 const PARTS = [1, 2, 3, 4, 5, 6].map(n => `${UNIT}-0${n}`);
 /* as delivered; 05 and 06 (the two שאלת שיא) both carry order 5 — see CATALOGUE-MAP.md, Proposals for Kata */
 const ORDERS = [1, 2, 3, 4, 5, 5];
@@ -294,7 +294,8 @@ for (const part of PARTS) {
 
   /* R6: the part's reporting config against the map and the catalogue (phase 4) */
   const cfg = partConfig(part);
-  eq('R6', cfg.XAPI_METADATA_FILE, `../metadata/${part}.json`, `${part}: XAPI_METADATA_FILE`);
+  const pageV = (read(`${part}/index.html`).match(/script\.js\?v=([\w]+)/) || [])[1];
+  eq('R6', cfg.XAPI_METADATA_FILE, `../metadata/${part}.json?v=${pageV}`, `${part}: XAPI_METADATA_FILE, with the page's ?v= (guide §9)`);
   const s2s = cfg.SCREEN_TO_SUBCONTENT || {};
   eq('R6', Object.keys(s2s).map(Number).sort((a, b) => a - b), keys, `${part}: SCREEN_TO_SUBCONTENT has exactly the map's screens`);
   keys.forEach(n => eq('R6', s2s[n], smap[n], `${part}: SCREEN_TO_SUBCONTENT[${n}] is the map's`));

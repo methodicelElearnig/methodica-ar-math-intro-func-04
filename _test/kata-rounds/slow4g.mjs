@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const DATE = process.argv[2] || '1129';
-const COMP = 'https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/methodica-math-intro-func-04-01/';
+const COMP = 'https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-01/';
 const TOOL = 'C:/Users/Vadim/OneDrive - methodic.co.il/Projects_ACTIVE/MOE/720/2026/Tools/full-kata-link/New-KataLaunchLinks.ps1';
 const csv = join(mkdtempSync(join(tmpdir(), 's4-')), 'links.csv');
 execFileSync('pwsh', ['-NoProfile', '-File', TOOL, '-ComponentId', COMP, '-StudentId', `VADIM-QA-IF04-HE01-S4G-${DATE}`, '-OutFile', csv], { stdio: 'ignore' });

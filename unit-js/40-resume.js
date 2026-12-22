@@ -137,11 +137,11 @@ function emptyUnitState() {
    in the document, so they are listed here for ?resetState to clear their localStorage mirrors
    too: otherwise a reset document sits beside a stale cache and the scores come back from a
    previous attempt. */
-var UI_CHARACTER_KEY = 'methodica_math_intro_func_04_selectedCharacter';
+var UI_CHARACTER_KEY = 'methodica_ar_math_intro_func_04_selectedCharacter';
 /* One verdict key per component (D-12; func-02's pattern): written by the end-of-part routine in
    70-screens.js, listed here so ?resetState clears their localStorage mirrors too. */
-function partResultKey(slug) { return 'methodica_math_intro_func_04_' + String(slug || currentPartSlug()).slice(-2) + '_result'; }
-var RESULT_KEYS      = ['01', '02', '03', '04', '05', '06'].map(function (n) { return partResultKey('methodica-math-intro-func-04-' + n); });
+function partResultKey(slug) { return 'methodica_ar_math_intro_func_04_' + String(slug || currentPartSlug()).slice(-2) + '_result'; }
+var RESULT_KEYS      = ['01', '02', '03', '04', '05', '06'].map(function (n) { return partResultKey('methodica-ar-math-intro-func-04-' + n); });
 
 /* One-step migration only (v5 → v6), mechanical and jsdom-testable. A current-version document
    comes back as is; any other version → null (discarded). */
@@ -477,7 +477,7 @@ function sendCompletedOnce(ledger, key, objectType, result, opts) {
 
    ⚠️ NAV_EDGE_KEY must carry the unit slug. Two units sharing this key share a ledger and
    silently suppress each other's reports. */
-var NAV_EDGE_KEY = 'lomda_nav_edges::methodica-math-intro-func-04';
+var NAV_EDGE_KEY = 'lomda_nav_edges::methodica-ar-math-intro-func-04';
 
 function _readEdges() {
   try {

@@ -22,7 +22,7 @@
 
 .NOTES
     Copied 29.11.26 from methodica-math-intro-func-02 (itself func-01 / liquid-uses-01 / percent-07 / ratio-01).
-    methodica-math-intro-func-04 ships metadata/, unit-js/, unit-css/ and unit-assets/ (fonts, images,
+    methodica-ar-math-intro-func-04 ships metadata/, unit-js/, unit-css/ and unit-assets/ (fonts, images,
     clips, narration). A component folder ships index.html and script.js only: everything else of a part
     is shared. Never shipped: index_dev.html, _test/, docs-and-tools/, the root index.html (§5.2).
 #>
@@ -56,7 +56,7 @@ $UnitDirs = @{
 # Inside a component folder: index.html, plus everything under css/, js/ and assets/ (docs/ never ships).
 $ComponentFiles = @('index.html', 'script.js')
 $ComponentDirs  = @()
-$ComponentGlob  = 'methodica-math-intro-func-04-[0-9][0-9]'
+$ComponentGlob  = 'methodica-ar-math-intro-func-04-[0-9][0-9]'
 
 # ── Hygiene: if any of these turn up INSIDE a package, it is unsafe to upload ──
 $SecretPatterns = @('*key*', '*.ps1', '*.log', '*.py', '*.pptx', '*.xlf', '*.xlsx', 'index_dev.html', 'nav_dev.html', 'README.md', 'CLAUDE.md', 'decisions.md', 'asset-corrections.md', '.git*', '_*')
