@@ -3,7 +3,7 @@
 // Ported from methodica-math-intro-func-02 _test/cdp.mjs (29.11.26), itself from methodica-math-ratio-03.
 // partPrefix(root) finds the part folders, so the same harness drives a tree from before the 1a rename
 // (methodica-intro-func-04-0N) and after it (methodica-math-intro-func-04-0N).
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -46,14 +46,31 @@ export async function serve(root) {
   return { base: `http://127.0.0.1:${srv.address().port}/sub/`, port: srv.address().port, notFound, hits, close: () => srv.close() };
 }
 
+// A free port from the system. A random one can belong to a browser of another test run on this machine,
+// and the DevTools connection would then drive that browser instead of ours.
+export const freePort = () => new Promise((res, rej) => { const s = createServer(); s.once('error', rej); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
+// Close the browser on `port`, which this process started, also when a script throws. Edge hands over to a new
+// process while it starts, so the spawned pid is not the browser's: the browser itself is asked for its pid.
+export async function killOnExit(port) {
+  const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+  const ws = new WebSocket(webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
+  const pid = await new Promise(r => { ws.onmessage = m => r(JSON.parse(m.data).result.processInfo.find(p => p.type === 'browser').id); ws.send('{"id":1,"method":"SystemInfo.getProcessInfo"}'); });
+  ws.close();
+  let done = false;
+  const kill = () => { if (done) return; done = true; spawnSync('taskkill', ['/T', '/F', '/PID', String(pid)], { stdio: 'ignore' }); };
+  process.on('exit', kill);
+  return kill;
+}
+
 export async function browser() {
-  const PORT = 9000 + Math.floor(Math.random() * 900);
-  const proc = spawn(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
+  const PORT = await freePort();
+  spawn(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
     '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=' + PORT,
     '--user-data-dir=' + join(tmpdir(), 'ehp' + PORT), '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
   let page = null;
   for (let i = 0; i < 50 && !page; i++) { await sleep(300); try { page = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find(t => t.type === 'page'); } catch {} }
   if (!page) throw new Error('Edge did not start');
+  const kill = await killOnExit(PORT);
   const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0; const pend = new Map(); const b = { evs: [] };
   ws.onmessage = m => { const x = JSON.parse(m.data); if (x.id && pend.has(x.id)) { const p = pend.get(x.id); pend.delete(x.id); x.error ? p.rej(new Error(JSON.stringify(x.error))) : p.res(x.result); } else if (x.method) b.evs.push(x); };
@@ -63,7 +80,7 @@ export async function browser() {
   b.evSafe = e => b.send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true }).then(r => r.exceptionDetails ? { __err: r.exceptionDetails.exception?.description || r.exceptionDetails.text } : r.result.value);
   b.nav = async (url, after = 2500) => { await b.send('Page.navigate', { url }); await sleep(after); };
   b.shot = async () => Buffer.from((await b.send('Page.captureScreenshot', { format: 'png' })).data, 'base64');
-  b.close = () => { try { ws.close(); } catch {} proc.kill(); };
+  b.close = () => { try { ws.close(); } catch {} kill(); };
   await b.send('Runtime.enable'); await b.send('Log.enable'); await b.send('Page.enable'); await b.send('Network.enable');
   await b.send('Network.setCacheDisabled', { cacheDisabled: true });
   await b.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
