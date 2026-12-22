@@ -113,8 +113,13 @@ if ($Status -or $Publish) { $LogFile = Join-Path $PSScriptRoot 'publish-metadata
 # Take this from the unit's own DEPLOY.md deploy target. No trailing slash.
 $ContentBaseUrl = 'https://lomdot.education.gov.il/metodica/720/math/intro-func/04'   # methodica-math-intro-func-04 (29.11.26): the CDN folder phase 8 uploads to. Nothing is served there yet
 # Title language key: wraps a string title into the API object, e.g.
-#   "מדידת מסה" -> { "Hebrew": "מדידת מסה" }. Change only for non-Hebrew content.
-$TitleLangKey = 'Hebrew'
+#   "מדידת מסה" -> { "he": "מדידת מסה" }. Change only for non-Hebrew content.
+$TitleLangKey = 'he'   # KATA-API.md rule 2026-10-19: the UI reads only the ISO codes he / ar (was 'Hebrew' until 2026-12-21)
+# 2026-12-21 (Monday 13683029882): the unit's ARABIC title, '' while the unit has no Arabic components. A PATCH
+# replaces `title` (verified 16.12), so the body must carry the WHOLE object: once an Arabic twin adds an 'ar' title in
+# Kata, set it here, or a send deletes it. Kata held { he } only on 21.12.26. The legacy 'Hebrew' key is NOT sent: MOE
+# removed it from every unit on 16.12 (Monday 13673756658; the standard takes only he / ar / en). 40 characters or fewer.
+$UnitTitleAr = ''
 # ⚠️ NO LONGER SENT (2026-09-09). v2.5 §2.6 renamed the v2.4 component field
 # `manufacture` to the unit field `manufacturer` and retyped it as the ministry's
 # supplier number. It is moot either way, because KATA derives the value itself
@@ -456,9 +461,11 @@ function New-UnitBody {
     # it, but POSTing it is rejected: HTTP 422 "a standard unit must not have a
     # subTopic" (observed 2026-09-09 on this unit's first create). KATA derives it
     # from learningObjective for kind="standard" units. Do not add it back.
+    $unitTitle = [ordered]@{ $TitleLangKey = $Unit.title }
+    if ($UnitTitleAr) { $unitTitle['ar'] = $UnitTitleAr }
     return [ordered]@{
         uniqueKey         = $unitKey
-        title             = [ordered]@{ $TitleLangKey = $Unit.title }
+        title             = $unitTitle
         learningObjective = $Unit.learningObjective
         targetSectors     = @($Unit.targetSectors)
         targetAudience    = $Unit.targetAudience

@@ -2709,6 +2709,8 @@ function advanceScreen() {
   if (GMQ['s' + currentScreen] && !gmState['s' + currentScreen]) return;
   // screen 73 always ends the unit here ("סיימתי", producer 2026-11-26 — no branch to -06)
   if (currentScreen === 73) { finishUnit(); return; }
+  // a mid-component stop (XAPI_STOP, 22-scoring.js; 03 at 49): below the promised bar the component ends HERE
+  if (!_restoring && typeof stopBlocks === 'function' && stopBlocks(currentScreen)) { reportPartEnd(); return; }
   goTo(ROUTE_NEXT[currentScreen] != null ? ROUTE_NEXT[currentScreen] : neighbourScreen(1));
 }
 
@@ -2965,8 +2967,15 @@ function restoreScreenUI(n) {
    advanceScreen()'s gates run first; this wrapper turns an out-of-range navigation into a
    component handover. */
 function lastScreenButton() {
-  return document.getElementById('s' + PART_LAST + '-check') ||
-         document.getElementById('s' + PART_LAST + '-continue');
+  var n = PART_LAST;
+  /* The stop screen (XAPI_STOP, 22-scoring.js) is a second, earlier end — but only for a learner below the
+     bar: for one who passed it is an ordinary question screen (null: restoreEndedButton leaves it live). */
+  if (typeof stopScreen === 'function' && stopScreen() && currentScreen === stopScreen()) {
+    if (!stopFailed()) return null;
+    n = currentScreen;
+  }
+  return document.getElementById('s' + n + '-check') ||
+         document.getElementById('s' + n + '-continue');
 }
 
 /* The one end-of-part report (func-02 xapiEndPart, without its PartNav hop): the component

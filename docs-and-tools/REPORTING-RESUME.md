@@ -67,9 +67,9 @@ one `requested` for the screen's question (the spec's `hint`, else its first).
 
 | Part | `success` | `score.scaled` |
 |---|---|---|
-| 01 | always `true` (nothing promised) | right ÷ 10 questions |
+| 01 | ≥ 6 of 10 questions (nothing promised: 60 %; MOE Monday 13752742635, 21.12.26 — was always `true`) | right ÷ 10 questions |
 | 02 | ≥ 4 of 5 progress items (screen 37: "צריך לענות נכון על 4 שאלות לפחות") | items right ÷ 5 |
-| 03 | ≥ 3 of 5 progress items (60 %) | items right ÷ 5 |
+| 03 | ≥ 2 of the 3 required items 001–003 (screen 45: "ענו נכון על 2 שאלות ומעלה"; MOE Monday 13819214880, 21.12.26 — was 3 of 5). Below it the component ends on screen 49 (`XAPI_STOP`): 50–54 not shown | required items right ÷ 3 (004–005 reported, not scored) |
 | 04 | ≥ 3 of 4 progress items (60 %) | items right ÷ 4 |
 | 05 | ≥ 4 of 5 sections (screen 65: "עליכם להצליח ב-4 לפחות") | sections right ÷ 5 |
 | 06 | ≥ 3 of 4 sections (screen 75: "עליכם להצליח ב-3 לפחות") | sections right ÷ 4 |
@@ -152,6 +152,12 @@ components, a fresh pseudonymous learner per round. Full record: `deployments/20
 | `check-responses.py --coverage` (runbook §3) | 108 answered; **44/44 correct answers equal Kata's `correctXapiResponsesPattern`**; 0 unknown ids; every question answered; every component `completed` once |
 | `Check-Unit720.ps1` (MOE's metadata check) | critical 0, high 0, medium 0; low 1 (05 and 06 share the title "שאלת שיא"), review 1 (multi-select click order — answered: reverse clicks match) |
 | Slow 4G, part 01 (`slow4g.mjs`) | library at 596 ms, before any image; cover held 7.5 s, dropped on the restored screen 9; picker never visible; no lazy image at load |
+
+## 21.12.26 — MOE Monday fixes
+
+> In the Arabic unit: ported 22.12.26. The three text fixes are Hebrew typos; the Arabic wording never had them.
+
+Gates of 01 and 03 (table above), the unit title key in `send-metadata.ps1` ({he}), and three text fixes: "הגיע הזמן" (01 hub), "אם מדובר בפונקציה" (the pocket table in all six parts and 01 screen 7), "אם לא הצלחתם" (05/06 openings). Checks: `_test/stop.mjs` (new, 35/35; 11 failures on `main`), statement-flow 583/583, verify-metadata 1108/1108, write-guard 115/115, verify-assets 465/465. Record: `QA/2026-12-21_lane3-intro-func-04/STATUS.md` (2026 folder).
 
 ## Open
 

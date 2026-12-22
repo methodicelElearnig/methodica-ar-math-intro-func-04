@@ -178,13 +178,22 @@ function reportHint(sid) {
      { by: 'items',     need: k, of: n }   k of the n progress items right (an item is right only if every
                                            question in it is — XAPI_ITEM_ALL_CORRECT, as its progress dot)
      { by: 'questions', need: k, of: n }   k of the n catalogue questions right
-   score.scaled = right ÷ n, success = right ≥ k. An unanswered question counts as wrong. Component 01
-   promises nothing: need 0, so it always passes and its score is the share. */
+   score.scaled = right ÷ n, success = right ≥ k. An unanswered question counts as wrong.
+   Optional `items: ['001', …]`: only those items count (21.12.26, the required questions of a part that
+   promises "k of n" and then shows harder extras: the extras are reported, never scored —
+   QA/2026-12-17 rule "required questions only in score").
+   Component 01 promises nothing: 60 % of its 10 questions (MOE 22.11 score basis; Monday 13752742635,
+   21.12.26 — was need 0, which passed a learner with nothing right). */
+function partGateItems() {
+  var g = (typeof XAPI_PART_GATE !== 'undefined') ? XAPI_PART_GATE : null;
+  if (g && g.items) return g.items.slice();
+  return (typeof XAPI_EVAL_ITEMS !== 'undefined') ? Object.keys(XAPI_EVAL_ITEMS) : [];
+}
 function partGateResult() {
   var g = (typeof XAPI_PART_GATE !== 'undefined') ? XAPI_PART_GATE : null;
   if (!g || !g.of) return null;
   var right = 0;
-  var items = (typeof XAPI_EVAL_ITEMS !== 'undefined') ? Object.keys(XAPI_EVAL_ITEMS) : [];
+  var items = partGateItems();
   if (g.by === 'items') {
     items.forEach(function (it) { var r = itemResultFor(it); if (r && r.success) right++; });
   } else {
@@ -192,3 +201,32 @@ function partGateResult() {
   }
   return { success: right >= g.need, score: { scaled: Math.min(1, right / g.of) } };
 }
+
+/* ═══════════════════ A mid-component stop (XAPI_STOP, 21.12.26) ═══════════════════
+   A part that promises "k of n questions to go on" and then shows harder extras declares
+     XAPI_STOP = { at: <the last required question's screen> }
+   with XAPI_PART_GATE.items = the required items. Below k, the learner's forward move off that screen
+   (advanceScreen: the button and the arrow key, 70-screens.js) ends the component THERE — the component
+   'completed' with success:false and the score over the required items (reportPartEnd) — and the
+   praise screen and the extras are not shown (Monday 13819214880, 04-03; the same rule as
+   read-visual-rep-02-03, 17.12). The part lists the screen in PART_END_SCREENS so restoreEndedButton
+   re-disables its button after a reload. FAILS OPEN: every question of every required item must have a
+   recorded result before the verdict counts. Only 03 declares one. */
+function stopScreen() {
+  return (typeof XAPI_STOP !== 'undefined' && XAPI_STOP && XAPI_STOP.at) ? XAPI_STOP.at : null;
+}
+function stopFailed() {
+  if (!stopScreen()) return false;
+  var items = partGateItems();
+  var complete = items.length > 0 && items.every(function (it) {
+    var n = itemQuestionCount(it);
+    var seen = Object.keys(XAPI_Q_RESULTS).filter(function (k) {
+      return k.split('/')[0] === it && typeof XAPI_Q_RESULTS[k] === 'boolean';
+    }).length;
+    return n > 0 && seen >= n;
+  });
+  if (!complete) return false;
+  var r = partGateResult();
+  return !!r && r.success === false;
+}
+function stopBlocks(n) { return n === stopScreen() && stopFailed(); }

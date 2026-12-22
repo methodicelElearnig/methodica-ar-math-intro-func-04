@@ -30,7 +30,7 @@ for (const p of Object.keys(ORDER)) {
 mkdirSync(HERE, { recursive: true });
 for (const p of Object.keys(ORDER)) for (const mode of ['C', 'W']) {
   const ans = mode === 'C' ? 'right' : 'wrong';
-  const expect = mode === 'C' ? 'true 1' : (p === '01' ? 'true 0' : 'false 0');
+  const expect = mode === 'C' ? 'true 1' : 'false 0';   // 21.12.26: 01 now needs 6 of 10 (was 'true 0')
   const L = [`# comp ${ID}methodica-math-intro-func-04-${p}/`, `# student VADIM-QA-IF04-HE${p}-${mode}-${DATE}`, `# expect ${expect}`,
     `@wait 1500`, DRIVER, `@expect window.XAPI_USING_G === true && window.XAPI_DISABLED !== true && DEV_NAV === false && !!new URLSearchParams(location.search).get('registration')`,
     `@expect window.METADATA && window.METADATA.id === XAPI_COMP_ID`, `@print typeof stateLastResult720 === 'function' ? stateLastResult720() : null`];

@@ -47,7 +47,7 @@ var SCREEN_TO_SUBCONTENT = {
 /* Items that carry a code-graded question. */
 var XAPI_EVAL_ITEMS = { '005': 1, '006': 1, '007': 1, '008': 1, '012': 1 };
 /* The component result (unit owner, 29.11.26): see 22-scoring.js partGateResult(). */
-var XAPI_PART_GATE = { by: 'questions', need: 0, of: 10 };   // nothing promised on screen: always passes; score = right ÷ 10
+var XAPI_PART_GATE = { by: 'questions', need: 6, of: 10 };   // nothing promised on screen: 60 % of the 10 questions (MOE 22.11 basis; Monday 13752742635, 21.12.26 — was need 0, always passed); score = right ÷ 10
 /* The documents hub: a branch's closing screen returns FORWARD to screen 8 (20-xapi.js _xapiIsBackward). */
 var XAPI_FORWARD_EDGES = { 12: 8, 16: 8, 21: 8 };
 
