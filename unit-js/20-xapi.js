@@ -296,13 +296,13 @@ var XAPI_SEP_LIST = '[,]', XAPI_SEP_PAIR = '[.]';
 var _XAPI_DELIMS = /\[,\]|\[\.\]|\[:\]/g;
 /* Invisible direction / width marks (LRM, RLM, ALM, ZWSP, embeddings, isolates, BOM): never part
    of an answer, and Kata's patterns have none. */
-var _XAPI_INVISIBLE = /[​‎‏؜‪-‮⁦-⁩﻿]/g;
+var _XAPI_INVISIBLE = /[\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g;
 
 /* lookup key only */
 function _xapiNorm(s) {
   s = String(s == null ? '' : s).replace(_XAPI_INVISIBLE, '');
   if (s.normalize) s = s.normalize('NFC');
-  return s.replace(/[׳’ʼ]/g, "'").replace(/\s+/g, ' ').trim();
+  return s.replace(/[\u05f3\u2019\u02bc]/g, "'").replace(/\s+/g, ' ').trim();
 }
 /* emitted free text: no quote folding; the delimiters cannot be escaped in xAPI, so they are blanked */
 function _xapiFree(s) {

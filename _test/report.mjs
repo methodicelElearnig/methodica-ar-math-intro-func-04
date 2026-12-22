@@ -53,7 +53,7 @@ for (const p of PARTS) {
   ok(p, gate.empty === true, 'submit disabled with nothing filled');
   ok(p, gate.typeOnly === true, 'submit still disabled with only the type');
   ok(p, gate.both === false, 'submit enabled once type and text are filled');
-  ok(p, gate.hidden === 'unclear' && /משהו לא ברור לי/.test(gate.label), 'an option writes the hidden input and the visible label', gate);
+  ok(p, gate.hidden === 'unclear' && /هناك شيء لا أفهمه/.test(gate.label) && !/[\u0590-\u05ff]/.test(gate.label), 'an option writes the hidden input and the visible Arabic label', gate);
 
   /* abandonment confirm */
   const conf = await B.ev(`(() => { tryCloseReportModal(); const r = { confirm: !document.getElementById('report-confirm-modal').hidden,

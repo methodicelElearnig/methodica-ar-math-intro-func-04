@@ -36,6 +36,7 @@
   requestAnimationFrame(scaleApp);
   setTimeout(scaleApp, 300);
 
+  try { initArabicDigits(); }  catch (e) { console.error('[boot] initArabicDigits', e); }   // 18-numeric-input.js
   try { initReportModal(); }   catch (e) { console.error('[boot] initReportModal', e); }
   try { initImgZoomEscape(); } catch (e) { console.error('[boot] initImgZoomEscape', e); }
   initDevBridge();
