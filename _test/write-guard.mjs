@@ -30,6 +30,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, extname, normalize, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { freePort, killOnExit } from './cdp.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BASE = resolve(process.argv[2] || join(HERE, '..'));
@@ -67,13 +68,14 @@ const srv = createServer(async (req, res) => {
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const ORIGIN = `http://127.0.0.1:${srv.address().port}/`;
 
-const PORT = 9000 + Math.floor(Math.random() * 900);
-const proc = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--disable-gpu', '--mute-audio',
+const PORT = await freePort();
+spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--disable-gpu', '--mute-audio',
   '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=' + PORT, '--user-data-dir=' + join(tmpdir(), 'ewg' + PORT),
   '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let page = null;
 for (let i = 0; i < 50 && !page; i++) { await sleep(300); try { page = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find(t => t.type === 'page'); } catch {} }
+const killEdge = await killOnExit(PORT);
 const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = new Map(); let evs = [];
 ws.onmessage = m => { const x = JSON.parse(m.data); if (x.id && pend.has(x.id)) { const p = pend.get(x.id); pend.delete(x.id); x.error ? p.rej(new Error(JSON.stringify(x.error))) : p.res(x.result); } else if (x.method) evs.push(x); };
@@ -256,6 +258,6 @@ for (const c of PARTS) {
   }
 }
 
-ws.close(); proc.kill(); srv.close();
+ws.close(); killEdge(); srv.close();
 console.log(`\nwrite-guard (${BASE}): ${pass} passed, ${failures.length} failed`);
 if (failures.length) { console.log(failures.join('\n')); process.exitCode = 1; }

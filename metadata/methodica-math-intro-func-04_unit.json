@@ -3,7 +3,10 @@
   "title": "نظرة نقدية إلى التمثيلات",
   "subTopic": "MOE.MATH.G8.ALG.INTRO-FUNC.ITF",
   "learningObjective": "MOE.MATH.G8.ALG.INTRO-FUNC.ITF.CRIT-DEF",
-  "targetSectors": ["state-general", "state-religious"],
+  "targetSectors": [
+    "state-general",
+    "state-religious"
+  ],
   "targetAudience": "general",
-  "manufacturer": "מתודיקה"
+  "manufacturer": "310"
 }

@@ -10,8 +10,12 @@
   "masteryLevel": null,
   "order": 5,
   "depthLevel": "core-curriculum-basic",
-  "cognitiveLevels": ["interpretation-and-reasoning"],
-  "languages": ["Arabic"],
+  "cognitiveLevels": [
+    "interpretation-and-reasoning"
+  ],
+  "languages": [
+    "Arabic"
+  ],
   "skills": [],
   "estimatedTimeInMinutes": 10,
   "createdAt": "2026-11-29T19:06:14.709938Z",
@@ -42,24 +46,9 @@
             "الصف 5 (التذكرة 4419)",
             "سليمة"
           ],
-          "correctAnswers": ["4417"],
-          "xapiInteractionComponents": {
-            "choices": [
-              {"id": "4415", "description": "4415"},
-              {"id": "4416", "description": "4416"},
-              {"id": "4417", "description": "4417"},
-              {"id": "4418", "description": "4418"},
-              {"id": "4419", "description": "4419"},
-              {"id": "الصف 3 (التذكرة 4415)", "description": "الصف 3 (التذكرة 4415)"},
-              {"id": "الصف 12 (التذكرة 4416)", "description": "الصف 12 (التذكرة 4416)"},
-              {"id": "الصف 8 (التذكرة 4417)", "description": "الصف 8 (التذكرة 4417)"},
-              {"id": "الصف 12 (التذكرة 4418)", "description": "الصف 12 (التذكرة 4418)"},
-              {"id": "الصف 21 (التذكرة 4417)", "description": "الصف 21 (التذكرة 4417)"},
-              {"id": "الصف 5 (التذكرة 4419)", "description": "الصف 5 (التذكرة 4419)"},
-              {"id": "سليمة", "description": "سليمة"}
-            ]
-          },
-          "correctXapiResponsesPattern": ["4417"]
+          "correctAnswers": [
+            "4417"
+          ]
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/methodica-math-intro-func-04-05/methodica-math-intro-func-04-05-001/q2",
@@ -71,39 +60,33 @@
             "المواقع سليمة، لأن كل تذكرة مخصَّصة لصف واحد على الأقل",
             "المواقع سليمة، فمن الممكن أن يكون لعدة تذاكر الصف نفسه"
           ],
-          "correctAnswers": ["المواقع غير سليمة، لأن هناك تذاكر مخصَّصة لصفّين"],
-          "xapiInteractionComponents": {
-            "choices": [
-              {"id": "المواقع غير سليمة، لأن هناك تذاكر أكثر في الصف 2", "description": "المواقع غير سليمة، لأن هناك تذاكر أكثر في الصف 2"},
-              {"id": "المواقع غير سليمة، لأن هناك تذاكر مخصَّصة لصفّين", "description": "المواقع غير سليمة، لأن هناك تذاكر مخصَّصة لصفّين"},
-              {"id": "المواقع سليمة، لأن كل تذكرة مخصَّصة لصف واحد على الأقل", "description": "المواقع سليمة، لأن كل تذكرة مخصَّصة لصف واحد على الأقل"},
-              {"id": "المواقع سليمة، فمن الممكن أن يكون لعدة تذاكر الصف نفسه", "description": "المواقع سليمة، فمن الممكن أن يكون لعدة تذاكر الصف نفسه"}
-            ]
-          },
-          "correctXapiResponsesPattern": ["المواقع غير سليمة، لأن هناك تذاكر مخصَّصة لصفّين"]
+          "correctAnswers": [
+            "المواقع غير سليمة، لأن هناك تذاكر مخصَّصة لصفّين"
+          ]
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/methodica-math-intro-func-04-05/methodica-math-intro-func-04-05-001/q3",
           "questionType": "choice",
           "questionText": "ج. أيّ معادلة تمثّل دالة المواقع للصف 1؟",
-          "answers": ["x = 1", "y = 1"],
-          "correctAnswers": ["y = 1"],
-          "xapiInteractionComponents": {
-            "choices": [
-              {"id": "x = 1", "description": "x = 1"},
-              {"id": "y = 1", "description": "y = 1"}
-            ]
-          },
-          "correctXapiResponsesPattern": ["y = 1"]
+          "answers": [
+            "x = 1",
+            "y = 1"
+          ],
+          "correctAnswers": [
+            "y = 1"
+          ]
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/methodica-math-intro-func-04-05/methodica-math-intro-func-04-05-001/q4",
           "questionType": "true-false",
           "questionText": "حتى الآن فحصتم الملائمة «تذكرة ← صف». اكتشفتم أن الاتجاه انقلب في نموذج الموافقة النهائية، والملائمة الآن هي «صف ← تذكرة». د. هل ما زلنا أمام دالة؟",
-          "answers": ["true", "false"],
-          "correctAnswers": ["false"],
-          "xapiInteractionComponents": null,
-          "correctXapiResponsesPattern": ["false"]
+          "answers": [
+            "true",
+            "false"
+          ],
+          "correctAnswers": [
+            "false"
+          ]
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/methodica-math-intro-func-04-05/methodica-math-intro-func-04-05-001/q5",
@@ -111,16 +94,15 @@
           "questionText": "هـ. وصلكم من الفريق رسمان بيانيان. أيّهما لا يمكن أن يصف عدد الأشخاص في المجمّع؟ اضغطوا على الرسم البياني والشرح الملائمَين.",
           "answers": null,
           "correctAnswers": [
-            {"stepId": "الرسم البياني", "response": "الرسم البياني ب"},
-            {"stepId": "الشرح", "response": "هناك ساعة سُجّل فيها في المجمّع عددان مختلفان من الأشخاص"}
-          ],
-          "xapiInteractionComponents": {
-            "steps": [
-              {"id": "الرسم البياني", "description": null},
-              {"id": "الشرح", "description": null}
-            ]
-          },
-          "correctXapiResponsesPattern": ["الرسم البياني[.]الرسم البياني ب[,]الشرح[.]هناك ساعة سُجّل فيها في المجمّع عددان مختلفان من الأشخاص"]
+            {
+              "stepId": "الرسم البياني",
+              "response": "الرسم البياني ب"
+            },
+            {
+              "stepId": "الشرح",
+              "response": "هناك ساعة سُجّل فيها في المجمّع عددان مختلفان من الأشخاص"
+            }
+          ]
         }
       ]
     }
