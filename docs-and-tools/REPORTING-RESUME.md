@@ -1,5 +1,7 @@
 # Reporting and resume — methodica-math-intro-func-04
 
+> Written for the Hebrew unit; the Arabic twin behaves the same. Its own ids, folders and state are in `../CLAUDE.md`.
+
 Method: `Documentation/reporting-and-resume/ADDING-REPORTING-AND-RESUME.md` (the guide) and
 `BOOT-AND-RESUME-HARDENING-2026-11-03.md`. Donor: **methodica-math-intro-func-02** (finished 17.11.26), with
 `methodica-math-ratio-01` for the `70-screens.js` layout this unit shares.

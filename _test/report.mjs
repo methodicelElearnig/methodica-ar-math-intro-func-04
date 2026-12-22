@@ -74,9 +74,9 @@ for (const p of PARTS) {
   ok(p, /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(sent.url || ''), 'the form endpoint', sent.url);
   ok(p, sent.mode === 'no-cors' && sent.isUSP, 'no-cors, URLSearchParams body', sent);
   const F = sent.fields || {};
-  ok(p, F['entry.1933069481'] === 'methodica-math-intro-func-04', 'unit slug', F['entry.1933069481']);
-  ok(p, F['entry.2070680092'] === slug.replace(PREFIX, 'methodica-math-intro-func-04-'), 'component slug', F['entry.2070680092']);
-  ok(p, F['entry.1555704258'] === `methodica-math-intro-func-04-${p}-${item[0]}` && F['entry.1671046914'] === String(item[1]), `item and page of screen ${n}`, [F['entry.1555704258'], F['entry.1671046914']]);
+  ok(p, F['entry.1933069481'] === 'methodica-ar-math-intro-func-04', 'unit slug', F['entry.1933069481']);
+  ok(p, F['entry.2070680092'] === slug.replace(PREFIX, 'methodica-ar-math-intro-func-04-'), 'component slug', F['entry.2070680092']);
+  ok(p, F['entry.1555704258'] === `methodica-ar-math-intro-func-04-${p}-${item[0]}` && F['entry.1671046914'] === String(item[1]), `item and page of screen ${n}`, [F['entry.1555704258'], F['entry.1671046914']]);
   ok(p, Object.values(F).includes('משהו לא ברור לי') && !Object.values(F).includes('unclear'), 'the Hebrew problem type, not the key');
   ok(p, Object.values(F).includes('בדיקה  אוטומטית — טקסט חופשי'), 'the free text verbatim');
   ok(p, /^\d{4}$/.test(String(F['entry.301404029_year'])), 'a four-digit year', F['entry.301404029_year']);

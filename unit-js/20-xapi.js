@@ -8,7 +8,7 @@
 
    Per-part seams read at CALL time (each component's own script.js declares them):
      SCREEN_TO_SUBCONTENT   screen -> [item suffix, page-in-item]; null = no catalog item
-     XAPI_COMP_SLUG         e.g. 'methodica-math-intro-func-04-02'
+     XAPI_COMP_SLUG         e.g. 'methodica-ar-math-intro-func-04-02'
      XAPI_COMP_ID           XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/'
      XAPI_EVAL_ITEMS        items that carry a graded question IN CODE
      XAPI_ITEM_RESULT       optional; item suffix -> function returning an explicit result
@@ -194,7 +194,7 @@ function _xapiCloseItem(item) {
    for the first call. Port of ratio-04 e7a9531. */
 var _xapiLastScreen = null;
 /* XAPI_FORWARD_EDGES (per part, optional): moves that go FORWARD to a lower screen number —
-   methodica-math-intro-func-04 part 01, a document branch's closing screen (12 / 16 / 21) back to the
+   methodica-ar-math-intro-func-04 part 01, a document branch's closing screen (12 / 16 / 21) back to the
    documents hub (8). Without it that return read as Back, and the branch's item stayed open until
    the component ended. */
 function _xapiIsBackward(fromItem, toItem, toScreen, fromScreen) {

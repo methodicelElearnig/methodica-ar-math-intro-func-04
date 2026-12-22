@@ -21,7 +21,7 @@ const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..');
 const args = process.argv.slice(2), VERBOSE = args.includes('--verbose');
 const PARTS = (args.find(a => !a.startsWith('--')) || ALL_PARTS.join(',')).split(',');
 const PREFIX = partPrefix(ROOT);
-const ID = 'https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/';
+const ID = 'https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/';
 
 let pass = 0; const fails = [];
 const ok = (tag, cond, msg, detail) => { if (cond) pass++; else fails.push(`  [${tag}] ${msg}` + (detail ? `\n      -> ${String(detail).slice(0, 400)}` : '')); };
@@ -88,7 +88,7 @@ const S = await serve(ROOT), B = await browser();
 const host = S.base.replace(/\/sub\/$/, '');
 for (const p of PARTS) {
   const slug = PREFIX + p;
-  const meta = JSON.parse(readFileSync(join(ROOT, 'metadata', `methodica-math-intro-func-04-${p}.json`), 'utf8'));
+  const meta = JSON.parse(readFileSync(join(ROOT, 'metadata', `methodica-ar-math-intro-func-04-${p}.json`), 'utf8'));
   const compId = meta.id;
   const questions = {};
   meta.subContent.forEach(it => it.questions.forEach(q => { questions[q.questionId] = q; }));

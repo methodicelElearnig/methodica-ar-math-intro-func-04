@@ -1,15 +1,15 @@
-# Catalogue map — methodica-math-intro-func-04
+# Catalogue map — methodica-ar-math-intro-func-04
 
 Phase 2 of the reporting and resume plan (29.11.26). `metadata/` holds the seven catalogue files supplied by the
-unit owner on 26.11.26, with every id moved to the `methodica-math-intro-func-04` slug (the phase-1 rename).
+unit owner on 26.11.26, with every id moved to the `methodica-ar-math-intro-func-04` slug (the phase-1 rename).
 This map is mirrored in `_test/verify-metadata.js` (`MAP`), which checks it against the markup and the catalogue
 (708 checks). Phase 4 copies it into each part's `SCREEN_TO_SUBCONTENT` and question calls.
 
 **Screens are numbered unit-wide** (the script's slide numbers). Numbers with no screen: 13, 17, 22 are the
 documents hub's states 1–3, all drawn on screen 8; 36, 44, 55, 64, 74 are the script's dividers.
 
-**Ids.** Unit: the bare slug `methodica-math-intro-func-04`. Component:
-`https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/<component>/`. Item: `<component id><component>-NNN/`.
+**Ids.** Unit: the bare slug `methodica-ar-math-intro-func-04`. Component:
+`https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/<component>/`. Item: `<component id><component>-NNN/`.
 Question: `<item id>qN`.
 
 ## The components
@@ -87,7 +87,7 @@ Question: `<item id>qN`.
 
 | What | Why |
 |---|---|
-| Every id, `learningUnitId` and file name: `methodica-intro-func-04` → `methodica-math-intro-func-04` | The phase-1 rename (unit owner, 29.11.26). Neither key existed in Kata. |
+| Every id, `learningUnitId` and file name: `methodica-intro-func-04` → `methodica-ar-math-intro-func-04` | The phase-1 rename (unit owner, 29.11.26). Neither key existed in Kata. |
 | All files synced from Kata's read-back after the draft send (29.11.26): `correctXapiResponsesPattern`, `xapiInteractionComponents`, `createdAt`/`updatedAt`, `manufacturer` | Kata is the source of truth (`KATA/KATA-API.md`); `retrieve-metadata.ps1 -FailOnDrift` found no drift in ids or questions. |
 | 05-001/q5 (performance): `xapiInteractionComponents.steps` added, one `{id: stepId, description: null}` per correct step | Kata's shape for a performance question (func-02 `4b6ceaa`); the delivered file had none. |
 

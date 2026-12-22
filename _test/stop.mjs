@@ -19,7 +19,7 @@ const PREFIX = partPrefix(ROOT);
 let pass = 0; const fails = [];
 const ok = (tag, cond, msg, detail) => { if (cond) pass++; else fails.push(`  [${tag}] ${msg}` + (detail !== undefined ? ` -> ${JSON.stringify(detail).slice(0, 300)}` : '')); };
 const DRIVER = readFileSync(join(ROOT, '_test', 'statement-flow.mjs'), 'utf8').split('const DRIVER = `')[1].split('`;')[0];
-const COMP = 'https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/methodica-math-intro-func-04-03/';
+const COMP = 'https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-03/';
 
 const S = await serve(ROOT), B = await browser();
 const host = S.base.replace(/\/sub\/$/, '');
@@ -33,7 +33,7 @@ async function fresh() {
 async function reload() { await B.ev('flushResumeSave(); true'); B.evs.length = 0; await B.nav(url, 4500); await B.ev(DRIVER); }
 const errors = () => consoleErrors(B, host).filter(s => !/__blank__|xapiwrapper\.min\.js|failed to load https/.test(s));
 const comps = async () => (await B.ev('__stmts()')).filter(s => s.verb === 'completed' && (s.objectId === COMP || s.objectType === 'onlinelesson' || (s.opts && s.opts.scope === 'component')));
-const opened = async it => (await B.ev('__stmts()')).some(s => s.verb === 'initialized' && s.objectId === COMP + 'methodica-math-intro-func-04-03-' + it + '/');
+const opened = async it => (await B.ev('__stmts()')).some(s => s.verb === 'initialized' && s.objectId === COMP + 'methodica-ar-math-intro-func-04-03-' + it + '/');
 const fwd = async () => { await B.ev('advanceScreen(); true'); await sleep(150); };
 const key = async () => { await B.ev(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); true`); await sleep(150); };
 /* screens 46+47 = item 001 (both parts), 48 = 002, 49 = 003; 51+52 = 004, 53+54 = 005 */

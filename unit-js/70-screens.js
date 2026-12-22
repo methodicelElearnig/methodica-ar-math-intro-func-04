@@ -1,5 +1,5 @@
 'use strict';
-/* ═══════════ unit-js/70-screens.js — the screen logic of methodica-math-intro-func-04 ═══════════
+/* ═══════════ unit-js/70-screens.js — the screen logic of methodica-ar-math-intro-func-04 ═══════════
    Ported from the approved sibling unit methodica-math-probability-20 (unit-js/70-screens.js),
    trimmed to what the screens built so far need: the companion-character picker
    (TwoOptionSelection), FullImageWithTextOverlay, the staff documents (live HTML), the shared

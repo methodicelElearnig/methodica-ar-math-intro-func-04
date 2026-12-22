@@ -1,17 +1,17 @@
 'use strict';
 /* ═══════════════════ xAPI (720) — identity ═══════════════════
-   Shared by every component of methodica-math-intro-func-04. Loaded first; see unit-js/README.md.
+   Shared by every component of methodica-ar-math-intro-func-04. Loaded first; see unit-js/README.md.
 
    Canonical id prefix for this unit. Every id the lomda reports is built from it and must match
    metadata/*.json byte-for-byte, INCLUDING the trailing slashes that convention carries.
    Confirmed against metadata/ on 29.11.26: component = prefix + slug + '/', item = component + slug-NNN/
    (_test/verify-metadata.js R1). */
-var XAPI_ID_PREFIX = 'https://lomdot.education.gov.il/metodica/720active/math/intro-func/04/';
+var XAPI_ID_PREFIX = 'https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/';
 
-/* The unit id is the BARE slug: metadata/methodica-math-intro-func-04_unit.json "id" (MOE v2.5 §2.7 dropped the
+/* The unit id is the BARE slug: metadata/methodica-ar-math-intro-func-04_unit.json "id" (MOE v2.5 §2.7 dropped the
    IRI requirement for the content unit only; components and items stay IRIs). As func-01/02.
    It must equal the unit file's id exactly. */
-window.XAPI_UNIT_ID = 'methodica-math-intro-func-04';   // resume State document key
+window.XAPI_UNIT_ID = 'methodica-ar-math-intro-func-04';   // resume State document key
 
 /* Last path segment of a canonical id — the short slug the bug-report form records. */
 function shortId(u){ return String(u || '').replace(/\/+$/, '').split('/').pop(); }
