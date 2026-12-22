@@ -9,4 +9,6 @@
 | Expected difference | `learningUnitId` is the Hebrew unit's key in Kata and the Arabic slug in `metadata/` |
 | Hebrew side | Six components and every unit field equal the snapshot taken just before; only `componentCount` went 6 -> 12 |
 
-Snapshots: `../../kata-snapshots/`, outside git. The unit's Arabic title is a separate, approved step. Never publish from here.
+Arabic unit title added 22.12.2026 with the user's approval: one title-only PATCH with `{ he, ar }`. Read back: only `title` changed.
+
+Snapshots: `../../kata-snapshots/`, outside git. Never publish from here.
