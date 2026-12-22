@@ -6,6 +6,7 @@
 //   3 metadata   languages Arabic; titles, questions, answers and patterns without Hebrew (informationToBot stays Hebrew)
 //   4 pages      every booted page, every screen: no Hebrew in texts or attributes, the title and aria included;
 //                after choosing a problem type in the issue form too; dir=rtl and lang=ar
+//   4b layout    65, 75: the character does not cover the last line; 72: the options do not touch the graphs
 //   5 digits     02 screen 38: ٤ typed becomes 4 and is judged right; Persian too; ASCII unchanged
 //   6 marks      invisible direction marks never reach a reported answer
 // usage: node _test/verify-arabic.mjs [root]
@@ -109,6 +110,10 @@ for (const p of PARTS) {
     const lab = await B.ev(`(() => { openReportModal(); document.querySelector('#report-modal .report-select-option[data-value="${t}"]').click(); return document.querySelector('#report-modal .report-select-value').textContent; })()`);
     ok(p, ARB.test(lab) && !HEB.test(lab), `issue form: "${t}" is shown in Arabic`, lab);
   }
+  /* Arabic letters go lower and run longer: found on a screen walk 22.12.26, not by any suite */
+  const gap = async (n, js, min, what) => { await B.ev(`goTo(${n}); true`); await sleep(700); const g = await B.ev(js); ok('layout', g >= min, `screen ${n}: ${what} (at least ${min}px)`, g); };
+  for (const n of [65, 75]) if (screens.includes(n)) await gap(n, `document.querySelector('#s${n} .s1-video-clip').getBoundingClientRect().top - document.querySelector('#s${n} .s1-subtitle--strong').getBoundingClientRect().bottom`, 12, 'the character does not cover the last line');
+  if (screens.includes(72)) await gap(72, `document.querySelector('#s72 .gq-graphs').getBoundingClientRect().left - document.querySelector('#s72 .saq-opts--why').getBoundingClientRect().right`, 12, 'the options do not touch the graphs');
   if (p === '02') {
     const type = v => B.ev(`(() => { goTo(38); const el = document.querySelector('#s38 .saq-input'); el.value = ${JSON.stringify(v)}; el.dispatchEvent(new Event('input', { bubbles: true })); return [el.value, saqSt('s38').picks[el.dataset.row]]; })()`);
     for (const [v, want] of [['٤', '4'], ['١٢', '12'], ['۴', '4'], ['7', '7'], ['٤a', '4']]) ok('digits', JSON.stringify(await type(v)) === JSON.stringify([want, want]), `typed ${v} becomes ${want}`, await type(v));

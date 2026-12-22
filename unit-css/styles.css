@@ -2890,8 +2890,12 @@ span.ab-node.ab-node--d:hover, span.ab-node.ab-node--r:hover { background: #fff;
 .flag-btn-label { width: auto; white-space: nowrap; }
 /* s72: Arabic "why" options wrap to 3 lines at 400px and the 4th falls under the bottom bar */
 .saq-opts.saq-opts--why { width: 470px; }
+#s72 .saq-opts--why { max-width: calc(100% - 598px - 24px); }   /* and never touch the graph cards (598px) */
 /* orphans (one short word on the last line) in cards and pills: let the browser balance / avoid them */
 .mcq-match { text-wrap: balance; }
 .scq-opt, .saq-opt { text-wrap: pretty; }
 p, li { text-wrap: pretty; }
 .tc-bubble p, .gm-step p { text-wrap: balance; }
+/* s65, s75: the character's box covered the bottom of the last line. Arabic letters go lower than Hebrew ones */
+#s65 .s1-content, #s75 .s1-content { padding-top: 97px; }
+#s65 .s1-text, #s75 .s1-text { padding-bottom: 18px; }
