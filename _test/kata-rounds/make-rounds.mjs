@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..', '..');
-const DATE = process.argv[2] || '1129';
+const DATE = process.argv[2] || "1222";
 const flow = readFileSync(join(ROOT, '_test', 'statement-flow.mjs'), 'utf8');
 const DRIVER = flow.split('const DRIVER = `')[1].split('`;')[0].replace(/\n\s*/g, ' ').trim();
 const ID = 'https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/';
@@ -31,7 +31,7 @@ mkdirSync(HERE, { recursive: true });
 for (const p of Object.keys(ORDER)) for (const mode of ['C', 'W']) {
   const ans = mode === 'C' ? 'right' : 'wrong';
   const expect = mode === 'C' ? 'true 1' : 'false 0';   // 21.12.26: 01 now needs 6 of 10 (was 'true 0')
-  const L = [`# comp ${ID}methodica-ar-math-intro-func-04-${p}/`, `# student VADIM-QA-IF04-HE${p}-${mode}-${DATE}`, `# expect ${expect}`,
+  const L = [`# comp ${ID}methodica-ar-math-intro-func-04-${p}/`, `# student METHODICA-QA-IF04-AR${p}-${mode}-${DATE}`, `# expect ${expect}`,
     `@wait 1500`, DRIVER, `@expect window.XAPI_USING_G === true && window.XAPI_DISABLED !== true && DEV_NAV === false && !!new URLSearchParams(location.search).get('registration')`,
     `@expect window.METADATA && window.METADATA.id === XAPI_COMP_ID`, `@print typeof stateLastResult720 === 'function' ? stateLastResult720() : null`];
   const [mid, back] = MID[p];
@@ -48,6 +48,6 @@ for (const p of Object.keys(ORDER)) for (const mode of ['C', 'W']) {
   L.push(`goTo(PART_LAST + 1)`, `@wait 2000`, `@expect !!(lastScreenButton() && lastScreenButton().disabled)`,
     `@mark`, `@reload`, DRIVER, `@expect currentScreen === PART_LAST`, `@expect !!(lastScreenButton() && lastScreenButton().disabled)`,
     `goTo(PART_LAST + 1)`, `@wait 1500`, `@nonew`);
-  writeFileSync(join(HERE, `if04-${p}-${mode}.txt`), L.join('\n') + '\n');
+  writeFileSync(join(HERE, `ar-if04-${p}-${mode}.txt`), L.join('\n') + '\n');
 }
 console.log('rounds written:', Object.keys(ORDER).length * 2);
