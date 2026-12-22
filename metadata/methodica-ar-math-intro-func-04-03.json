@@ -40,7 +40,22 @@
           ],
           "correctAnswers": [
             "المخطط أ"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "المخطط أ"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "المخطط أ",
+                "description": "المخطط أ"
+              },
+              {
+                "id": "المخطط ب",
+                "description": "المخطط ب"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-03/methodica-ar-math-intro-func-04-03-001/q2",
@@ -53,7 +68,26 @@
           ],
           "correctAnswers": [
             "يوجد طالب غير مرتبط بأي نادٍ"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "يوجد طالب غير مرتبط بأي نادٍ"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "يوجد طالب مرتبط بناديين",
+                "description": "يوجد طالب مرتبط بناديين"
+              },
+              {
+                "id": "يوجد نادٍ لا يرتبط به أي طالب",
+                "description": "يوجد نادٍ لا يرتبط به أي طالب"
+              },
+              {
+                "id": "يوجد طالب غير مرتبط بأي نادٍ",
+                "description": "يوجد طالب غير مرتبط بأي نادٍ"
+              }
+            ]
+          }
         }
       ]
     },
@@ -75,7 +109,26 @@
           ],
           "correctAnswers": [
             "x = 4"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "x = 4"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "ƒ(x) = x + 3",
+                "description": "ƒ(x) = x + 3"
+              },
+              {
+                "id": "x = 4",
+                "description": "x = 4"
+              },
+              {
+                "id": "y = 2",
+                "description": "y = 2"
+              }
+            ]
+          }
         }
       ]
     },
@@ -106,7 +159,36 @@
               "source": "219",
               "target": "الخانة المعلَّمة"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "219[.]الخانة المعلَّمة"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "216",
+                "description": "216"
+              },
+              {
+                "id": "220",
+                "description": "220"
+              },
+              {
+                "id": "211",
+                "description": "211"
+              },
+              {
+                "id": "219",
+                "description": "219"
+              }
+            ],
+            "target": [
+              {
+                "id": "الخانة المعلَّمة",
+                "description": "الخانة المعلَّمة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -129,7 +211,30 @@
           ],
           "correctAnswers": [
             "الملائمة ليست دالة، لأنه خُصّصت لكل طالب في المنتخب خزانتان"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "الملائمة ليست دالة، لأنه خُصّصت لكل طالب في المنتخب خزانتان"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "الملائمة ليست دالة، لأنه خُصّصت لكل طالب في المنتخب خزانتان",
+                "description": "الملائمة ليست دالة، لأنه خُصّصت لكل طالب في المنتخب خزانتان"
+              },
+              {
+                "id": "الملائمة ليست دالة، لأن هناك خزائن أكثر من الطلاب",
+                "description": "الملائمة ليست دالة، لأن هناك خزائن أكثر من الطلاب"
+              },
+              {
+                "id": "الملائمة هي دالة، لأنه خُصّصت لكل طالب خزانة واحدة على الأقل",
+                "description": "الملائمة هي دالة، لأنه خُصّصت لكل طالب خزانة واحدة على الأقل"
+              },
+              {
+                "id": "الملائمة هي دالة، لأنه يمكن أن تُخصَّص الخزانة نفسها لعدة طلاب",
+                "description": "الملائمة هي دالة، لأنه يمكن أن تُخصَّص الخزانة نفسها لعدة طلاب"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-03/methodica-ar-math-intro-func-04-03-004/q2",
@@ -143,7 +248,30 @@
           ],
           "correctAnswers": [
             "تحديد أن تُخصَّص لكل طالب خزانة واحدة فقط"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "تحديد أن تُخصَّص لكل طالب خزانة واحدة فقط"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "إضافة خزائن أخرى بجانب قاعة الرياضة",
+                "description": "إضافة خزائن أخرى بجانب قاعة الرياضة"
+              },
+              {
+                "id": "تحديد أن تُخصَّص لكل طالب خزانة واحدة فقط",
+                "description": "تحديد أن تُخصَّص لكل طالب خزانة واحدة فقط"
+              },
+              {
+                "id": "تخصيص الخزانة نفسها لجميع طلاب المنتخب",
+                "description": "تخصيص الخزانة نفسها لجميع طلاب المنتخب"
+              },
+              {
+                "id": "إضافة طلاب آخرين إلى منتخب الرياضة",
+                "description": "إضافة طلاب آخرين إلى منتخب الرياضة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -164,7 +292,22 @@
           ],
           "correctAnswers": [
             "قائمة استعارات تامر"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "قائمة استعارات تامر"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "قائمة استعارات علاء",
+                "description": "قائمة استعارات علاء"
+              },
+              {
+                "id": "قائمة استعارات تامر",
+                "description": "قائمة استعارات تامر"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-03/methodica-ar-math-intro-func-04-03-005/q2",
@@ -178,7 +321,30 @@
           ],
           "correctAnswers": [
             "التأكد من أن لكل رقم استعارة يظهر تاريخ إرجاع واحد ووحيد"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "التأكد من أن لكل رقم استعارة يظهر تاريخ إرجاع واحد ووحيد"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "التأكد من أن كل تاريخ إرجاع يظهر مرة واحدة فقط",
+                "description": "التأكد من أن كل تاريخ إرجاع يظهر مرة واحدة فقط"
+              },
+              {
+                "id": "التأكد من وجود عدد زوجي من الاستعارات والإرجاعات",
+                "description": "التأكد من وجود عدد زوجي من الاستعارات والإرجاعات"
+              },
+              {
+                "id": "التأكد من أن لكل رقم استعارة يظهر تاريخ إرجاع واحد ووحيد",
+                "description": "التأكد من أن لكل رقم استعارة يظهر تاريخ إرجاع واحد ووحيد"
+              },
+              {
+                "id": "إضافة عمود آخر لتاريخ الاستعارة",
+                "description": "إضافة عمود آخر لتاريخ الاستعارة"
+              }
+            ]
+          }
         }
       ]
     }
