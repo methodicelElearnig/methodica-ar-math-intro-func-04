@@ -35,7 +35,11 @@
           "answers": [],
           "correctAnswers": [
             4
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "4"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-02/methodica-ar-math-intro-func-04-02-001/q2",
@@ -47,7 +51,11 @@
           ],
           "correctAnswers": [
             "true"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "true"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-02/methodica-ar-math-intro-func-04-02-001/q3",
@@ -59,7 +67,11 @@
           ],
           "correctAnswers": [
             "true"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "true"
+          ],
+          "xapiInteractionComponents": null
         }
       ]
     },
@@ -82,7 +94,30 @@
           ],
           "correctAnswers": [
             "لا، لأن للساعة نفسها درجتَي حرارة"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "لا، لأن للساعة نفسها درجتَي حرارة"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "نعم، لأن لكل ساعة درجة حرارة واحدة",
+                "description": "نعم، لأن لكل ساعة درجة حرارة واحدة"
+              },
+              {
+                "id": "نعم، يمكن أن تظهر درجة حرارة واحدة في ساعات مختلفة",
+                "description": "نعم، يمكن أن تظهر درجة حرارة واحدة في ساعات مختلفة"
+              },
+              {
+                "id": "لا، لأن للساعة نفسها درجتَي حرارة",
+                "description": "لا، لأن للساعة نفسها درجتَي حرارة"
+              },
+              {
+                "id": "لا، لأن 27 يظهر مرتين",
+                "description": "لا، لأن 27 يظهر مرتين"
+              }
+            ]
+          }
         }
       ]
     },
@@ -108,7 +143,42 @@
           ],
           "correctAnswers": [
             "4"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "4"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "1",
+                "description": "1"
+              },
+              {
+                "id": "2",
+                "description": "2"
+              },
+              {
+                "id": "3",
+                "description": "3"
+              },
+              {
+                "id": "4",
+                "description": "4"
+              },
+              {
+                "id": "5",
+                "description": "5"
+              },
+              {
+                "id": "6",
+                "description": "6"
+              },
+              {
+                "id": "7",
+                "description": "7"
+              }
+            ]
+          }
         }
       ]
     },
@@ -129,7 +199,22 @@
           ],
           "correctAnswers": [
             "ريم"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "ريم"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "جاد",
+                "description": "جاد"
+              },
+              {
+                "id": "ريم",
+                "description": "ريم"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/math/intro-func/04/methodica-ar-math-intro-func-04-02/methodica-ar-math-intro-func-04-02-004/q2",
@@ -143,7 +228,30 @@
           ],
           "correctAnswers": [
             "إذا أخذ طالب واحد كاميرتين للحصة نفسها"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "إذا أخذ طالب واحد كاميرتين للحصة نفسها"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "إذا أخذ طالبان الكاميرا نفسها",
+                "description": "إذا أخذ طالبان الكاميرا نفسها"
+              },
+              {
+                "id": "إذا كانت في الخزانة 30 كاميرا بدلًا من 25",
+                "description": "إذا كانت في الخزانة 30 كاميرا بدلًا من 25"
+              },
+              {
+                "id": "إذا كانت في الخزانة بالضبط 20 كاميرا",
+                "description": "إذا كانت في الخزانة بالضبط 20 كاميرا"
+              },
+              {
+                "id": "إذا أخذ طالب واحد كاميرتين للحصة نفسها",
+                "description": "إذا أخذ طالب واحد كاميرتين للحصة نفسها"
+              }
+            ]
+          }
         }
       ]
     },
@@ -197,7 +305,48 @@
               "source": "رسم بياني 2",
               "target": "تمثّل دالة"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "وصف كلامي[.]تمثّل دالة[,]مخطط بالأسهم 1[.]لا تمثّل دالة[,]رسم بياني 1[.]لا تمثّل دالة[,]مخطط بالأسهم 2[.]تمثّل دالة[,]جدول[.]لا تمثّل دالة[,]رسم بياني 2[.]تمثّل دالة"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "وصف كلامي",
+                "description": "وصف كلامي"
+              },
+              {
+                "id": "مخطط بالأسهم 1",
+                "description": "مخطط بالأسهم 1"
+              },
+              {
+                "id": "رسم بياني 1",
+                "description": "رسم بياني 1"
+              },
+              {
+                "id": "مخطط بالأسهم 2",
+                "description": "مخطط بالأسهم 2"
+              },
+              {
+                "id": "جدول",
+                "description": "جدول"
+              },
+              {
+                "id": "رسم بياني 2",
+                "description": "رسم بياني 2"
+              }
+            ],
+            "target": [
+              {
+                "id": "تمثّل دالة",
+                "description": "تمثّل دالة"
+              },
+              {
+                "id": "لا تمثّل دالة",
+                "description": "لا تمثّل دالة"
+              }
+            ]
+          }
         }
       ]
     }

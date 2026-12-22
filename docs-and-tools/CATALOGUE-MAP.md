@@ -1,5 +1,7 @@
 # Catalogue map — methodica-ar-math-intro-func-04
 
+> The Arabic twin has the same map as the Hebrew unit; the texts quoted here are the Hebrew ones.
+
 Phase 2 of the reporting and resume plan (29.11.26). `metadata/` holds the seven catalogue files supplied by the
 unit owner on 26.11.26, with every id moved to the `methodica-ar-math-intro-func-04` slug (the phase-1 rename).
 This map is mirrored in `_test/verify-metadata.js` (`MAP`), which checks it against the markup and the catalogue
