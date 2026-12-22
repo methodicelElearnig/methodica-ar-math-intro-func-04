@@ -1,5 +1,7 @@
 # _test — checks for methodica-ar-math-intro-func-04 (never shipped)
 
+Counts below dated 29.11.26 are the Hebrew unit's.
+
 Node ≥ 22, no npm dependencies. The browser scripts drive headless Microsoft Edge at
 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe` over the DevTools protocol and serve the tree under
 `/sub/` (a stand-in for a CDN folder). They were ported from `methodica-math-intro-func-02/_test` (29.11.26).
@@ -16,6 +18,7 @@ Node ≥ 22, no npm dependencies. The browser scripts drive headless Microsoft E
 | `resume.mjs` | The resume oracle (guide §8): every question screen, answered right and answered wrong to its last attempt; after a reload the page lands on it, the template state is equal, nothing is re-sent, and the screen looks like the in-session re-entry (≤ 60 px off by > 4). | `node _test/resume.mjs [parts] [--shots]` |
 | `resume-extra.mjs` | Resume beyond one question: the character, the documents hub's progress, a question mid-retry, an ended part (button stays disabled, no second component `completed`). 16 checks. | `node _test/resume-extra.mjs` |
 | `stop.mjs` | The 03 stop (21.12.26): below 2 of the 3 required items the learner's forward move off screen 49 ends the component there (success false, score ÷ 3), 50–54 are not shown, the button stays disabled after a reload; at 2 or 3 of 3 the part goes on and the extras are not scored; the stop fails open. 35 checks; 11 failures on `main`. | `node _test/stop.mjs` |
+| `verify-arabic.mjs` | Arabic twin only: Arabic ids and slugs; no Hebrew in shipped code outside comments, in the metadata outside `informationToBot`, or on any booted screen (attributes and the issue form's select included); Arabic digits on screen 38; direction marks stripped. 242 checks. Seven planted faults, one per copy, each fail (22.12.26). | `node _test/verify-arabic.mjs` |
 | `cdp.mjs` | The shared server and browser driver. | — |
 
 ## Negative tests (29.11.26)

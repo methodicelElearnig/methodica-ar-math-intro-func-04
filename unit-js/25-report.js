@@ -44,12 +44,12 @@ var REPORT_FIELDS = {
   freeText:   'entry.806447525'
 };
 
-/* Problem-type labels. Module scope because both the custom select and submitReport need them —
-   the form records the human-readable label, not the internal key. */
+/* Problem-type values SENT to the form, whose answer sheet all 720 units share: Hebrew, as \u escapes so that no Hebrew
+   letter is in the Arabic code. Never shown: the select shows the clicked option's own (Arabic) text. */
 var REPORT_TYPE_LABELS = {
-  'technical': 'תקלה טכנית או שמשהו לא עובד',
-  'unclear':   'משהו לא ברור לי',
-  'other':     'אחר'
+  'technical': '\u05ea\u05e7\u05dc\u05d4 \u05d8\u05db\u05e0\u05d9\u05ea \u05d0\u05d5 \u05e9\u05de\u05e9\u05d4\u05d5 \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3',
+  'unclear': '\u05de\u05e9\u05d4\u05d5 \u05dc\u05d0 \u05d1\u05e8\u05d5\u05e8 \u05dc\u05d9',
+  'other': '\u05d0\u05d7\u05e8'
 };
 
 function openReportModal() {
@@ -205,7 +205,6 @@ function initReportModal() {
 
   /* Custom select for report-type */
   (function() {
-    var LABELS = REPORT_TYPE_LABELS;
     var PLACEHOLDER = 'اختاروا نوع المشكلة';
     var wrapper = document.getElementById('report-type-wrapper');
     if (!wrapper) return;
@@ -251,7 +250,7 @@ function initReportModal() {
     wrapper.querySelectorAll('.report-select-option').forEach(function(opt) {
       opt.addEventListener('click', function() {
         hidden.value = opt.getAttribute('data-value');
-        valSpan.textContent = LABELS[hidden.value] || PLACEHOLDER;
+        valSpan.textContent = opt.textContent.trim() || PLACEHOLDER;
         btn.classList.remove('is-placeholder');
         clearError();
         wasOpened = false;
