@@ -33,8 +33,8 @@ Same code, behaviour, screens (3-82) and six components as Hebrew. Everything a 
 ## Rules
 
 - **Arabic text, Hebrew code.** Hebrew that code needs is written as `\u` escapes. `_test/verify-arabic.mjs` enforces it.
-- **Known exception:** the picture `s59-classroom-opt.jpg` (screens 59, 60) has Hebrew headings on a notice board. The user
-  passed it to Nimrod; do not change it without an answer.
+- **Picture of screen 59:** `s59-classroom-ar-opt.jpg` is the Hebrew `s59-classroom-opt.jpg` with every sign, notice and
+  board text removed (28.12.2026, Ministry note). When porting from Hebrew, keep the Arabic file.
 - **Kata:** `send-metadata.ps1` creates drafts and never writes the unit; `-Publish` throws. Never add Arab sectors. The
   unit's Arabic title is a separate, approved title-only PATCH with the full `{he, ar}`. Key only through `KATA_API_KEY`.
 - **Patterns:** `python -I docs-and-tools/patterns-by-rule.py check|write`.
