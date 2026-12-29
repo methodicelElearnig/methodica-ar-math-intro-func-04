@@ -690,7 +690,7 @@ const DIAGRAMS = {
           domain: ['نور', 'ندى', 'سامي'], range: ['أحمر', 'أزرق', 'أخضر'],
           arrows: [[0, 0], [1, 2], [2, 0]] },
   s43b: { domainTitle: '', rangeTitle: '',
-          domain: ['يوسف', 'ريما', 'أمير'], range: ['غيتار', 'الشواطئ', 'تل-ل'],
+          domain: ['يوسف', 'ريما', 'أمير'], range: ['غيتار', 'الشواطئ', 'قراءة'],
           arrows: [[0, 0], [1, 1], [1, 2], [2, 2]] },
 };
 const DIAGRAM_INK = { domain: '#5b3ff0', domainFill: '#efecfd', range: '#0d7a5c', rangeFill: '#e2f2ec',
