@@ -38,7 +38,7 @@ Same code, behaviour, screens (3-82) and six components as Hebrew. Everything a 
 - **Kata:** `send-metadata.ps1` creates drafts and never writes the unit; `-Publish` throws. Never add Arab sectors. The
   unit's Arabic title is a separate, approved title-only PATCH with the full `{he, ar}`. Key only through `KATA_API_KEY`.
 - **Patterns:** `python -I docs-and-tools/patterns-by-rule.py check|write`.
-- **Cache:** one `?v=` (now `2026122201ar`) on every tag and on `XAPI_METADATA_FILE`; move all of them together. After the
+- **Cache:** one `?v=` (now `2026122901ar`) on every tag and on `XAPI_METADATA_FILE`; move all of them together. After the
   first upload, a changed picture, clip or sound gets a new name.
 - **Porting a later Hebrew change:** `git -C <he repo> format-patch -1 <sha> --stdout -- . ':!metadata'`, rename the paths,
   `git apply -C1 --reject`, fix rejects by hand and keep the Arabic text.
