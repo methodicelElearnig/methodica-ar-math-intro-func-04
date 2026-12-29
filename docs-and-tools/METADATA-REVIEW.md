@@ -18,8 +18,8 @@ Source: the Arabic set the user supplied on 21.12.2026, committed unchanged in `
 | 05-001 (6 places) | רויטל | رولا, the name on screen |
 | 04-001 | An English-Hebrew dictionary with Hebrew translations | An English-Arabic dictionary with the translations on screen 57 |
 | 04-003 | The old quote of ليث | The new one (MOE Monday 13683040081) |
-| 02-005 (29.12.2026) | ريما ← חופים וגם תל-ל; أمير ← תל-ל | חלל in both places, as the screen now says (فضاء); for a few hours it was קריאה / قراءة |
+| 02-005 (29.12.2026) | ريما ← חופים וגם תל-ל; أمير ← תל-ל | ريما ← תופים וגם חלל; أمير ← חלל, as the screen now says (طبول, فضاء); for a few hours it was קריאה / قراءة |
 
 ## Open
 
-- 02-005, screen 43: `تل-ل` is now `فضاء`, and "תל-ל" in the Hebrew unit is "חלל" (user, 29.12.2026). `الشواطئ` ("חופים") stays as supplied.
+- 02-005, screen 43: `تل-ل` is now `فضاء`, and "תל-ל" in the Hebrew unit is "חלל" (user, 29.12.2026). `الشواطئ` is now `طبول` ("חופים" → "תופים"), and in Hebrew "גגה" is "נגה" (user, 29.12.2026).
