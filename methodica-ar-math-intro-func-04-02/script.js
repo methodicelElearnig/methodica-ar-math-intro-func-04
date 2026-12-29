@@ -26,7 +26,7 @@ var XAPI_COMP_SLUG = 'methodica-ar-math-intro-func-04-02';
 var XAPI_COMP_ID   = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';
 
 /* ── xAPI configuration (phase 4, 29.11.26) — docs-and-tools/CATALOGUE-MAP.md, _test/verify-metadata.js ── */
-var XAPI_METADATA_FILE = '../metadata/methodica-ar-math-intro-func-04-02.json?v=2026122901ar';   // ?v= = the pages' (guide §9)
+var XAPI_METADATA_FILE = '../metadata/methodica-ar-math-intro-func-04-02.json?v=2026122902ar';   // ?v= = the pages' (guide §9)
 
 /* screen -> [subContent suffix, page-in-item]. Screens not listed have no catalogue item. */
 var SCREEN_TO_SUBCONTENT = {
